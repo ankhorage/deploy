@@ -7,7 +7,7 @@
       "dependencies": {
         "@ankhorage/ankh": "^0.13.3",
         "@ankhorage/capability": "^0.2.3",
-        "@ankhorage/contracts": "^28.2.0",
+        "@ankhorage/contracts": "^28.3.0",
         "@ankhorage/deploy-provider-app-store-connect": "^0.0.0",
         "@ankhorage/deploy-provider-eas": "^0.0.0",
         "@ankhorage/deploy-provider-google-play": "^0.0.0",
@@ -30,7 +30,7 @@
 
     "@ankhorage/color-theory": ["@ankhorage/color-theory@0.4.0", "", { "dependencies": { "@types/culori": "^4.0.1", "culori": "^4.0.2" } }, "sha512-772SPoQ57Gs+qSeC0abio6A88T9sEINopSm72rWGXvGH9VZmIJyfUlOfhVZnLKR0M9ArdZItadBeJAzppJq/tw=="],
 
-    "@ankhorage/contracts": ["@ankhorage/contracts@28.2.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.4.0", "@ankhorage/utility": "^1.11.0" } }, "sha512-i6ihWlVVT8dMz0vtHmeLvzm2C/iE+8VxQ46gDSOC7z53GysDUttpVm9OsLZCWiy40+wZOwWtRjdlcHDM1kQ7MQ=="],
+    "@ankhorage/contracts": ["@ankhorage/contracts@28.3.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.4.0", "@ankhorage/utility": "^1.11.0" } }, "sha512-Bu0rHVtuQ2wCLJI6trKOmjXzrfM20mATzvFIsyQZP47yW38cHhprbmuOd5C2IjFRDiCtI4e49apXvrv2IlOk1Q=="],
 
     "@ankhorage/deploy-provider-app-store-connect": ["@ankhorage/deploy-provider-app-store-connect@0.0.0", "", { "dependencies": { "@ankhorage/contracts": "^19.2.2", "@ankhorage/utility": "^0.8.0" } }, "sha512-M3ItX2ORlIq1ADXovX0edgpJEYBZqdpx/Z/eb3/nuPqZlmZXCceOQXmDVak4jhmPjtTekL2yQ7gjJPlAou+Hzw=="],
 
