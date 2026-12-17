@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.14.36
+
+### Patch Changes
+
+- 6ff05fd: Update dependencies: `@ankhorage/contracts`, `@ankhorage/paradox`.
+
 ## 0.14.35
 
 ### Patch Changes
