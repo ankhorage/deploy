@@ -105,7 +105,7 @@
     "typecheck": "bun x tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.22",
+    "@ankhorage/ankh": "^0.13.23",
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^29.9.0",
     "@ankhorage/deploy-provider-app-store-connect": "^0.0.0",
