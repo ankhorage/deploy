@@ -3,7 +3,7 @@ import { redactDeployCliText } from './redactDeployCliText.js';
 
 export function writeDeployCliHuman(
   input: DeployCliInput,
-  stream: 'stdout' | 'stderr',
+  stream: 'stderr' | 'stdout',
   text: string,
 ): void {
   const safe = redactDeployCliText(text, input.context.env);

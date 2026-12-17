@@ -4,8 +4,8 @@ import type { ReleasePlan } from './ReleasePlan';
 import type { ReleaseReconcileResult } from './ReleaseReconcileResult';
 
 export function createReleaseExecutionStateFromResult(options: {
-  readonly releaseRevision: string;
   readonly initialPlan: ReleasePlan;
+  readonly releaseRevision: string;
   readonly result: ReleaseReconcileResult;
 }): ReleaseExecutionState {
   return {

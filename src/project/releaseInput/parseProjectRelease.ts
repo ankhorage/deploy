@@ -2,6 +2,7 @@ import type { ReleaseNote } from '../../domain/release/ReleaseNote';
 import type { ReleaseRollout } from '../../domain/release/ReleaseRollout';
 import type { ReleaseTarget } from '../../domain/release/ReleaseTarget';
 import type { ReleaseTargetRollout } from '../../domain/release/ReleaseTargetRollout';
+import { canonicalizeLocale } from '../io/canonicalizeLocale';
 import { hasOnlyKeys } from '../io/hasOnlyKeys';
 import { isRecord } from '../io/isRecord';
 
@@ -12,10 +13,10 @@ const TARGET_ROLLOUT_KEYS = new Set(['mode', 'initialFraction']);
 const TARGETS = new Set<ReleaseTarget>(['web', 'android', 'ios']);
 
 export interface ParsedProjectRelease {
-  readonly version: string;
-  readonly targets: readonly ReleaseTarget[];
   readonly notes: readonly ReleaseNote[];
   readonly rollout: ReleaseRollout;
+  readonly targets: readonly ReleaseTarget[];
+  readonly version: string;
 }
 
 export function parseProjectRelease(value: unknown): ParsedProjectRelease {
@@ -109,14 +110,9 @@ function normalizeFraction(value: string): string {
 }
 
 function normalizeLocale(value: unknown): string {
-  if (typeof value !== 'string' || value.trim().length === 0) throw invalid();
-  try {
-    const locales = Intl.getCanonicalLocales(value);
-    if (locales.length !== 1 || locales[0] === undefined) throw invalid();
-    return locales[0];
-  } catch {
-    throw invalid();
-  }
+  const locale = canonicalizeLocale(value);
+  if (locale === undefined) throw invalid();
+  return locale;
 }
 
 function invalid(): Error {

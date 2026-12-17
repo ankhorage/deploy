@@ -5,11 +5,11 @@ import type { DeploymentPlan } from '../../domain/DeploymentPlan';
 import type { DeploymentVerificationResult } from '../../domain/DeploymentVerificationResult';
 
 export interface ProjectDeploymentHistoryRecord {
-  readonly schemaVersion: 1;
   readonly deploymentId: string;
-  readonly recordedAt: string;
   readonly desired: AppDeployManifest | null;
-  readonly plan: DeploymentPlan;
   readonly execution: DeploymentExecutionResult;
+  readonly plan: DeploymentPlan;
+  readonly recordedAt: string;
+  readonly schemaVersion: 1;
   readonly verification?: DeploymentVerificationResult;
 }

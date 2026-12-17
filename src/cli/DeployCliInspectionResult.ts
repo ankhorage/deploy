@@ -3,9 +3,9 @@ import type { ProjectReleaseAccess, ProjectReleaseInspection } from '../project/
 
 export type DeployCliInspectionResult =
   | {
-      readonly ok: true;
       readonly access: ProjectReleaseAccess;
       readonly inspection: ProjectReleaseInspection;
+      readonly ok: true;
       readonly plan: ReleasePlan;
     }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly failure: DeploymentFailure; readonly ok: false };

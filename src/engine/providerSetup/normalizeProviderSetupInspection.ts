@@ -1,4 +1,5 @@
 import type { DeploymentProviderSetupInspection } from '../../domain/DeploymentProviderSetupInspection';
+
 import { containsTrackedSecret } from './containsTrackedSecret';
 import { isRecord } from './isRecord';
 import { normalizeAuthenticationState } from './normalizeAuthenticationState';
@@ -6,7 +7,7 @@ import { normalizeProviderCapabilityStates } from './normalizeProviderCapability
 import { normalizeProvisioningRequirements } from './normalizeProvisioningRequirements';
 
 export type ProviderSetupNormalizationResult =
-  | { readonly ok: true; readonly inspection: DeploymentProviderSetupInspection }
+  | { readonly inspection: DeploymentProviderSetupInspection; readonly ok: true }
   | { readonly ok: false; readonly unsafe: boolean };
 
 export function normalizeProviderSetupInspection(

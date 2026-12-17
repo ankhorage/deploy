@@ -1,6 +1,5 @@
-import { promises as fs } from 'node:fs';
-
 import { expect, test } from 'bun:test';
+import { promises as fs } from 'node:fs';
 
 import type { DeployMonetizationAuthoringValue, DeployReleaseAuthoringValue } from './authoring';
 import {

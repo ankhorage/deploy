@@ -20,7 +20,7 @@ test('rejects duplicate provider capabilities', async () => {
       ...createSetupInspection(),
       capabilities: [
         { capability: 'build', status: 'available' },
-        { capability: 'build', status: 'unavailable', reason: 'Not configured.' },
+        { capability: 'build', reason: 'Not configured.', status: 'unavailable' },
       ],
     }),
   );

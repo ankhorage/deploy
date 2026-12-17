@@ -3,6 +3,7 @@ import type { ReleasePlan } from '../../domain/release/ReleasePlan';
 import type { ReleasePlanStatus } from '../../domain/release/ReleasePlanStatus';
 import { hasOnlyKeys } from '../io/hasOnlyKeys';
 import { isRecord } from '../io/isRecord';
+
 import { parseReleaseHistoryPlanStep } from './parseReleaseHistoryPlanStep';
 
 const KEYS = new Set(['status', 'desiredRevision', 'currentRevision', 'steps', 'diagnostics']);

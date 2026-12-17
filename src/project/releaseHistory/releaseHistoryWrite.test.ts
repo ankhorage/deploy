@@ -1,7 +1,6 @@
+import { expect, test } from 'bun:test';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 import { createReleasePlan } from '../../domain/release/createReleasePlan';
 import { createReleaseRevision } from '../../domain/release/createReleaseRevision';
@@ -10,6 +9,7 @@ import type { ReleaseReconcileResult } from '../../domain/release/ReleaseReconci
 import { expectRejects } from '../expectRejects.test';
 import { createTempProject } from '../manifestTestSupport.test';
 import { resolveProjectDeploymentPaths } from '../resolveProjectDeploymentPaths';
+
 import { createProjectReleaseHistoryRecord } from './createProjectReleaseHistoryRecord';
 import { listProjectReleaseHistory } from './listProjectReleaseHistory';
 import { recordProjectReleaseHistory } from './recordProjectReleaseHistory';

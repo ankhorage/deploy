@@ -37,7 +37,7 @@ test('release current revision is deterministic and ignores unselected targets',
     targets: [
       { ...android, userFraction: '0.1' },
       ios,
-      { target: 'web', version: '9.9.9', artifactRevision: 'ignored' },
+      { artifactRevision: 'ignored', target: 'web', version: '9.9.9' },
     ],
   };
   expect(createReleaseCurrentRevision(first, ['android', 'ios'])).toBe(

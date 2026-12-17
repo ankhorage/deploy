@@ -9,9 +9,9 @@ import { resolveDeployProject } from './resolveDeployProject';
 
 /*** Read one canonical deployment history record from a validated Deploy project. */
 export async function readProjectDeploymentHistory(options: {
-  readonly projectRoot: string;
   readonly deploymentId: string;
-}): Promise<ProjectDeploymentHistoryRecord | null> {
+  readonly projectRoot: string;
+}): Promise<null | ProjectDeploymentHistoryRecord> {
   assertSafeSegment(options.deploymentId, 'deployment id');
   const project = await resolveDeployProject({ projectRoot: options.projectRoot });
   const recordPath = path.join(project.paths.historyRoot, options.deploymentId, 'deployment.json');

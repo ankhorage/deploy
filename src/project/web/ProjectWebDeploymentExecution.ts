@@ -5,8 +5,8 @@ import type { WebDeploymentPublication } from '../../domain/WebDeploymentPublica
 
 export interface ProjectWebDeploymentExecution {
   readonly execution: DeploymentExecutionResult;
-  readonly publication: WebDeploymentPublication | null;
-  readonly verification: DeploymentVerificationResult | null;
   readonly historyRecorded: boolean;
+  readonly publication: null | WebDeploymentPublication;
+  readonly verification: DeploymentVerificationResult | null;
   readonly historyFailure?: DeploymentFailure;
 }

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 
 import type { StoreListingAsset } from '../../domain/storeListing/StoreListingAsset';
 import type { StoreListingLocale } from '../../domain/storeListing/StoreListingLocale';
+
 import type { ProjectStoreListingAsset } from './ProjectStoreListingAsset';
 import type { ProjectStoreListingAssetSet } from './ProjectStoreListingAssetSet';
 

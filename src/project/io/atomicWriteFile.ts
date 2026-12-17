@@ -6,9 +6,9 @@ import { assertContainedWritePath } from './assertContainedPath';
 let writeSequence = 0;
 
 export async function atomicWriteFile(options: {
-  readonly projectRoot: string;
-  readonly filePath: string;
   readonly data: string | Uint8Array;
+  readonly filePath: string;
+  readonly projectRoot: string;
 }): Promise<void> {
   await assertContainedWritePath(options.projectRoot, options.filePath);
   await fs.mkdir(path.dirname(options.filePath), { recursive: true });

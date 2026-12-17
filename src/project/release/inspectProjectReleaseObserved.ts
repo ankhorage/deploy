@@ -1,5 +1,6 @@
 import type { ReleaseDesiredState } from '../../domain/release/ReleaseDesiredState';
 import type { ReleaseObservedTargetState } from '../../domain/release/ReleaseObservedTargetState';
+
 import { inspectProjectReleaseAndroid } from './inspectProjectReleaseAndroid';
 import { inspectProjectReleaseIos } from './inspectProjectReleaseIos';
 import { inspectProjectReleaseWeb } from './inspectProjectReleaseWeb';
@@ -9,11 +10,11 @@ import type { ProjectReleaseTargets } from './ProjectReleaseTargets';
 import type { ResolvedProjectReleaseAccess } from './ResolvedProjectReleaseAccess';
 
 export async function inspectProjectReleaseObserved(options: {
-  readonly projectRoot: string;
-  readonly desired: ReleaseDesiredState;
-  readonly targets: ProjectReleaseTargets;
   readonly access: ResolvedProjectReleaseAccess;
+  readonly desired: ReleaseDesiredState;
+  readonly projectRoot: string;
   readonly runtime: ProjectReleaseRuntime;
+  readonly targets: ProjectReleaseTargets;
 }): Promise<ProjectReleaseObservedResult> {
   const states: ReleaseObservedTargetState[] = [];
   const actions: Extract<ProjectReleaseObservedResult, { readonly ok: true }>['actions'][number][] =

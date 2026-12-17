@@ -5,7 +5,7 @@ import type { ReleaseTarget } from '../../domain/release/ReleaseTarget';
 export function findProjectReleaseTargetState(
   observed: ReleaseObservedState,
   target: ReleaseTarget,
-): ReleaseObservedTargetState | null {
+): null | ReleaseObservedTargetState {
   const matches = observed.targets.filter((state) => state.target === target);
   return matches.length === 1 ? (matches[0] ?? null) : null;
 }

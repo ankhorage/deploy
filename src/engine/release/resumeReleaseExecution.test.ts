@@ -4,6 +4,7 @@ import { createReleasePlan } from '../../domain/release/createReleasePlan';
 import { createReleaseRevision } from '../../domain/release/createReleaseRevision';
 import type { ReleaseDesiredState } from '../../domain/release/ReleaseDesiredState';
 import type { ReleaseObservedState } from '../../domain/release/ReleaseObservedState';
+
 import { resumeReleaseExecution } from './resumeReleaseExecution';
 
 test('resume starts from fresh inspection and blocks unresolved never-retry step', async () => {

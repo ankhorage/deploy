@@ -1,3 +1,5 @@
+import { createStatesPlan } from '../utils/createStatesPlan';
+
 import type { MonetizationDesiredState } from './MonetizationDesiredState';
 import type { MonetizationDiagnostic } from './MonetizationDiagnostic';
 import type { MonetizationObservedProduct } from './MonetizationObservedProduct';
@@ -7,31 +9,27 @@ import type { MonetizationProduct } from './MonetizationProduct';
 import type { MonetizationTargetState } from './MonetizationTargetState';
 
 const OPERATION_RANK: Readonly<Record<MonetizationPlanStep['operation'], number>> = {
-  'ensure-subscription-family': 0,
   'create-product': 1,
+  'ensure-subscription-family': 0,
   'update-metadata': 2,
-  'update-subscription': 3,
   'update-price': 4,
+  'update-subscription': 3,
 };
 
 export function createMonetizationPlan(options: {
-  readonly desired: MonetizationDesiredState;
   readonly currentRevision: string;
+  readonly desired: MonetizationDesiredState;
   readonly states: readonly MonetizationTargetState[];
 }): MonetizationPlan {
-  const diagnostics = options.states.flatMap((state) => [
-    ...state.diagnostics,
-    ...kindDiagnostics(options.desired, state),
-  ]);
-  const steps = options.states.flatMap((state) => createTargetSteps(options.desired, state));
-  const blocked = diagnostics.some((item) => item.severity === 'error');
-  return {
-    status: blocked ? 'blocked' : steps.length === 0 ? 'no-change' : 'changes',
-    desiredRevision: options.desired.revision,
-    currentRevision: options.currentRevision,
-    steps: steps.slice().sort(compareSteps),
-    diagnostics,
-  };
+  return createStatesPlan({
+    ...options,
+    createDiagnostics: (desired, state) => [
+      ...state.diagnostics,
+      ...kindDiagnostics(desired, state),
+    ],
+    createSteps: createTargetSteps,
+    compareSteps,
+  });
 }
 
 function createTargetSteps(

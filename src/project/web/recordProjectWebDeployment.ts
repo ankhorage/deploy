@@ -5,18 +5,19 @@ import type { DeploymentVerificationResult } from '../../domain/DeploymentVerifi
 import type { WebDeploymentPublication } from '../../domain/WebDeploymentPublication';
 import { PROJECT_DEPLOYMENT_HISTORY_SCHEMA_VERSION } from '../history/historySchemaVersion';
 import { recordProjectDeploymentHistory } from '../recordProjectDeploymentHistory';
+
 import type { ProjectWebDeploymentInspection } from './ProjectWebDeploymentInspection';
 
 export type RecordProjectWebHistoryResult =
-  { readonly recorded: true } | { readonly recorded: false; readonly failure: DeploymentFailure };
+  { readonly failure: DeploymentFailure; readonly recorded: false } | { readonly recorded: true };
 
 export async function recordProjectWebDeployment(options: {
+  readonly execution: DeploymentExecutionResult;
   readonly inspection: ProjectWebDeploymentInspection;
   readonly plan: DeploymentPlan;
-  readonly execution: DeploymentExecutionResult;
-  readonly verification: DeploymentVerificationResult;
   readonly publication: WebDeploymentPublication;
   readonly recordedAt: string;
+  readonly verification: DeploymentVerificationResult;
 }): Promise<RecordProjectWebHistoryResult> {
   const revision = options.inspection.desiredRevision;
   if (revision === undefined) return historyFailure('WEB_HISTORY_REVISION_MISSING');

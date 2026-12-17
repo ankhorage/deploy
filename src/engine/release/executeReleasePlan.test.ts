@@ -3,13 +3,14 @@ import { expect, test } from 'bun:test';
 import { createReleasePlan } from '../../domain/release/createReleasePlan';
 import type { ReleaseDesiredState } from '../../domain/release/ReleaseDesiredState';
 import type { ReleaseObservedState } from '../../domain/release/ReleaseObservedState';
+
 import { executeReleasePlan } from './executeReleasePlan';
 
 const desired: ReleaseDesiredState = {
   version: '2.1.0',
   targets: ['android'],
   notes: [{ locale: 'en-US', text: 'New' }],
-  rollout: { android: { mode: 'staged', initialFraction: '0.1' } },
+  rollout: { android: { initialFraction: '0.1', mode: 'staged' } },
   revision: 'desired',
 };
 

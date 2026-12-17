@@ -2,8 +2,8 @@ import type { StoreListingTarget } from './StoreListingTarget';
 
 export interface StoreListingPlanStep {
   readonly id: string;
-  readonly target: StoreListingTarget;
-  readonly operation: 'create-locale' | 'update-locale' | 'replace-assets';
   readonly locale: string;
+  readonly operation: 'create-locale' | 'replace-assets' | 'update-locale';
+  readonly target: StoreListingTarget;
   readonly variant?: string;
 }

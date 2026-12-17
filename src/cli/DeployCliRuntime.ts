@@ -8,12 +8,12 @@ import type {
 } from '../project/index.js';
 
 export interface DeployCliRuntime {
-  inspectProjectRelease(
-    options: InspectProjectReleaseOptions,
-  ): Promise<ProjectReleaseInspectionResult>;
+  createExecutionId(): string;
   createProjectReleasePlan(inspection: ProjectReleaseInspection): ReleasePlan;
   executeProjectRelease(
     options: ExecuteProjectReleaseOptions,
   ): Promise<ProjectReleaseExecutionResult>;
-  createExecutionId(): string;
+  inspectProjectRelease(
+    options: InspectProjectReleaseOptions,
+  ): Promise<ProjectReleaseInspectionResult>;
 }

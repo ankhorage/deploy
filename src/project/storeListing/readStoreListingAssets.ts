@@ -6,14 +6,15 @@ import { normalizeStoreListingLocale } from '../../domain/storeListing/normalize
 import type { StoreListingAssetMediaType } from '../../domain/storeListing/StoreListingAsset';
 import type { StoreListingTarget } from '../../domain/storeListing/StoreListingTarget';
 import { isMissingPathError } from '../io/isMissingPathError';
+
 import type { ProjectStoreListingAsset } from './ProjectStoreListingAsset';
 import type { ProjectStoreListingAssetSet } from './ProjectStoreListingAssetSet';
 
 export async function readStoreListingAssetSets(options: {
-  readonly projectRoot: string;
   readonly androidRoot: string;
   readonly iosRoot: string;
   readonly locales: readonly string[];
+  readonly projectRoot: string;
 }): Promise<readonly ProjectStoreListingAssetSet[]> {
   const android = await readAndroidAssetSets(options);
   const ios = await readScreenshotAssetSets(options.projectRoot, options.iosRoot, 'ios');
@@ -83,7 +84,7 @@ async function readOptionalAsset(
   projectRoot: string,
   root: string,
   filename: string,
-): Promise<ProjectStoreListingAsset | null> {
+): Promise<null | ProjectStoreListingAsset> {
   const sourcePath = path.join(root, filename);
   try {
     await fs.access(sourcePath);

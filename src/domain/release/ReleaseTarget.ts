@@ -1,1 +1,1 @@
-export type ReleaseTarget = 'web' | 'android' | 'ios';
+export type ReleaseTarget = 'android' | 'ios' | 'web';

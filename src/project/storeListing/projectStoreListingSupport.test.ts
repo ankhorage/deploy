@@ -11,7 +11,7 @@ test('project store listing helpers normalize access, targets, assets, and runti
 
   const targets = resolveProjectStoreListingTargets({
     android: { enabled: true, package: 'com.example.app' },
-    ios: { enabled: true, bundleIdentifier: 'com.example.app' },
+    ios: { bundleIdentifier: 'com.example.app', enabled: true },
   });
   expect(targets).toEqual({
     androidPackageName: 'com.example.app',
@@ -28,12 +28,12 @@ test('project store listing helpers normalize access, targets, assets, and runti
         variant: 'phone',
         assets: [
           {
-            sourcePath: '/tmp/01.png',
+            md5: 'md5',
+            mediaType: 'image/png',
             relativePath: 'deploy/assets/android/screenshots/de-CH/phone/01.png',
             sha256: 'sha',
-            md5: 'md5',
             size: 1,
-            mediaType: 'image/png',
+            sourcePath: '/tmp/01.png',
           },
         ],
       },

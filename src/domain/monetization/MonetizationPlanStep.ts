@@ -1,11 +1,11 @@
 export interface MonetizationPlanStep {
   readonly id: string;
-  readonly target: 'android' | 'ios';
-  readonly productId: string;
   readonly operation:
-    | 'ensure-subscription-family'
     | 'create-product'
+    | 'ensure-subscription-family'
     | 'update-metadata'
     | 'update-price'
     | 'update-subscription';
+  readonly productId: string;
+  readonly target: 'android' | 'ios';
 }

@@ -3,9 +3,9 @@ import type { ReleaseDesiredState } from '../../domain/release/ReleaseDesiredSta
 import type { ReleaseObservedState } from '../../domain/release/ReleaseObservedState';
 
 export interface ProjectReleaseInspection {
-  readonly projectRoot: string;
+  readonly actions: readonly DeploymentRequiredAction[];
+  readonly currentRevision: string;
   readonly desired: ReleaseDesiredState;
   readonly observed: ReleaseObservedState;
-  readonly currentRevision: string;
-  readonly actions: readonly DeploymentRequiredAction[];
+  readonly projectRoot: string;
 }

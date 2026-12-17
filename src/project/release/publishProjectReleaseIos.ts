@@ -2,8 +2,9 @@ import type { ReleaseMutationResult } from '../../engine/release/ReleaseMutation
 import { createProjectIosDeploymentPlan } from '../ios/createProjectIosDeploymentPlan';
 import { executeProjectIosDeployment } from '../ios/executeProjectIosDeployment';
 import { inspectProjectIosDeployment } from '../ios/inspectProjectIosDeployment';
-import { mapDeploymentExecutionToReleaseMutation } from './mapDeploymentExecutionToReleaseMutation';
+
 import type { ProjectReleasePublishTargetOptions } from './ProjectReleasePublishTargetOptions';
+import { publishInspectedProjectReleaseAsync } from './publishInspectedProjectReleaseAsync';
 
 export async function publishProjectReleaseIos(
   options: ProjectReleasePublishTargetOptions,
@@ -19,15 +20,12 @@ export async function publishProjectReleaseIos(
     credentials: options.access.credentials,
     resolveSecret: options.access.resolveSecret,
   });
-  if (!inspected.ok) return failed(inspected.failure.code);
-  const plan = createProjectIosDeploymentPlan(inspected.inspection);
-  const execution = await executeProjectIosDeployment({
-    inspection: inspected.inspection,
-    plan,
-    credentials: options.access.credentials,
-    resolveSecret: options.access.resolveSecret,
+  return publishInspectedProjectReleaseAsync({
+    inspected,
+    access: options.access,
+    createPlan: createProjectIosDeploymentPlan,
+    executeAsync: executeProjectIosDeployment,
   });
-  return mapDeploymentExecutionToReleaseMutation(execution.execution);
 }
 
 function failed(code: string): ReleaseMutationResult {

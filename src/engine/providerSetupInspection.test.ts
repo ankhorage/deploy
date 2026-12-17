@@ -22,7 +22,7 @@ test('normalizes capability order and preserves structured setup requirements', 
       },
       capabilities: [
         { capability: 'publish', status: 'available' },
-        { capability: 'provision', status: 'unavailable', reason: 'Account setup required.' },
+        { capability: 'provision', reason: 'Account setup required.', status: 'unavailable' },
       ],
       provisioning: [
         {

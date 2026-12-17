@@ -1,5 +1,6 @@
 import type { DeploymentCredentialReference } from '../../domain/DeploymentCredentialReference';
 import type { DeploymentSecretResolver } from '../../domain/DeploymentSecretResolver';
+
 import type { ProjectWebDeploymentAccess } from './ProjectWebDeploymentAccess';
 
 export interface ResolvedProjectWebDeploymentAccess {

@@ -1,10 +1,10 @@
+import { expect, test } from 'bun:test';
 import { promises as fs } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { expect, test } from 'bun:test';
-
 import { expectRejects } from '../expectRejects.test';
+
 import { readProjectStoreListing } from './readProjectStoreListing';
 import { removeProjectStoreListingAsset } from './removeProjectStoreListingAsset';
 import { removeProjectStoreListingLocale } from './removeProjectStoreListingLocale';
@@ -47,11 +47,11 @@ test('store listing asset writes are semantic, path-safe, and removable', async 
     const written = await writeProjectStoreListingAsset({
       projectRoot: root,
       location: {
-        kind: 'screenshot',
-        target: 'ios',
-        locale: 'en-us',
-        variant: 'iphone-67',
         filename: '01.png',
+        kind: 'screenshot',
+        locale: 'en-us',
+        target: 'ios',
+        variant: 'iphone-67',
       },
       data: pngBytes(),
     });
@@ -60,11 +60,11 @@ test('store listing asset writes are semantic, path-safe, and removable', async 
     const removed = await removeProjectStoreListingAsset({
       projectRoot: root,
       location: {
-        kind: 'screenshot',
-        target: 'ios',
-        locale: 'en-US',
-        variant: 'iphone-67',
         filename: '01.png',
+        kind: 'screenshot',
+        locale: 'en-US',
+        target: 'ios',
+        variant: 'iphone-67',
       },
     });
     expect(removed.assetSets).toEqual([]);
@@ -87,11 +87,11 @@ test('removing a listing locale also removes its screenshot sets', async () => {
     await writeProjectStoreListingAsset({
       projectRoot: root,
       location: {
-        kind: 'screenshot',
-        target: 'android',
-        locale: 'en-US',
-        variant: 'phone',
         filename: '01.jpg',
+        kind: 'screenshot',
+        locale: 'en-US',
+        target: 'android',
+        variant: 'phone',
       },
       data: jpegBytes(),
     });
@@ -115,11 +115,11 @@ test('store listing asset authoring rejects traversal and unsupported bytes', as
       writeProjectStoreListingAsset({
         projectRoot: root,
         location: {
-          kind: 'screenshot',
-          target: 'android',
-          locale: 'en-US',
-          variant: '../escape',
           filename: '01.png',
+          kind: 'screenshot',
+          locale: 'en-US',
+          target: 'android',
+          variant: '../escape',
         },
         data: pngBytes(),
       }),
@@ -129,11 +129,11 @@ test('store listing asset authoring rejects traversal and unsupported bytes', as
       writeProjectStoreListingAsset({
         projectRoot: root,
         location: {
-          kind: 'screenshot',
-          target: 'android',
-          locale: 'en-US',
-          variant: 'phone',
           filename: 'fake.png',
+          kind: 'screenshot',
+          locale: 'en-US',
+          target: 'android',
+          variant: 'phone',
         },
         data: jpegBytes(),
       }),

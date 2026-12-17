@@ -1,19 +1,19 @@
+import { expect, test } from 'bun:test';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
-import { expect, test } from 'bun:test';
-
 import type { DeploymentProcessRunner } from '../../runtime/process/DeploymentProcessRunner';
+
 import { cleanupWebArtifact, prepareWebArtifact } from './prepareWebArtifact';
 
 const fakeExport: DeploymentProcessRunner = async (request) => {
   const outputIndex = request.args.indexOf('--output-dir');
   const output = request.args[outputIndex + 1];
-  if (output === undefined) return { exitCode: 1, stdout: '', stderr: '' };
+  if (output === undefined) return { exitCode: 1, stderr: '', stdout: '' };
   await fs.mkdir(path.join(output, 'assets'), { recursive: true });
   await fs.writeFile(path.join(output, 'index.html'), '<html />');
   await fs.writeFile(path.join(output, 'assets', 'app.js'), 'app');
-  return { exitCode: 0, stdout: '', stderr: '' };
+  return { exitCode: 0, stderr: '', stdout: '' };
 };
 
 test('web artifact preparation uses project-local Expo and returns a revision', async () => {

@@ -4,8 +4,8 @@ import type { DeploymentCredentialReference } from './DeploymentCredentialRefere
 import type { DeploymentSecretResolver } from './DeploymentSecretResolver';
 
 export interface DeploymentProviderSetupContext {
-  readonly projectRoot: string;
-  readonly target?: AppDeployTargetId;
   readonly credentials: readonly DeploymentCredentialReference[];
+  readonly projectRoot: string;
   readonly resolveSecret: DeploymentSecretResolver;
+  readonly target?: AppDeployTargetId;
 }

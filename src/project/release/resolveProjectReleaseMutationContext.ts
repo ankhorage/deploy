@@ -1,5 +1,6 @@
 import type { ReleaseMutationResult } from '../../engine/release/ReleaseMutationResult';
 import { resolveDeployProject } from '../resolveDeployProject';
+
 import type { ProjectReleaseAccess } from './ProjectReleaseAccess';
 import type { ProjectReleaseMutationContext } from './ProjectReleaseMutationContext';
 import { readProjectRelease } from './readProjectRelease';
@@ -7,13 +8,13 @@ import { resolveProjectReleaseAccess } from './resolveProjectReleaseAccess';
 import { resolveProjectReleaseTargets } from './resolveProjectReleaseTargets';
 
 type MutationContextResult =
-  | { readonly ok: true; readonly context: ProjectReleaseMutationContext }
-  | { readonly ok: false; readonly mutation: ReleaseMutationResult };
+  | { readonly context: ProjectReleaseMutationContext; readonly ok: true }
+  | { readonly mutation: ReleaseMutationResult; readonly ok: false };
 
 export async function resolveProjectReleaseMutationContext(options: {
-  readonly projectRoot: string;
-  readonly expectedRevision: string;
   readonly access: ProjectReleaseAccess;
+  readonly expectedRevision: string;
+  readonly projectRoot: string;
 }): Promise<MutationContextResult> {
   try {
     const project = await resolveDeployProject({ projectRoot: options.projectRoot });

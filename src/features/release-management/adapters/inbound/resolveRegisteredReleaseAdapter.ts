@@ -4,8 +4,8 @@ import type { DeploymentProviderRegistry } from '../../../../types/deploymentPro
 import { findDeploymentProvider } from '../../../provider-registry/utils/findDeploymentProvider.js';
 
 export function resolveRegisteredReleaseAdapter(options: {
-  readonly providers: DeploymentProviderRegistry;
   readonly providerId: string;
+  readonly providers: DeploymentProviderRegistry;
   readonly target: 'android' | 'ios';
 }): DeploymentReleaseAdapter | undefined {
   const registration = findDeploymentProvider(

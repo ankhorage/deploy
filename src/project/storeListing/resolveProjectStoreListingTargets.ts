@@ -7,15 +7,15 @@ interface DeployTargets {
     readonly providers?: { readonly publish?: string };
   };
   readonly ios?: {
-    readonly enabled: boolean;
     readonly bundleIdentifier: string;
+    readonly enabled: boolean;
     readonly providers?: { readonly publish?: string };
   };
 }
 
 export function resolveProjectStoreListingTargets(
   targets: DeployTargets,
-): ProjectStoreListingTargetIdentity | null {
+): null | ProjectStoreListingTargetIdentity {
   const { android } = targets;
   const { ios } = targets;
   if (android?.enabled === true && !supported(android.providers?.publish, 'google-play'))

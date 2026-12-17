@@ -6,9 +6,9 @@ import { runDeploymentProcess } from '../../runtime/process/runDeploymentProcess
 import type { DeploymentProviderRegistry } from '../../types/deploymentProviderRegistry.js';
 
 export interface ProjectWebDeploymentRuntime {
+  readonly probeHttp: DeploymentHttpProbe;
   readonly providers: DeploymentProviderRegistry;
   readonly runProcess: DeploymentProcessRunner;
-  readonly probeHttp: DeploymentHttpProbe;
   readonly now: () => Date;
 }
 

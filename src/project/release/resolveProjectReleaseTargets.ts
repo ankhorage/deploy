@@ -5,12 +5,13 @@ import type { ReleaseDesiredState } from '../../domain/release/ReleaseDesiredSta
 import { normalizeProjectAndroidDesired } from '../android/normalizeProjectAndroidDesired';
 import { normalizeProjectIosDesired } from '../ios/normalizeProjectIosDesired';
 import { normalizeProjectWebDesired } from '../web/normalizeProjectWebDesired';
+
 import type { ProjectReleaseTargets } from './ProjectReleaseTargets';
 import type { ResolvedProjectReleaseAccess } from './ResolvedProjectReleaseAccess';
 
 type ProjectReleaseTargetsResult =
-  | { readonly ok: true; readonly targets: ProjectReleaseTargets }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly failure: DeploymentFailure; readonly ok: false }
+  | { readonly ok: true; readonly targets: ProjectReleaseTargets };
 
 export function resolveProjectReleaseTargets(
   deploy: AppDeployManifest | null,
@@ -107,8 +108,8 @@ function resolveIosTarget(
 }
 
 type TargetPart =
-  | { readonly ok: true; readonly value: Partial<ProjectReleaseTargets> }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly failure: DeploymentFailure; readonly ok: false }
+  | { readonly ok: true; readonly value: Partial<ProjectReleaseTargets> };
 
 function success(value: Partial<ProjectReleaseTargets>): TargetPart {
   return { ok: true, value };

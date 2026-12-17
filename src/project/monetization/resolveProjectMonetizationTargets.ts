@@ -3,15 +3,16 @@ import type { AppDeployManifest } from '@ankhorage/contracts/deploy';
 import type { DeploymentFailure } from '../../domain/DeploymentFailure';
 import { normalizeProjectAndroidDesired } from '../android/normalizeProjectAndroidDesired';
 import { normalizeProjectIosDesired } from '../ios/normalizeProjectIosDesired';
+
 import type { ProjectMonetizationTargets } from './ProjectMonetizationTargets';
 
 type ProjectMonetizationTargetsResult =
-  | { readonly ok: true; readonly targets: ProjectMonetizationTargets }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly failure: DeploymentFailure; readonly ok: false }
+  | { readonly ok: true; readonly targets: ProjectMonetizationTargets };
 
 type ProjectMonetizationTargetPart =
-  | { readonly ok: true; readonly value: Partial<ProjectMonetizationTargets> }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly failure: DeploymentFailure; readonly ok: false }
+  | { readonly ok: true; readonly value: Partial<ProjectMonetizationTargets> };
 
 export function resolveProjectMonetizationTargets(
   deploy: AppDeployManifest | null,

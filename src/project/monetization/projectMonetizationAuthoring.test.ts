@@ -1,10 +1,10 @@
+import { expect, test } from 'bun:test';
 import { promises as fs } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { expect, test } from 'bun:test';
-
 import { expectRejects } from '../expectRejects.test';
+
 import { readProjectMonetization } from './readProjectMonetization';
 import { writeProjectMonetization } from './writeProjectMonetization';
 
@@ -17,17 +17,17 @@ test('monetization authoring validates, normalizes, persists, and revises', asyn
         {
           id: 'pro.monthly',
           kind: 'subscription',
-          localizations: [{ locale: 'en-us', name: 'Pro', description: 'Monthly Pro' }],
-          basePrice: { country: 'ch', currency: 'chf', amount: '4.9900' },
-          subscription: { family: 'pro', period: 'P1M', level: 1 },
+          localizations: [{ description: 'Monthly Pro', locale: 'en-us', name: 'Pro' }],
+          basePrice: { amount: '4.9900', country: 'ch', currency: 'chf' },
+          subscription: { family: 'pro', level: 1, period: 'P1M' },
         },
       ],
     });
 
     expect(written.products[0]).toMatchObject({
       id: 'pro.monthly',
-      localizations: [{ locale: 'en-US', name: 'Pro', description: 'Monthly Pro' }],
-      basePrice: { country: 'CH', currency: 'CHF', amount: '4.99' },
+      localizations: [{ description: 'Monthly Pro', locale: 'en-US', name: 'Pro' }],
+      basePrice: { amount: '4.99', country: 'CH', currency: 'CHF' },
     });
     expect(written.revision.length).toBeGreaterThan(0);
     expect(await readProjectMonetization({ projectRoot: root })).toEqual(written);
@@ -45,8 +45,8 @@ test('invalid monetization authoring is rejected before replacing canonical stat
         {
           id: 'coins',
           kind: 'consumable',
-          localizations: [{ locale: 'en-US', name: 'Coins', description: 'Coin pack' }],
-          basePrice: { country: 'CH', currency: 'CHF', amount: '1.5' },
+          localizations: [{ description: 'Coin pack', locale: 'en-US', name: 'Coins' }],
+          basePrice: { amount: '1.5', country: 'CH', currency: 'CHF' },
         },
       ],
     });
@@ -57,8 +57,8 @@ test('invalid monetization authoring is rejected before replacing canonical stat
           {
             id: 'broken',
             kind: 'consumable',
-            localizations: [{ locale: 'en-US', name: 'Broken', description: 'Broken' }],
-            basePrice: { country: 'CH', currency: 'CHF', amount: '0' },
+            localizations: [{ description: 'Broken', locale: 'en-US', name: 'Broken' }],
+            basePrice: { amount: '0', country: 'CH', currency: 'CHF' },
           },
         ],
       }),

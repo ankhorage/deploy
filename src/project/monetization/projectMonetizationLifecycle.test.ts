@@ -1,3 +1,4 @@
+import { expect, test } from 'bun:test';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
@@ -9,9 +10,9 @@ import {
   createGooglePlayDeploymentProvider,
   type GooglePlayDeploymentProviderOptions,
 } from '@ankhorage/deploy-provider-google-play';
-import { expect, test } from 'bun:test';
 
 import { createTempProject, createTestManifest } from '../manifestTestSupport.test';
+
 import { createProjectMonetizationPlan } from './createProjectMonetizationPlan';
 import { executeProjectMonetizationSyncWithRuntime } from './executeProjectMonetizationSyncWithRuntime';
 import { inspectProjectMonetizationWithRuntime } from './inspectProjectMonetizationWithRuntime';
@@ -19,8 +20,8 @@ import type { ProjectMonetizationRuntime } from './ProjectMonetizationRuntime';
 
 const ACCESS = {
   credentials: [
-    { provider: 'google-play', id: 'play', kind: 'service-account' },
-    { provider: 'app-store-connect', id: 'apple', kind: 'api-key' },
+    { id: 'play', kind: 'service-account', provider: 'google-play' },
+    { id: 'apple', kind: 'api-key', provider: 'app-store-connect' },
   ],
   resolveSecret: (reference: { provider: string }) =>
     Promise.resolve(
@@ -43,7 +44,7 @@ test('project monetization lifecycle inspects both stores and remains no-change'
     createTestManifest({
       targets: {
         android: { enabled: true, package: 'com.example.app' },
-        ios: { enabled: true, bundleIdentifier: 'com.example.app' },
+        ios: { bundleIdentifier: 'com.example.app', enabled: true },
       },
     }),
   );
@@ -198,7 +199,7 @@ async function writeProductsFile(directory: string, amount: string): Promise<voi
           {
             id: 'premium.unlock',
             kind: 'non-consumable',
-            localizations: [{ locale: 'en-US', name: 'Premium', description: 'Unlock premium' }],
+            localizations: [{ description: 'Unlock premium', locale: 'en-US', name: 'Premium' }],
             basePrice: { country: 'US', currency: 'USD', amount },
           },
         ],

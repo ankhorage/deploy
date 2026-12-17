@@ -2,33 +2,35 @@
   "name": "@ankhorage/deploy",
   "version": "0.14.33",
   "description": "Declarative deployment engine for Expo apps across web, iOS, and Android — build, provision, publish, and manage releases from one configuration.",
+  "keywords": [
+    "android",
+    "ankhorage",
+    "app-store",
+    "deployment",
+    "eas",
+    "expo",
+    "google-play",
+    "ios",
+    "react-native",
+    "release-management",
+    "typescript",
+    "web"
+  ],
   "license": "MIT",
-  "publishConfig": {
-    "access": "public"
-  },
   "homepage": "https://github.com/ankhorage/deploy#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/deploy/issues"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ankhorage/deploy.git"
   },
-  "keywords": [
-    "ankhorage",
-    "deployment",
-    "expo",
-    "react-native",
-    "eas",
-    "app-store",
-    "google-play",
-    "ios",
-    "android",
-    "web",
-    "typescript",
-    "release-management"
-  ],
+  "bugs": {
+    "url": "https://github.com/ankhorage/deploy/issues"
+  },
   "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -88,34 +90,34 @@
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo && bun x tsc -p tsconfig.build.json",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "test": "bun test src",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "paradox",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "version-packages": "ankhorage-changeset version",
     "prepack": "bun run build",
-    "knip:check": "ankhorage-knip"
+    "test": "bun test src",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.3",
+    "@ankhorage/ankh": "^0.13.17",
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^28.7.1",
+    "@ankhorage/contracts": "^29.4.0",
     "@ankhorage/deploy-provider-app-store-connect": "^0.0.0",
     "@ankhorage/deploy-provider-eas": "^0.0.0",
-    "@ankhorage/deploy-provider-google-play": "^0.0.0"
+    "@ankhorage/deploy-provider-google-play": "^0.0.0",
+    "@ankhorage/structure": "^0.3.0"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.3.47",
+    "@ankhorage/devtools": "^3.4.5",
     "@ankhorage/paradox": "^0.7.7",
-    "@types/bun": "^1.4.2",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "typescript": "^6.0.3"
-  },
-  "sideEffects": false,
-  "packageManager": "bun@1.4.2"
+  }
 }

@@ -1,6 +1,7 @@
 import { isIsoTimestamp } from '../history/validation/isIsoTimestamp';
 import { hasOnlyKeys } from '../io/hasOnlyKeys';
 import { isRecord } from '../io/isRecord';
+
 import { parseReleaseHistoryDesired } from './parseReleaseHistoryDesired';
 import { parseReleaseHistoryExecution } from './parseReleaseHistoryExecution';
 import { parseReleaseHistoryPlan } from './parseReleaseHistoryPlan';

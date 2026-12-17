@@ -1,7 +1,7 @@
 import type { DeployCliExitCode } from './DeployCliExitCode.js';
 
 export interface DeployCliExecutionOutcome {
-  readonly phase: 'execute' | 'history';
-  readonly status: 'completed' | 'waiting' | 'blocked' | 'failed' | 'drifted' | 'history-failed';
   readonly exitCode: DeployCliExitCode;
+  readonly phase: 'execute' | 'history';
+  readonly status: 'blocked' | 'completed' | 'drifted' | 'failed' | 'history-failed' | 'waiting';
 }

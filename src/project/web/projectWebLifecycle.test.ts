@@ -1,28 +1,29 @@
+import { expect, test } from 'bun:test';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
 import type { DeploymentProviderRegistration } from '@ankhorage/contracts/deploy-provider';
-import { expect, test } from 'bun:test';
 
 import type { DeploymentProcessRunner } from '../../runtime/process/DeploymentProcessRunner';
 import { createTempProject, createTestManifest } from '../manifestTestSupport.test';
+
 import { createProjectWebDeploymentPlan } from './createProjectWebDeploymentPlan';
 import { executeProjectWebDeploymentWithRuntime } from './executeProjectWebDeployment';
 import { inspectProjectWebDeploymentWithRuntime } from './inspectProjectWebDeployment';
 import type { ProjectWebDeploymentRuntime } from './ProjectWebDeploymentRuntime';
 
 function createRuntime(state: {
-  source: string;
   deployCalls: number;
+  source: string;
 }): ProjectWebDeploymentRuntime {
   const runProcess: DeploymentProcessRunner = async (request) => {
     if (request.args[0] === 'export') {
       const output = request.args[request.args.indexOf('--output-dir') + 1];
-      if (output === undefined) return { exitCode: 1, stdout: '', stderr: '' };
+      if (output === undefined) return { exitCode: 1, stderr: '', stdout: '' };
       await fs.mkdir(output, { recursive: true });
       await fs.writeFile(path.join(output, 'index.html'), state.source);
     }
-    return { exitCode: 0, stdout: '', stderr: '' };
+    return { exitCode: 0, stderr: '', stdout: '' };
   };
   return {
     providers: [createWebProvider(state)],
@@ -63,7 +64,7 @@ test('project Web lifecycle publishes verifies records history then becomes no-c
   const projectRoot = await createTempProject(
     createTestManifest({ targets: { web: { enabled: true } } }),
   );
-  const state = { source: '<html>same</html>', deployCalls: 0 };
+  const state = { deployCalls: 0, source: '<html>same</html>' };
   const runtime = createRuntime(state);
   try {
     const inspected = await inspectProjectWebDeploymentWithRuntime({ projectRoot }, runtime);
@@ -106,7 +107,7 @@ test('project Web execution rejects source drift after planning', async () => {
   const projectRoot = await createTempProject(
     createTestManifest({ targets: { web: { enabled: true } } }),
   );
-  const state = { source: 'before', deployCalls: 0 };
+  const state = { deployCalls: 0, source: 'before' };
   const runtime = createRuntime(state);
   try {
     const inspected = await inspectProjectWebDeploymentWithRuntime({ projectRoot }, runtime);

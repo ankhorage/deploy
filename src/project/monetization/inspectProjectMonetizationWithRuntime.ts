@@ -1,16 +1,17 @@
-import type { DeploymentMonetizationAdapter } from '@ankhorage/contracts/deploy-provider';
-
 import type { DeploymentFailure } from '../../domain/DeploymentFailure';
 import { createMonetizationCurrentRevision } from '../../domain/monetization/createMonetizationCurrentRevision';
 import type { MonetizationTargetState } from '../../domain/monetization/MonetizationTargetState';
-import { findDeploymentProvider } from '../../features/provider-registry/utils/findDeploymentProvider.js';
 import { resolveDeployProject } from '../resolveDeployProject';
+
+import { collectMonetizationInspection } from './collectMonetizationInspection';
+import { createMonetizationProviderFailure } from './createMonetizationProviderFailure';
 import type { InspectProjectMonetizationOptions } from './InspectProjectMonetizationOptions';
 import type { ProjectMonetizationInspection } from './ProjectMonetizationInspection';
 import type { ProjectMonetizationInspectionResult } from './ProjectMonetizationInspectionResult';
 import type { ProjectMonetizationRuntime } from './ProjectMonetizationRuntime';
 import type { ProjectMonetizationTargets } from './ProjectMonetizationTargets';
 import { readProjectMonetization } from './readProjectMonetization';
+import { resolveMonetizationAdapter } from './resolveMonetizationAdapter';
 import { resolveProjectMonetizationAccess } from './resolveProjectMonetizationAccess';
 import { resolveProjectMonetizationTargets } from './resolveProjectMonetizationTargets';
 
@@ -69,17 +70,15 @@ async function inspectAndroid(
   actions: ProjectMonetizationInspection['actions'][number][],
 ): Promise<DeploymentFailure | null> {
   if (targets.androidPackage === undefined || targets.androidProvider === undefined) return null;
-  const adapter = resolveAdapter(runtime, targets.androidProvider, 'android');
+  const adapter = resolveMonetizationAdapter(runtime, targets.androidProvider, 'android');
   if (adapter === undefined) {
-    return providerFailure('android', targets.androidProvider);
+    return createMonetizationProviderFailure('android', targets.androidProvider);
   }
   const result = await adapter.inspectAsync({
     identity: { target: 'android', packageName: targets.androidPackage },
     ...access,
   });
-  if (result.status === 'completed') states.push(result.value);
-  if (result.status === 'action-required') actions.push(result.action);
-  return result.status === 'failed' ? result.failure : null;
+  return collectMonetizationInspection(result, states, actions);
 }
 
 async function inspectIos(
@@ -90,39 +89,13 @@ async function inspectIos(
   actions: ProjectMonetizationInspection['actions'][number][],
 ): Promise<DeploymentFailure | null> {
   if (targets.iosBundleIdentifier === undefined || targets.iosProvider === undefined) return null;
-  const adapter = resolveAdapter(runtime, targets.iosProvider, 'ios');
-  if (adapter === undefined) return providerFailure('ios', targets.iosProvider);
+  const adapter = resolveMonetizationAdapter(runtime, targets.iosProvider, 'ios');
+  if (adapter === undefined) return createMonetizationProviderFailure('ios', targets.iosProvider);
   const result = await adapter.inspectAsync({
     identity: { target: 'ios', bundleIdentifier: targets.iosBundleIdentifier },
     ...access,
   });
-  if (result.status === 'completed') states.push(result.value);
-  if (result.status === 'action-required') actions.push(result.action);
-  return result.status === 'failed' ? result.failure : null;
-}
-
-function resolveAdapter(
-  runtime: ProjectMonetizationRuntime,
-  providerId: string,
-  target: 'android' | 'ios',
-): DeploymentMonetizationAdapter | undefined {
-  const registration = findDeploymentProvider(
-    runtime.providers,
-    providerId,
-    'monetization',
-    target,
-  );
-  const adapter = registration?.monetization;
-  return adapter?.target === target ? adapter : undefined;
-}
-
-function providerFailure(target: 'android' | 'ios', provider: string): DeploymentFailure {
-  return {
-    code: 'PROJECT_MONETIZATION_PROVIDER_UNAVAILABLE',
-    message: 'Monetization provider is unavailable.',
-    target,
-    provider,
-  };
+  return collectMonetizationInspection(result, states, actions);
 }
 
 function failed(code: string, message: string): ProjectMonetizationInspectionResult {

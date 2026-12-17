@@ -8,7 +8,7 @@ const desired: ReleaseDesiredState = {
   version: '2.1.0',
   targets: ['android'],
   notes: [{ locale: 'de-CH', text: 'Neu' }],
-  rollout: { android: { mode: 'staged', initialFraction: '0.1' } },
+  rollout: { android: { initialFraction: '0.1', mode: 'staged' } },
   revision: 'desired-revision',
 };
 

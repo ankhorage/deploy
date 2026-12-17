@@ -1,8 +1,10 @@
-import type { AnkhCommandContext } from '@ankhorage/ankh';
 import { expect, test } from 'bun:test';
+
+import type { AnkhCommandContext } from '@ankhorage/ankh';
 
 import type { ReleasePlan } from '../index.js';
 import type { ProjectReleaseInspection } from '../project/index.js';
+
 import { DEPLOY_CLI_EXIT_CODES } from './DeployCliExitCodes.js';
 import type { DeployCliRuntime } from './DeployCliRuntime.js';
 import { handleDeployCliCommand } from './handleDeployCliCommand.js';
@@ -56,7 +58,7 @@ test('JSON execution emits exactly one stable document', async () => {
     phase: 'execute',
     status: 'completed',
     exitCode: 0,
-    execution: { id: 'ci-42', historyRecorded: true },
+    execution: { historyRecorded: true, id: 'ci-42' },
   });
 });
 
@@ -148,8 +150,8 @@ function createContext(
   onConfirm: () => void = () => undefined,
 ): {
   readonly context: AnkhCommandContext;
-  readonly stdout: { value: string };
   readonly stderr: { value: string };
+  readonly stdout: { value: string };
 } {
   const stdout = { value: '' };
   const stderr = { value: '' };

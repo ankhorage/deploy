@@ -1,6 +1,9 @@
 import type { DeploymentPlanStep } from '../../domain/DeploymentPlanStep';
 import type { DeploymentStepOutcome } from '../../domain/DeploymentStepOutcome';
 import { createAndroidDeploymentRevision } from '../../targets/android/createAndroidDeploymentRevision';
+import { runProviderStepAsync } from '../utils/runProviderStepAsync.js';
+import { runStorePublishStepAsync } from '../utils/runStorePublishStepAsync.js';
+import { runStoreVerifyStepAsync } from '../utils/runStoreVerifyStepAsync.js';
 import type { ProjectAndroidDeploymentInspection } from './ProjectAndroidDeploymentInspection';
 import type { ProjectAndroidDeploymentRuntime } from './ProjectAndroidDeploymentRuntime';
 import type { ProjectAndroidExecutionState } from './ProjectAndroidExecutionState';
@@ -31,6 +34,10 @@ export async function executeProjectAndroidStep(options: {
   }
 }
 
+function resolvePorts(options: Parameters<typeof executeProjectAndroidStep>[0]) {
+  return resolveAndroidProviderPorts(options.inspection.desired, options.runtime);
+}
+
 async function prepareStep(
   options: Parameters<typeof executeProjectAndroidStep>[0],
 ): Promise<DeploymentStepOutcome> {
@@ -38,122 +45,100 @@ async function prepareStep(
   if (expected === undefined) {
     return failed('ANDROID_REVISION_MISSING', 'Planned Android revision is missing.');
   }
-  const resolved = resolveAndroidProviderPorts(options.inspection.desired, options.runtime);
-  if (!resolved.ok) return { status: 'failed', error: resolved.failure };
-  const inspected = await resolved.value.builder.inspectAsync({
-    projectRoot: options.inspection.projectRoot,
-    packageName: options.packageName,
-    buildProfile: options.inspection.intent.buildProfile,
-    ...options.access,
+  return runProviderStepAsync({
+    resolved: resolvePorts(options),
+    invokeAsync: (ports) =>
+      ports.builder.inspectAsync({
+        projectRoot: options.inspection.projectRoot,
+        packageName: options.packageName,
+        buildProfile: options.inspection.intent.buildProfile,
+        ...options.access,
+      }),
+    onCompleted: (inspected) => {
+      const revision = createAndroidDeploymentRevision(
+        inspected.fingerprint,
+        options.inspection.intent,
+      );
+      if (revision !== expected) {
+        return failed(
+          'ANDROID_SOURCE_CHANGED_AFTER_PLAN',
+          'Android source changed after the deployment plan was created.',
+        );
+      }
+      options.state.fingerprint = inspected.fingerprint;
+      return { status: 'completed' };
+    },
   });
-  if (inspected.status === 'action-required') {
-    return { status: 'action-required', action: inspected.action };
-  }
-  if (inspected.status === 'failed') return { status: 'failed', error: inspected.failure };
-  const revision = createAndroidDeploymentRevision(
-    inspected.value.fingerprint,
-    options.inspection.intent,
-  );
-  if (revision !== expected) {
-    return failed(
-      'ANDROID_SOURCE_CHANGED_AFTER_PLAN',
-      'Android source changed after the deployment plan was created.',
-    );
-  }
-  options.state.fingerprint = inspected.value.fingerprint;
-  return { status: 'completed' };
 }
 
 async function buildStep(
   options: Parameters<typeof executeProjectAndroidStep>[0],
 ): Promise<DeploymentStepOutcome> {
-  if (options.state.fingerprint === null) {
+  const expectedFingerprint = options.state.fingerprint;
+  if (expectedFingerprint === null) {
     return failed('ANDROID_FINGERPRINT_MISSING', 'Prepared Android fingerprint is missing.');
   }
-  const resolved = resolveAndroidProviderPorts(options.inspection.desired, options.runtime);
-  if (!resolved.ok) return { status: 'failed', error: resolved.failure };
-  const result = await resolved.value.builder.buildAsync({
-    projectRoot: options.inspection.projectRoot,
-    packageName: options.packageName,
-    buildProfile: options.inspection.intent.buildProfile,
-    expectedFingerprint: options.state.fingerprint,
-    ...options.access,
+  return runProviderStepAsync({
+    resolved: resolvePorts(options),
+    invokeAsync: (ports) =>
+      ports.builder.buildAsync({
+        projectRoot: options.inspection.projectRoot,
+        packageName: options.packageName,
+        buildProfile: options.inspection.intent.buildProfile,
+        expectedFingerprint,
+        ...options.access,
+      }),
+    onCompleted: (build) => {
+      options.state.build = build;
+      return { status: 'completed' };
+    },
   });
-  if (result.status === 'action-required') {
-    return { status: 'action-required', action: result.action };
-  }
-  if (result.status === 'failed') return { status: 'failed', error: result.failure };
-  options.state.build = result.value;
-  return { status: 'completed' };
 }
 
-async function publishStep(
+function publishStep(
   options: Parameters<typeof executeProjectAndroidStep>[0],
 ): Promise<DeploymentStepOutcome> {
-  const revision = options.inspection.desiredRevision;
-  if (options.state.build === null || revision === undefined) {
-    return failed('ANDROID_BUILD_MISSING', 'Completed Android build is missing.');
-  }
-  const resolved = resolveAndroidProviderPorts(options.inspection.desired, options.runtime);
-  if (!resolved.ok) return { status: 'failed', error: resolved.failure };
-  const result = await resolved.value.publisher.publishAsync({
-    packageName: options.packageName,
-    track: options.inspection.intent.track,
-    releaseStatus: options.inspection.intent.releaseStatus,
-    revision,
-    artifact: options.state.build,
-    ...options.access,
-  });
-  if (result.status === 'action-required') {
-    return { status: 'action-required', action: result.action };
-  }
-  if (result.status === 'failed') return { status: 'failed', error: result.failure };
-  options.state.publication = result.value;
-  return { status: 'completed' };
+  return runStorePublishStepAsync(
+    {
+      ...publisherContext(options),
+      publishAsync: (ports, request) => ports.publisher.publishAsync(request),
+    },
+    failed('ANDROID_BUILD_MISSING', 'Completed Android build is missing.'),
+  );
 }
 
-async function verifyStep(
+function verifyStep(
   options: Parameters<typeof executeProjectAndroidStep>[0],
 ): Promise<DeploymentStepOutcome> {
-  const revision = options.inspection.desiredRevision;
-  if (
-    options.state.publication === null ||
-    options.state.build === null ||
-    revision === undefined
-  ) {
-    return failed('ANDROID_PUBLICATION_MISSING', 'Android publication result is missing.');
-  }
-  const resolved = resolveAndroidProviderPorts(options.inspection.desired, options.runtime);
-  if (!resolved.ok) return { status: 'failed', error: resolved.failure };
-  const result = await resolved.value.publisher.verifyAsync({
-    packageName: options.packageName,
-    track: options.inspection.intent.track,
-    releaseStatus: options.inspection.intent.releaseStatus,
-    revision,
+  return runStoreVerifyStepAsync(
+    {
+      ...publisherContext(options),
+      verifyAsync: (ports, request) => ports.publisher.verifyAsync(request),
+    },
+    failed('ANDROID_PUBLICATION_MISSING', 'Android publication result is missing.'),
+    {
+      target: 'android',
+      code: 'ANDROID_VERIFICATION_FAILED',
+      message: 'Published Android deployment verification failed.',
+      isVerified: (verified, artifact) =>
+        verified.activeVersionCodes.includes(artifact.versionCode),
+    },
+  );
+}
+
+function publisherContext(options: Parameters<typeof executeProjectAndroidStep>[0]) {
+  return {
+    resolved: resolvePorts(options),
+    revision: options.inspection.desiredRevision,
     artifact: options.state.build,
-    ...options.access,
-  });
-  if (result.status === 'action-required') {
-    return { status: 'action-required', action: result.action };
-  }
-  if (result.status === 'failed') return { status: 'failed', error: result.failure };
-  const ok = result.value.activeVersionCodes.includes(options.state.build.versionCode);
-  options.state.verification = ok
-    ? { ok: true }
-    : {
-        ok: false,
-        issues: [
-          {
-            code: 'ANDROID_VERIFICATION_FAILED',
-            message: 'Published Android deployment verification failed.',
-            target: 'android',
-            provider: resolved.value.publishRegistration.descriptor.id,
-          },
-        ],
-      };
-  return ok
-    ? { status: 'completed' }
-    : failed('ANDROID_VERIFICATION_FAILED', 'Published Android deployment verification failed.');
+    state: options.state,
+    requestBase: {
+      packageName: options.packageName,
+      track: options.inspection.intent.track,
+      releaseStatus: options.inspection.intent.releaseStatus,
+      ...options.access,
+    },
+  };
 }
 
 function removeStep(): DeploymentStepOutcome {

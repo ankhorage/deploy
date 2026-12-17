@@ -5,27 +5,27 @@ import type { DeploymentRequiredAction } from './DeploymentRequiredAction';
 import type { DeploymentStepOutcome } from './DeploymentStepOutcome';
 
 export interface DeploymentStepExecutionRecord {
-  readonly step: DeploymentPlanStep;
   readonly outcome: DeploymentStepOutcome;
+  readonly step: DeploymentPlanStep;
 }
 
 export type DeploymentExecutionResult =
   | {
-      readonly status: 'blocked';
-      readonly diagnostics: readonly DeploymentPlanDiagnostic[];
-      readonly records: readonly DeploymentStepExecutionRecord[];
-    }
-  | {
-      readonly status: 'completed';
-      readonly records: readonly DeploymentStepExecutionRecord[];
-    }
-  | {
-      readonly status: 'action-required';
       readonly action: DeploymentRequiredAction;
       readonly records: readonly DeploymentStepExecutionRecord[];
+      readonly status: 'action-required';
     }
   | {
-      readonly status: 'failed';
+      readonly diagnostics: readonly DeploymentPlanDiagnostic[];
+      readonly records: readonly DeploymentStepExecutionRecord[];
+      readonly status: 'blocked';
+    }
+  | {
       readonly failure: DeploymentFailure;
       readonly records: readonly DeploymentStepExecutionRecord[];
+      readonly status: 'failed';
+    }
+  | {
+      readonly records: readonly DeploymentStepExecutionRecord[];
+      readonly status: 'completed';
     };

@@ -4,7 +4,7 @@ import type { DeploymentVerificationResult } from '../../domain/DeploymentVerifi
 import type { PreparedWebArtifact } from '../../targets/web/PreparedWebArtifact';
 
 export interface ProjectWebExecutionState {
-  artifact: PreparedWebArtifact | null;
-  publication: WebDeploymentPublication | null;
+  artifact: null | PreparedWebArtifact;
+  publication: null | WebDeploymentPublication;
   verification: DeploymentVerificationResult | null;
 }

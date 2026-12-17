@@ -1,10 +1,10 @@
 export type StoreListingField =
-  | 'name'
-  | 'summary'
   | 'description'
   | 'keywords'
-  | 'promotionalText'
-  | 'supportUrl'
   | 'marketingUrl'
+  | 'name'
   | 'privacyPolicyUrl'
-  | 'promoVideoUrl';
+  | 'promotionalText'
+  | 'promoVideoUrl'
+  | 'summary'
+  | 'supportUrl';

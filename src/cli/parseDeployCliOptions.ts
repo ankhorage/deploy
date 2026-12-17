@@ -4,6 +4,7 @@ import {
   ANDROID_DEPLOYMENT_TRACKS,
   type AndroidDeploymentTrack,
 } from '../domain/AndroidDeploymentIntent.js';
+
 import type { DeployCliOptions } from './DeployCliOptions.js';
 
 const BOOLEAN_FLAGS = new Set(['--dry-run', '--yes', '--json']);
@@ -18,17 +19,17 @@ const VALUE_FLAGS = new Set([
 ]);
 
 type ParseResult =
-  | { readonly ok: true; readonly options: DeployCliOptions }
-  | { readonly ok: false; readonly message: string };
+  | { readonly message: string; readonly ok: false }
+  | { readonly ok: true; readonly options: DeployCliOptions };
 
 interface DraftOptions {
-  projectRoot: string;
   dryRun: boolean;
-  yes: boolean;
   format: 'human' | 'json';
-  executionId?: string;
-  androidTrack?: AndroidDeploymentTrack;
+  projectRoot: string;
+  yes: boolean;
   androidBuildProfile?: string;
+  androidTrack?: AndroidDeploymentTrack;
+  executionId?: string;
   iosBuildProfile?: string;
   webAlias?: string;
   webEnvironment?: string;
@@ -68,7 +69,7 @@ export function parseDeployCliOptions(argv: readonly string[], cwd: string): Par
   return { ok: true, options: draft };
 }
 
-function markSeen(seen: Set<string>, token: string): string | null {
+function markSeen(seen: Set<string>, token: string): null | string {
   if (!token.startsWith('--')) return null;
   if (seen.has(token)) return `Deploy option ${token} may only be provided once.`;
   seen.add(token);
@@ -86,7 +87,7 @@ function applyValueFlag(
   flag: string,
   value: string,
   cwd: string,
-): string | null {
+): null | string {
   if (flag === '--project-root') draft.projectRoot = path.resolve(cwd, value);
   if (flag === '--execution-id') draft.executionId = value;
   if (flag === '--android-track') {
@@ -108,6 +109,6 @@ function invalidAndroidTrack(value: string): string {
   return `Invalid Android track: ${value}. Expected one of: ${ANDROID_DEPLOYMENT_TRACKS.join(', ')}.`;
 }
 
-function failure(message: string): { readonly ok: false; readonly message: string } {
+function failure(message: string): { readonly message: string; readonly ok: false } {
   return { ok: false, message };
 }

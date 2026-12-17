@@ -14,7 +14,7 @@ export type DeploymentPlanDiagnosticCode = (typeof DEPLOYMENT_PLAN_DIAGNOSTIC_CO
 
 export interface DeploymentPlanDiagnostic {
   readonly code: DeploymentPlanDiagnosticCode;
-  readonly target: AppDeployTargetId;
   readonly message: string;
+  readonly target: AppDeployTargetId;
   readonly stepId?: string;
 }

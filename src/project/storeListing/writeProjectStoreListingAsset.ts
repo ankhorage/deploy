@@ -1,5 +1,6 @@
 import { atomicWriteFile } from '../io/atomicWriteFile';
 import { resolveProjectDeploymentPaths } from '../resolveProjectDeploymentPaths';
+
 import { assertStoreListingAssetBytes } from './assertStoreListingAssetBytes';
 import { assertStoreListingAssetLocale } from './assertStoreListingAssetLocale';
 import type { ProjectStoreListing } from './ProjectStoreListing';
@@ -8,9 +9,9 @@ import { readProjectStoreListing } from './readProjectStoreListing';
 import { resolveProjectStoreListingAssetLocation } from './resolveProjectStoreListingAssetLocation';
 
 export async function writeProjectStoreListingAsset(options: {
-  readonly projectRoot: string;
-  readonly location: ProjectStoreListingAssetLocation;
   readonly data: Uint8Array;
+  readonly location: ProjectStoreListingAssetLocation;
+  readonly projectRoot: string;
 }): Promise<ProjectStoreListing> {
   const paths = resolveProjectDeploymentPaths(options.projectRoot);
   const resolved = resolveProjectStoreListingAssetLocation(paths, options.location);

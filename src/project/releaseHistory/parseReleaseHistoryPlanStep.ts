@@ -3,6 +3,7 @@ import type { ReleaseStepOperation } from '../../domain/release/ReleaseStepOpera
 import type { ReleaseStepRetry } from '../../domain/release/ReleaseStepRetry';
 import { hasOnlyKeys } from '../io/hasOnlyKeys';
 import { isRecord } from '../io/isRecord';
+import { parseUniqueNonEmptyStrings } from '../io/parseUniqueNonEmptyStrings';
 
 const KEYS = new Set(['id', 'target', 'operation', 'dependsOn', 'retry', 'irreversible']);
 const TARGETS = new Set(['web', 'android', 'ios', 'release']);
@@ -36,9 +37,9 @@ export function parseReleaseHistoryPlanStep(value: unknown): ReleasePlanStep {
 }
 
 function parseDependencies(value: unknown): readonly string[] {
-  if (!Array.isArray(value) || !value.every(isNonEmptyString)) throw invalid();
-  if (new Set(value).size !== value.length) throw invalid();
-  return value.slice();
+  const ids = parseUniqueNonEmptyStrings(value);
+  if (ids === undefined) throw invalid();
+  return ids;
 }
 
 function isTarget(value: unknown): value is ReleasePlanStep['target'] {

@@ -5,13 +5,13 @@ import type { DeploymentFailure } from '../../domain/DeploymentFailure';
 import type { DeploymentProviderSetupInspectionResult } from '../../domain/DeploymentProviderSetupInspectionResult';
 
 export interface ProjectWebDeploymentInspection {
-  readonly projectRoot: string;
-  readonly desired: AppDeployManifest;
   readonly current: DeploymentCurrentState;
-  readonly desiredRevision?: string;
+  readonly desired: AppDeployManifest;
+  readonly projectRoot: string;
   readonly setup: DeploymentProviderSetupInspectionResult | null;
+  readonly desiredRevision?: string;
 }
 
 export type ProjectWebDeploymentInspectionResult =
-  | { readonly ok: true; readonly inspection: ProjectWebDeploymentInspection }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly failure: DeploymentFailure; readonly ok: false }
+  | { readonly inspection: ProjectWebDeploymentInspection; readonly ok: true };

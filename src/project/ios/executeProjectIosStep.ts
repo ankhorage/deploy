@@ -1,6 +1,9 @@
 import type { DeploymentPlanStep } from '../../domain/DeploymentPlanStep';
 import type { DeploymentStepOutcome } from '../../domain/DeploymentStepOutcome';
 import { createIosDeploymentRevision } from '../../targets/ios/createIosDeploymentRevision';
+import { runProviderStepAsync } from '../utils/runProviderStepAsync.js';
+import { runStorePublishStepAsync } from '../utils/runStorePublishStepAsync.js';
+import { runStoreVerifyStepAsync } from '../utils/runStoreVerifyStepAsync.js';
 import type { ProjectIosDeploymentInspection } from './ProjectIosDeploymentInspection';
 import type { ProjectIosDeploymentRuntime } from './ProjectIosDeploymentRuntime';
 import type { ProjectIosExecutionState } from './ProjectIosExecutionState';
@@ -31,6 +34,10 @@ export async function executeProjectIosStep(options: {
   }
 }
 
+function resolvePorts(options: Parameters<typeof executeProjectIosStep>[0]) {
+  return resolveIosProviderPorts(options.inspection.desired, options.runtime);
+}
+
 async function prepareStep(
   options: Parameters<typeof executeProjectIosStep>[0],
 ): Promise<DeploymentStepOutcome> {
@@ -38,123 +45,101 @@ async function prepareStep(
   if (expected === undefined) {
     return failed('IOS_REVISION_MISSING', 'Planned iOS revision is missing.');
   }
-  const resolved = resolveIosProviderPorts(options.inspection.desired, options.runtime);
-  if (!resolved.ok) return { status: 'failed', error: resolved.failure };
-  const inspected = await resolved.value.builder.inspectAsync({
-    projectRoot: options.inspection.projectRoot,
-    bundleIdentifier: options.bundleIdentifier,
-    buildProfile: options.inspection.intent.buildProfile,
-    ...options.access,
+  return runProviderStepAsync({
+    resolved: resolvePorts(options),
+    invokeAsync: (ports) =>
+      ports.builder.inspectAsync({
+        projectRoot: options.inspection.projectRoot,
+        bundleIdentifier: options.bundleIdentifier,
+        buildProfile: options.inspection.intent.buildProfile,
+        ...options.access,
+      }),
+    onCompleted: (inspected) => {
+      const revision = createIosDeploymentRevision(
+        inspected.fingerprint,
+        options.inspection.intent,
+      );
+      if (revision !== expected) {
+        return failed(
+          'IOS_SOURCE_CHANGED_AFTER_PLAN',
+          'iOS source changed after the deployment plan was created.',
+        );
+      }
+      options.state.fingerprint = inspected.fingerprint;
+      return { status: 'completed' };
+    },
   });
-  if (inspected.status === 'action-required') {
-    return { status: 'action-required', action: inspected.action };
-  }
-  if (inspected.status === 'failed') return { status: 'failed', error: inspected.failure };
-  const revision = createIosDeploymentRevision(
-    inspected.value.fingerprint,
-    options.inspection.intent,
-  );
-  if (revision !== expected) {
-    return failed(
-      'IOS_SOURCE_CHANGED_AFTER_PLAN',
-      'iOS source changed after the deployment plan was created.',
-    );
-  }
-  options.state.fingerprint = inspected.value.fingerprint;
-  return { status: 'completed' };
 }
 
 async function buildStep(
   options: Parameters<typeof executeProjectIosStep>[0],
 ): Promise<DeploymentStepOutcome> {
-  if (options.state.fingerprint === null) {
+  const expectedFingerprint = options.state.fingerprint;
+  if (expectedFingerprint === null) {
     return failed('IOS_FINGERPRINT_MISSING', 'Prepared iOS fingerprint is missing.');
   }
-  const resolved = resolveIosProviderPorts(options.inspection.desired, options.runtime);
-  if (!resolved.ok) return { status: 'failed', error: resolved.failure };
-  const result = await resolved.value.builder.buildAsync({
-    projectRoot: options.inspection.projectRoot,
-    bundleIdentifier: options.bundleIdentifier,
-    buildProfile: options.inspection.intent.buildProfile,
-    expectedFingerprint: options.state.fingerprint,
-    version: options.inspection.intent.version,
-    ...options.access,
+  return runProviderStepAsync({
+    resolved: resolvePorts(options),
+    invokeAsync: (ports) =>
+      ports.builder.buildAsync({
+        projectRoot: options.inspection.projectRoot,
+        bundleIdentifier: options.bundleIdentifier,
+        buildProfile: options.inspection.intent.buildProfile,
+        expectedFingerprint,
+        version: options.inspection.intent.version,
+        ...options.access,
+      }),
+    onCompleted: (build) => {
+      options.state.build = build;
+      return { status: 'completed' };
+    },
   });
-  if (result.status === 'action-required') {
-    return { status: 'action-required', action: result.action };
-  }
-  if (result.status === 'failed') return { status: 'failed', error: result.failure };
-  options.state.build = result.value;
-  return { status: 'completed' };
 }
 
-async function publishStep(
+function publishStep(
   options: Parameters<typeof executeProjectIosStep>[0],
 ): Promise<DeploymentStepOutcome> {
-  const revision = options.inspection.desiredRevision;
-  if (options.state.build === null || revision === undefined) {
-    return failed('IOS_BUILD_MISSING', 'Completed iOS build is missing.');
-  }
-  const resolved = resolveIosProviderPorts(options.inspection.desired, options.runtime);
-  if (!resolved.ok) return { status: 'failed', error: resolved.failure };
-  const result = await resolved.value.publisher.publishAsync({
-    bundleIdentifier: options.bundleIdentifier,
-    version: options.inspection.intent.version,
-    revision,
-    artifact: options.state.build,
-    ...options.access,
-  });
-  if (result.status === 'action-required') {
-    return { status: 'action-required', action: result.action };
-  }
-  if (result.status === 'failed') return { status: 'failed', error: result.failure };
-  options.state.publication = result.value;
-  return { status: 'completed' };
+  return runStorePublishStepAsync(
+    {
+      ...publisherContext(options),
+      publishAsync: (ports, request) => ports.publisher.publishAsync(request),
+    },
+    failed('IOS_BUILD_MISSING', 'Completed iOS build is missing.'),
+  );
 }
 
-async function verifyStep(
+function verifyStep(
   options: Parameters<typeof executeProjectIosStep>[0],
 ): Promise<DeploymentStepOutcome> {
-  const revision = options.inspection.desiredRevision;
-  if (
-    options.state.publication === null ||
-    options.state.build === null ||
-    revision === undefined
-  ) {
-    return failed('IOS_PUBLICATION_MISSING', 'iOS publication result is missing.');
-  }
-  const resolved = resolveIosProviderPorts(options.inspection.desired, options.runtime);
-  if (!resolved.ok) return { status: 'failed', error: resolved.failure };
-  const result = await resolved.value.publisher.verifyAsync({
-    bundleIdentifier: options.bundleIdentifier,
-    version: options.inspection.intent.version,
-    revision,
+  return runStoreVerifyStepAsync(
+    {
+      ...publisherContext(options),
+      verifyAsync: (ports, request) => ports.publisher.verifyAsync(request),
+    },
+    failed('IOS_PUBLICATION_MISSING', 'iOS publication result is missing.'),
+    {
+      target: 'ios',
+      code: 'IOS_VERIFICATION_FAILED',
+      message: 'Published iOS deployment verification failed.',
+      isVerified: (verified, artifact) =>
+        verified.version === options.inspection.intent.version &&
+        verified.buildNumber === artifact.buildNumber,
+    },
+  );
+}
+
+function publisherContext(options: Parameters<typeof executeProjectIosStep>[0]) {
+  return {
+    resolved: resolvePorts(options),
+    revision: options.inspection.desiredRevision,
     artifact: options.state.build,
-    ...options.access,
-  });
-  if (result.status === 'action-required') {
-    return { status: 'action-required', action: result.action };
-  }
-  if (result.status === 'failed') return { status: 'failed', error: result.failure };
-  const ok =
-    result.value.version === options.inspection.intent.version &&
-    result.value.buildNumber === options.state.build.buildNumber;
-  options.state.verification = ok
-    ? { ok: true }
-    : {
-        ok: false,
-        issues: [
-          {
-            code: 'IOS_VERIFICATION_FAILED',
-            message: 'Published iOS deployment verification failed.',
-            target: 'ios',
-            provider: resolved.value.publishRegistration.descriptor.id,
-          },
-        ],
-      };
-  return ok
-    ? { status: 'completed' }
-    : failed('IOS_VERIFICATION_FAILED', 'Published iOS deployment verification failed.');
+    state: options.state,
+    requestBase: {
+      bundleIdentifier: options.bundleIdentifier,
+      version: options.inspection.intent.version,
+      ...options.access,
+    },
+  };
 }
 
 function removeStep(): DeploymentStepOutcome {

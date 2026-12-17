@@ -4,7 +4,7 @@ import type { StoreListingLocale } from './StoreListingLocale';
 export function storeListingLocaleFieldValue(
   listing: StoreListingLocale,
   field: StoreListingField,
-): string | readonly string[] | undefined {
+): readonly string[] | string | undefined {
   switch (field) {
     case 'name':
       return listing.name;

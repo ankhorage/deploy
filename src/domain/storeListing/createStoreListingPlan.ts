@@ -1,3 +1,5 @@
+import { createStatesPlan } from '../utils/createStatesPlan';
+
 import type { StoreListingAsset } from './StoreListingAsset';
 import type { StoreListingAssetSet } from './StoreListingAssetSet';
 import type { StoreListingDesiredState } from './StoreListingDesiredState';
@@ -10,20 +12,16 @@ import type { StoreListingRemoteAssetSet } from './StoreListingRemoteAssetSet';
 import type { StoreListingTargetState } from './StoreListingTargetState';
 
 export function createStoreListingPlan(options: {
-  readonly desired: StoreListingDesiredState;
   readonly currentRevision: string;
+  readonly desired: StoreListingDesiredState;
   readonly states: readonly StoreListingTargetState[];
 }): StoreListingPlan {
-  const diagnostics = options.states.flatMap((state) => state.diagnostics);
-  const steps = options.states.flatMap((state) => createTargetSteps(options.desired, state));
-  const blocked = diagnostics.some((diagnostic) => diagnostic.severity === 'error');
-  return {
-    status: blocked ? 'blocked' : steps.length === 0 ? 'no-change' : 'changes',
-    desiredRevision: options.desired.revision,
-    currentRevision: options.currentRevision,
-    steps: steps.slice().sort(compareSteps),
-    diagnostics,
-  };
+  return createStatesPlan({
+    ...options,
+    createDiagnostics: (_desired, state) => state.diagnostics,
+    createSteps: createTargetSteps,
+    compareSteps,
+  });
 }
 
 function createTargetSteps(

@@ -4,8 +4,8 @@ import type { DeploymentFailure } from '../../domain/DeploymentFailure';
 import { normalizeWebProviders } from '../../targets/web/normalizeWebProviders';
 
 export type NormalizeProjectWebDesiredResult =
-  | { readonly ok: true; readonly desired: AppDeployManifest; readonly enabled: boolean }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly desired: AppDeployManifest; readonly enabled: boolean; readonly ok: true }
+  | { readonly failure: DeploymentFailure; readonly ok: false };
 
 export function normalizeProjectWebDesired(
   deploy: AppDeployManifest | null,

@@ -12,6 +12,9 @@ import {
 } from '../../features/provider-registry/utils/providerSetupState.js';
 import { createAndroidDeploymentRevision } from '../../targets/android/createAndroidDeploymentRevision';
 import { isAndroidDeploymentIntentValid } from '../../targets/android/isAndroidDeploymentIntentValid';
+import { createDeploymentInspectionSuccess } from '../utils/createDeploymentInspectionSuccess.js';
+import { inspectBuildSetupAsync } from '../utils/inspectBuildSetupAsync.js';
+import { inspectPublishSetupAsync } from '../utils/inspectPublishSetupAsync.js';
 import { resolveDeployProject } from '../resolveDeployProject';
 import { normalizeProjectAndroidDesired } from './normalizeProjectAndroidDesired';
 import type { ProjectAndroidDeploymentAccess } from './ProjectAndroidDeploymentAccess';
@@ -129,72 +132,44 @@ async function inspectEnabledProject(
   ]);
 }
 
-async function inspectAndroidBuild(options: {
+function inspectAndroidBuild(options: {
   readonly projectRoot: string;
   readonly packageName: string;
   readonly intent: AndroidDeploymentIntent;
   readonly access: ReturnType<typeof resolveProjectAndroidDeploymentAccess>;
   readonly setup: DeploymentProviderSetupInspectionResult;
   readonly ports: AndroidProviderPorts;
-}): Promise<
-  | {
-      readonly ok: true;
-      readonly setup: DeploymentProviderSetupInspectionResult;
-      readonly fingerprint?: string;
-    }
-  | { readonly ok: false; readonly failure: DeploymentFailure }
-> {
-  if (!isProviderSetupReady(options.setup, 'build')) return { ok: true, setup: options.setup };
-  const result = await options.ports.builder.inspectAsync({
-    projectRoot: options.projectRoot,
-    packageName: options.packageName,
-    buildProfile: options.intent.buildProfile,
-    ...options.access,
+}) {
+  return inspectBuildSetupAsync({
+    setup: options.setup,
+    providerId: options.ports.buildRegistration.descriptor.id,
+    inspectAsync: () =>
+      options.ports.builder.inspectAsync({
+        projectRoot: options.projectRoot,
+        packageName: options.packageName,
+        buildProfile: options.intent.buildProfile,
+        ...options.access,
+      }),
   });
-  if (result.status === 'failed') return { ok: false, failure: result.failure };
-  if (result.status === 'action-required') {
-    return {
-      ok: true,
-      setup: providerActionSetup(
-        options.ports.buildRegistration.descriptor.id,
-        'build',
-        result.action,
-      ),
-    };
-  }
-  return { ok: true, setup: options.setup, fingerprint: result.value.fingerprint };
 }
 
-async function inspectAndroidPublish(options: {
+function inspectAndroidPublish(options: {
   readonly packageName: string;
   readonly intent: AndroidDeploymentIntent;
   readonly access: ReturnType<typeof resolveProjectAndroidDeploymentAccess>;
   readonly setup: DeploymentProviderSetupInspectionResult;
   readonly ports: AndroidProviderPorts;
-}): Promise<{
-  readonly setup: DeploymentProviderSetupInspectionResult;
-  readonly inspection: AndroidPublishInspection | null;
-}> {
-  if (!isProviderSetupReady(options.setup, 'publish')) {
-    return { setup: options.setup, inspection: null };
-  }
-  const result = await options.ports.publisher.inspectAsync({
-    packageName: options.packageName,
-    track: options.intent.track,
-    ...options.access,
+}) {
+  return inspectPublishSetupAsync({
+    setup: options.setup,
+    providerId: options.ports.publishRegistration.descriptor.id,
+    inspectAsync: () =>
+      options.ports.publisher.inspectAsync({
+        packageName: options.packageName,
+        track: options.intent.track,
+        ...options.access,
+      }),
   });
-  if (result.status === 'completed') return { setup: options.setup, inspection: result.value };
-  if (result.status === 'failed') {
-    return { setup: { ok: false, failure: result.failure }, inspection: null };
-  }
-  return {
-    setup: providerActionSetup(
-      options.ports.publishRegistration.descriptor.id,
-      'publish',
-      result.action,
-    ),
-    inspection: null,
-  };
 }
 
 function success(
@@ -205,17 +180,14 @@ function success(
   desiredRevision: string | undefined,
   setups: readonly DeploymentProviderSetupInspectionResult[],
 ): ProjectAndroidDeploymentInspectionResult {
-  return {
-    ok: true,
-    inspection: {
-      projectRoot,
-      desired,
-      current,
-      intent,
-      ...(desiredRevision === undefined ? {} : { desiredRevision }),
-      setups,
-    },
-  };
+  return createDeploymentInspectionSuccess({
+    projectRoot,
+    desired,
+    current,
+    intent,
+    desiredRevision,
+    setups,
+  });
 }
 
 function invalidIntent(): ProjectAndroidDeploymentInspectionResult {

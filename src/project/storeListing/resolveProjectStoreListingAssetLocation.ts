@@ -2,6 +2,7 @@ import path from 'node:path';
 
 import { normalizeStoreListingLocale } from '../../domain/storeListing/normalizeStoreListingLocale';
 import type { ProjectDeploymentPaths } from '../ProjectDeploymentPaths';
+
 import type { ProjectStoreListingAssetLocation } from './ProjectStoreListingAssetLocation';
 import type { ResolvedProjectStoreListingAssetLocation } from './ResolvedProjectStoreListingAssetLocation';
 

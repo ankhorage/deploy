@@ -16,9 +16,9 @@ export const DEPLOYMENT_CHANGE_REASONS = [
 export type DeploymentChangeReason = (typeof DEPLOYMENT_CHANGE_REASONS)[number];
 
 export interface DeploymentTargetChange {
-  readonly target: AppDeployTargetId;
-  readonly kind: DeploymentChangeKind;
-  readonly desired: DeploymentObservedTarget | null;
   readonly current: DeploymentObservedTarget | null;
+  readonly desired: DeploymentObservedTarget | null;
+  readonly kind: DeploymentChangeKind;
   readonly reason: DeploymentChangeReason;
+  readonly target: AppDeployTargetId;
 }

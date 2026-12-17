@@ -1,12 +1,13 @@
 import type { ReleasePlanStep } from '../../domain/release/ReleasePlanStep';
 import type { ReleaseMutationResult } from '../../engine/release/ReleaseMutationResult';
+
 import type { ProjectReleaseMutationContext } from './ProjectReleaseMutationContext';
 import type { ProjectReleaseRuntime } from './ProjectReleaseRuntime';
 
 export function publishProjectReleaseTarget(options: {
-  readonly step: ReleasePlanStep;
   readonly context: ProjectReleaseMutationContext;
   readonly runtime: ProjectReleaseRuntime;
+  readonly step: ReleasePlanStep;
 }): Promise<ReleaseMutationResult> {
   const publish = {
     projectRoot: options.context.projectRoot,

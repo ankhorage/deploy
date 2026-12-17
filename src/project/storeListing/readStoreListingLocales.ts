@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import type { StoreListingLocale } from '../../domain/storeListing/StoreListingLocale';
 import { isMissingPathError } from '../io/isMissingPathError';
+
 import { parseStoreListingLocale } from './parseStoreListingLocale';
 
 export async function readStoreListingLocales(

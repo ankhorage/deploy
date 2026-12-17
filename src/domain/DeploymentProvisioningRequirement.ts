@@ -6,15 +6,15 @@ import type {
 } from './DeploymentRequiredAction';
 
 export interface DeploymentAutomatedProvisioningRequirement {
-  readonly type: 'automated';
-  readonly id: string;
-  readonly provider: string;
-  readonly target?: AppDeployTargetId;
   readonly code: string;
+  readonly id: string;
   readonly message: string;
+  readonly provider: string;
+  readonly type: 'automated';
+  readonly target?: AppDeployTargetId;
 }
 
 export type DeploymentProvisioningRequirement =
   | DeploymentAutomatedProvisioningRequirement
-  | { readonly type: 'authentication'; readonly action: DeploymentAuthenticationRequiredAction }
-  | { readonly type: 'manual-action'; readonly action: DeploymentManualAction };
+  | { readonly action: DeploymentAuthenticationRequiredAction; readonly type: 'authentication' }
+  | { readonly action: DeploymentManualAction; readonly type: 'manual-action' };

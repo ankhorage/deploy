@@ -1,6 +1,7 @@
 import type { AnkhCliRunResult, AnkhConfirmationResult } from '@ankhorage/ankh';
 
 import type { DeploymentFailure, ReleasePlan } from '../index.js';
+
 import { createDeployCliConfirmationEnvelope } from './createDeployCliConfirmationEnvelope.js';
 import { createDeployCliExecutionEnvelope } from './createDeployCliExecutionEnvelope.js';
 import { createDeployCliFailureEnvelope } from './createDeployCliFailureEnvelope.js';
@@ -134,7 +135,7 @@ function reportPlanOutcome(
 function reportFailure(
   input: DeployCliInput,
   format: 'human' | 'json',
-  phase: 'input' | 'inspect' | 'execute',
+  phase: 'execute' | 'input' | 'inspect',
   failure: DeploymentFailure,
 ): AnkhCliRunResult {
   if (format === 'json') {

@@ -1,7 +1,6 @@
+import { expect, test } from 'bun:test';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 import { expectRejects } from './expectRejects.test';
 import { createHistoryRecord } from './historyTestSupport.test';

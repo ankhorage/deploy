@@ -5,11 +5,12 @@ import type { ReleaseObservedState } from '../../domain/release/ReleaseObservedS
 import type { ReleasePlan } from '../../domain/release/ReleasePlan';
 import type { ReleasePlanStep } from '../../domain/release/ReleasePlanStep';
 import type { ReleaseReconcileResult } from '../../domain/release/ReleaseReconcileResult';
+
 import type { ReleaseMutationResult } from './ReleaseMutationResult';
 
 const MAX_MUTATIONS = 32;
 
-type InspectRelease = () => Promise<ReleaseObservedState | null>;
+type InspectRelease = () => Promise<null | ReleaseObservedState>;
 type MutateRelease = (
   step: ReleasePlanStep,
   current: ReleaseObservedState,
@@ -17,9 +18,9 @@ type MutateRelease = (
 
 export async function executeReleasePlan(options: {
   readonly desired: ReleaseDesiredState;
-  readonly plan: ReleasePlan;
   readonly inspect: InspectRelease;
   readonly mutate: MutateRelease;
+  readonly plan: ReleasePlan;
 }): Promise<ReleaseReconcileResult> {
   let expectedRevision = options.plan.currentRevision;
   const executed: string[] = [];
@@ -52,14 +53,14 @@ function terminalResult(
   plan: ReleasePlan,
   revision: string,
   executed: readonly string[],
-): ReleaseReconcileResult | null {
+): null | ReleaseReconcileResult {
   if (plan.status === 'no-change') return result('completed', plan, revision, executed);
   if (plan.status === 'waiting') return result('waiting', plan, revision, executed);
   if (plan.status === 'blocked') return result('blocked', plan, revision, executed);
   return null;
 }
 
-function firstMutationStep(steps: readonly ReleasePlanStep[]): ReleasePlanStep | null {
+function firstMutationStep(steps: readonly ReleasePlanStep[]): null | ReleasePlanStep {
   return steps.find((step) => step.operation !== 'verify' && step.operation !== 'record') ?? null;
 }
 
@@ -69,7 +70,7 @@ function mutationResult(
   executed: readonly string[],
   step: ReleasePlanStep,
   mutation: ReleaseMutationResult,
-): ReleaseReconcileResult | null {
+): null | ReleaseReconcileResult {
   if (mutation.status === 'completed') return null;
   return {
     status: mutation.status,
@@ -86,7 +87,7 @@ async function verifyReadback(
   step: ReleasePlanStep,
   previousRevision: string,
   executed: readonly string[],
-): Promise<{ readonly revision: string; readonly result: ReleaseReconcileResult | null }> {
+): Promise<{ readonly result: null | ReleaseReconcileResult; readonly revision: string }> {
   const current = await options.inspect();
   if (current === null) {
     return {
@@ -144,7 +145,7 @@ function failed(
 }
 
 function result(
-  status: 'completed' | 'waiting' | 'blocked',
+  status: 'blocked' | 'completed' | 'waiting',
   plan: ReleasePlan,
   revision: string,
   executed: readonly string[],

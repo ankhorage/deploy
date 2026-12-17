@@ -4,7 +4,7 @@ import type { DeploymentTargetChange } from './DeploymentTargetChange';
 
 export interface DeploymentPlan {
   readonly changes: readonly DeploymentTargetChange[];
-  readonly steps: readonly DeploymentPlanStep[];
   readonly diagnostics: readonly DeploymentPlanDiagnostic[];
   readonly executable: boolean;
+  readonly steps: readonly DeploymentPlanStep[];
 }

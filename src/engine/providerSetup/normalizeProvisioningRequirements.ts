@@ -1,4 +1,5 @@
 import type { DeploymentProvisioningRequirement } from '../../domain/DeploymentProvisioningRequirement';
+
 import { isRecord } from './isRecord';
 import { normalizeAuthenticationAction } from './normalizeAuthenticationAction';
 import { normalizeAutomatedProvisioningRequirement } from './normalizeAutomatedProvisioningRequirement';
@@ -7,7 +8,7 @@ import { normalizeManualAction } from './normalizeManualAction';
 export function normalizeProvisioningRequirements(
   value: unknown,
   provider: string,
-): readonly DeploymentProvisioningRequirement[] | null {
+): null | readonly DeploymentProvisioningRequirement[] {
   if (!Array.isArray(value)) return null;
   const seenAutomatedIds = new Set<string>();
   const requirements: DeploymentProvisioningRequirement[] = [];

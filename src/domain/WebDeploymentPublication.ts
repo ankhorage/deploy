@@ -1,8 +1,8 @@
 export interface WebDeploymentPublication {
-  readonly target: 'web';
-  readonly revision: string;
-  readonly provider: string;
   readonly deploymentId: string;
-  readonly url: string;
   readonly production: boolean;
+  readonly provider: string;
+  readonly revision: string;
+  readonly target: 'web';
+  readonly url: string;
 }

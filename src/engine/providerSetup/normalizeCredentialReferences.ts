@@ -1,11 +1,12 @@
 import type { DeploymentCredentialReference } from '../../domain/DeploymentCredentialReference';
+
 import { isNonEmptyString } from './isNonEmptyString';
 import { isRecord } from './isRecord';
 
 export function normalizeCredentialReferences(
   value: unknown,
   provider: string,
-): readonly DeploymentCredentialReference[] | null {
+): null | readonly DeploymentCredentialReference[] {
   if (!Array.isArray(value)) return null;
 
   const references: DeploymentCredentialReference[] = [];

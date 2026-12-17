@@ -6,17 +6,18 @@ import type {
 
 import type { DeploymentFailure } from '../../domain/DeploymentFailure';
 import { findDeploymentProvider } from '../../features/provider-registry/utils/findDeploymentProvider.js';
+
 import type { ProjectWebDeploymentRuntime } from './ProjectWebDeploymentRuntime';
 
 interface WebProviderPort {
   readonly providers: Required<Pick<AppDeployProviderSelection, 'publish'>>;
-  readonly registration: DeploymentProviderRegistration;
   readonly publisher: WebDeploymentPublisher;
+  readonly registration: DeploymentProviderRegistration;
 }
 
 export type WebProviderPortResult =
-  | { readonly ok: true; readonly value: WebProviderPort }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly failure: DeploymentFailure; readonly ok: false }
+  | { readonly ok: true; readonly value: WebProviderPort };
 
 /*** Resolve the Web publish port from the authored provider id. */
 export function resolveWebProviderPort(

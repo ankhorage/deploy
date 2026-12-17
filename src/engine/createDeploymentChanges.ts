@@ -7,11 +7,12 @@ import {
 import type { DeploymentCurrentState } from '../domain/DeploymentCurrentState';
 import type { DeploymentDesiredRevisions } from '../domain/DeploymentDesiredRevisions';
 import type { DeploymentTargetChange } from '../domain/DeploymentTargetChange';
+
 import { areTargetConfigurationsEqual, getCurrentTarget, getDesiredTarget } from './targetSnapshot';
 
 export interface CreateDeploymentChangesInput {
-  readonly desired: AppDeployManifest;
   readonly current: DeploymentCurrentState;
+  readonly desired: AppDeployManifest;
   readonly desiredRevisions?: DeploymentDesiredRevisions;
 }
 

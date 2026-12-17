@@ -1,8 +1,10 @@
-import type { AnkhCommandContext } from '@ankhorage/ankh';
 import { expect, test } from 'bun:test';
+
+import type { AnkhCommandContext } from '@ankhorage/ankh';
 
 import type { DeploymentRequiredAction, ReleasePlan, ReleaseReconcileResult } from '../index.js';
 import type { ProjectReleaseExecution, ProjectReleaseInspection } from '../project/index.js';
+
 import { DEPLOY_CLI_EXIT_CODES } from './DeployCliExitCodes.js';
 import type { DeployCliRuntime } from './DeployCliRuntime.js';
 import { handleDeployCliCommand } from './handleDeployCliCommand.js';
@@ -27,11 +29,11 @@ const basePlan: ReleasePlan = {
 test('action-required inspection cannot be bypassed by --yes', async () => {
   let executions = 0;
   const action: DeploymentRequiredAction = {
-    type: 'authentication',
-    provider: 'eas',
-    target: 'web',
     code: 'AUTH_REQUIRED',
     message: 'Authenticate first.',
+    provider: 'eas',
+    target: 'web',
+    type: 'authentication',
   };
   const runtime = createRuntime({ actions: [action] }, completed(), () => {
     executions += 1;
@@ -159,8 +161,8 @@ function createRuntime(
 
 function createContext(confirmation: 'confirmed' | 'declined' | 'unavailable'): {
   readonly context: AnkhCommandContext;
-  readonly stdout: { value: string };
   readonly stderr: { value: string };
+  readonly stdout: { value: string };
 } {
   const stdout = { value: '' };
   const stderr = { value: '' };

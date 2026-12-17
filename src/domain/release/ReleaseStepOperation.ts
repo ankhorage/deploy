@@ -1,10 +1,10 @@
 export type ReleaseStepOperation =
-  | 'prepare'
   | 'build'
+  | 'prepare'
   | 'publish'
-  | 'sync-notes'
-  | 'submit-review'
+  | 'record'
   | 'release'
   | 'rollout'
-  | 'verify'
-  | 'record';
+  | 'submit-review'
+  | 'sync-notes'
+  | 'verify';

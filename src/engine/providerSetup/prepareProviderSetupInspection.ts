@@ -3,6 +3,7 @@ import type { AppDeployTargetId } from '@ankhorage/contracts/deploy';
 import type { DeploymentProviderSetupAdapter } from '../../domain/DeploymentProviderSetupAdapter';
 import type { DeploymentProviderSetupContext } from '../../domain/DeploymentProviderSetupContext';
 import type { DeploymentProviderSetupInspectionResult } from '../../domain/DeploymentProviderSetupInspectionResult';
+
 import { createProviderSetupContext } from './createProviderSetupContext';
 import { createProviderSetupFailure } from './createProviderSetupFailure';
 import { createTrackedSecretResolver } from './createTrackedSecretResolver';
@@ -12,11 +13,11 @@ import { normalizeCredentialReferences } from './normalizeCredentialReferences';
 
 export type PreparedProviderSetupInspection =
   | {
+      readonly context: DeploymentProviderSetupContext;
       readonly ok: true;
       readonly provider: string;
-      readonly target: AppDeployTargetId | undefined;
-      readonly context: DeploymentProviderSetupContext;
       readonly secrets: ReadonlySet<string>;
+      readonly target: AppDeployTargetId | undefined;
     }
   | { readonly ok: false; readonly result: DeploymentProviderSetupInspectionResult };
 

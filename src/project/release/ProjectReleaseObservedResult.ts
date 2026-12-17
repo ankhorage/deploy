@@ -4,8 +4,8 @@ import type { ReleaseObservedState } from '../../domain/release/ReleaseObservedS
 
 export type ProjectReleaseObservedResult =
   | {
-      readonly ok: true;
-      readonly observed: ReleaseObservedState;
       readonly actions: readonly DeploymentRequiredAction[];
+      readonly observed: ReleaseObservedState;
+      readonly ok: true;
     }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly failure: DeploymentFailure; readonly ok: false };

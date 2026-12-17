@@ -20,7 +20,7 @@
  * mutation in JSON/CI mode therefore requires explicit `--yes`.
  */
 export const DEPLOY_CLI_ENVIRONMENT = {
-  googlePlayServiceAccountJson: 'ANKH_DEPLOY_GOOGLE_PLAY_SERVICE_ACCOUNT_JSON',
   appStoreConnectApiKeyJson: 'ANKH_DEPLOY_APP_STORE_CONNECT_API_KEY_JSON',
   easToken: 'ANKH_DEPLOY_EAS_TOKEN',
+  googlePlayServiceAccountJson: 'ANKH_DEPLOY_GOOGLE_PLAY_SERVICE_ACCOUNT_JSON',
 } as const;

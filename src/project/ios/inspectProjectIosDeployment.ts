@@ -12,6 +12,9 @@ import {
 } from '../../features/provider-registry/utils/providerSetupState.js';
 import { createIosDeploymentRevision } from '../../targets/ios/createIosDeploymentRevision';
 import { isIosDeploymentIntentValid } from '../../targets/ios/isIosDeploymentIntentValid';
+import { createDeploymentInspectionSuccess } from '../utils/createDeploymentInspectionSuccess.js';
+import { inspectBuildSetupAsync } from '../utils/inspectBuildSetupAsync.js';
+import { inspectPublishSetupAsync } from '../utils/inspectPublishSetupAsync.js';
 import { resolveDeployProject } from '../resolveDeployProject';
 import { normalizeProjectIosDesired } from './normalizeProjectIosDesired';
 import type { ProjectIosDeploymentAccess } from './ProjectIosDeploymentAccess';
@@ -124,72 +127,44 @@ async function inspectEnabledProject(
   ]);
 }
 
-async function inspectIosBuild(options: {
+function inspectIosBuild(options: {
   readonly projectRoot: string;
   readonly bundleIdentifier: string;
   readonly intent: IosDeploymentIntent;
   readonly access: ReturnType<typeof resolveProjectIosDeploymentAccess>;
   readonly setup: DeploymentProviderSetupInspectionResult;
   readonly ports: IosProviderPorts;
-}): Promise<
-  | {
-      readonly ok: true;
-      readonly setup: DeploymentProviderSetupInspectionResult;
-      readonly fingerprint?: string;
-    }
-  | { readonly ok: false; readonly failure: DeploymentFailure }
-> {
-  if (!isProviderSetupReady(options.setup, 'build')) return { ok: true, setup: options.setup };
-  const result = await options.ports.builder.inspectAsync({
-    projectRoot: options.projectRoot,
-    bundleIdentifier: options.bundleIdentifier,
-    buildProfile: options.intent.buildProfile,
-    ...options.access,
+}) {
+  return inspectBuildSetupAsync({
+    setup: options.setup,
+    providerId: options.ports.buildRegistration.descriptor.id,
+    inspectAsync: () =>
+      options.ports.builder.inspectAsync({
+        projectRoot: options.projectRoot,
+        bundleIdentifier: options.bundleIdentifier,
+        buildProfile: options.intent.buildProfile,
+        ...options.access,
+      }),
   });
-  if (result.status === 'failed') return { ok: false, failure: result.failure };
-  if (result.status === 'action-required') {
-    return {
-      ok: true,
-      setup: providerActionSetup(
-        options.ports.buildRegistration.descriptor.id,
-        'build',
-        result.action,
-      ),
-    };
-  }
-  return { ok: true, setup: options.setup, fingerprint: result.value.fingerprint };
 }
 
-async function inspectIosPublish(options: {
+function inspectIosPublish(options: {
   readonly bundleIdentifier: string;
   readonly intent: IosDeploymentIntent;
   readonly access: ReturnType<typeof resolveProjectIosDeploymentAccess>;
   readonly setup: DeploymentProviderSetupInspectionResult;
   readonly ports: IosProviderPorts;
-}): Promise<{
-  readonly setup: DeploymentProviderSetupInspectionResult;
-  readonly inspection: IosPublishInspection | null;
-}> {
-  if (!isProviderSetupReady(options.setup, 'publish')) {
-    return { setup: options.setup, inspection: null };
-  }
-  const result = await options.ports.publisher.inspectAsync({
-    bundleIdentifier: options.bundleIdentifier,
-    version: options.intent.version,
-    ...options.access,
+}) {
+  return inspectPublishSetupAsync({
+    setup: options.setup,
+    providerId: options.ports.publishRegistration.descriptor.id,
+    inspectAsync: () =>
+      options.ports.publisher.inspectAsync({
+        bundleIdentifier: options.bundleIdentifier,
+        version: options.intent.version,
+        ...options.access,
+      }),
   });
-  if (result.status === 'completed') return { setup: options.setup, inspection: result.value };
-  if (result.status === 'failed') {
-    return { setup: { ok: false, failure: result.failure }, inspection: null };
-  }
-  return {
-    setup: providerActionSetup(
-      options.ports.publishRegistration.descriptor.id,
-      'publish',
-      result.action,
-    ),
-    inspection: null,
-  };
 }
 
 function success(
@@ -200,17 +175,14 @@ function success(
   desiredRevision: string | undefined,
   setups: readonly DeploymentProviderSetupInspectionResult[],
 ): ProjectIosDeploymentInspectionResult {
-  return {
-    ok: true,
-    inspection: {
-      projectRoot,
-      desired,
-      current,
-      intent,
-      ...(desiredRevision === undefined ? {} : { desiredRevision }),
-      setups,
-    },
-  };
+  return createDeploymentInspectionSuccess({
+    projectRoot,
+    desired,
+    current,
+    intent,
+    desiredRevision,
+    setups,
+  });
 }
 
 function invalidIntent(): ProjectIosDeploymentInspectionResult {

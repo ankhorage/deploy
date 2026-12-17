@@ -1,6 +1,8 @@
 import type { ReleaseReconcileResult } from '../../domain/release/ReleaseReconcileResult';
 import { hasOnlyKeys } from '../io/hasOnlyKeys';
 import { isRecord } from '../io/isRecord';
+import { parseUniqueNonEmptyStrings } from '../io/parseUniqueNonEmptyStrings';
+
 import { parseReleaseHistoryPlan } from './parseReleaseHistoryPlan';
 
 const KEYS = new Set([
@@ -38,9 +40,9 @@ export function parseReleaseHistoryResult(value: unknown): ReleaseReconcileResul
 }
 
 function parseStepIds(value: unknown): readonly string[] {
-  if (!Array.isArray(value) || !value.every(isNonEmptyString)) throw invalid();
-  if (new Set(value).size !== value.length) throw invalid();
-  return value.slice();
+  const ids = parseUniqueNonEmptyStrings(value);
+  if (ids === undefined) throw invalid();
+  return ids;
 }
 
 function parseOptionalString(value: unknown): string | undefined {

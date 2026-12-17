@@ -6,10 +6,10 @@ import type { DeploymentProvisioningRequirement } from '../domain/DeploymentProv
 import type { DeploymentStepOutcome } from '../domain/DeploymentStepOutcome';
 
 export interface ProjectSetupBlockingOptions {
-  readonly target: AppDeployTargetId;
   readonly capability: DeploymentCapability;
   readonly incompleteCode: string;
   readonly incompleteMessage: string;
+  readonly target: AppDeployTargetId;
   readonly unavailableCode: string;
   readonly unavailableMessage: string;
 }

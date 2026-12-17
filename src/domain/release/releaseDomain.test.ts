@@ -14,7 +14,7 @@ test('release revision is deterministic across target and note ordering', () => 
       { locale: 'en-US', text: 'New' },
     ],
     rollout: {
-      android: { mode: 'staged', initialFraction: '0.1' },
+      android: { initialFraction: '0.1', mode: 'staged' },
       ios: { mode: 'staged' },
     },
   });
@@ -26,7 +26,7 @@ test('release revision is deterministic across target and note ordering', () => 
       { locale: 'de-CH', text: 'Neu' },
     ],
     rollout: {
-      android: { mode: 'staged', initialFraction: '0.1' },
+      android: { initialFraction: '0.1', mode: 'staged' },
       ios: { mode: 'staged' },
     },
   });

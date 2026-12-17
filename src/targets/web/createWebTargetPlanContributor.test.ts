@@ -1,9 +1,10 @@
 import { expect, test } from 'bun:test';
 
 import type { DeploymentTargetChange } from '../../domain/DeploymentTargetChange';
+
 import { createWebTargetPlanContributor } from './createWebTargetPlanContributor';
 
-function webChange(kind: 'create' | 'update' | 'remove'): DeploymentTargetChange {
+function webChange(kind: 'create' | 'remove' | 'update'): DeploymentTargetChange {
   const current = {
     target: 'web' as const,
     providers: { build: 'expo', publish: 'eas' },

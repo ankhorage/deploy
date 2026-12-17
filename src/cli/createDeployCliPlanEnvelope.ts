@@ -1,10 +1,9 @@
 import type { ReleasePlan } from '../index.js';
 import type { ProjectReleaseInspection } from '../project/index.js';
+
+import { createDeployCliReleaseSummary } from './createDeployCliReleaseSummary';
 import type { DeployCliJsonEnvelope } from './DeployCliJsonEnvelope.js';
 import type { DeployCliPlanOutcome } from './DeployCliPlanOutcome.js';
-import { redactDeployCliActions } from './redactDeployCliActions.js';
-import { redactDeployCliPlan } from './redactDeployCliPlan.js';
-import { redactDeployCliText } from './redactDeployCliText.js';
 
 export function createDeployCliPlanEnvelope(
   inspection: ProjectReleaseInspection,
@@ -18,12 +17,6 @@ export function createDeployCliPlanEnvelope(
     phase: 'plan',
     status: outcome.status,
     exitCode: outcome.exitCode,
-    release: {
-      version: redactDeployCliText(inspection.desired.version, env),
-      targets: inspection.desired.targets,
-      revision: redactDeployCliText(inspection.desired.revision, env),
-    },
-    plan: redactDeployCliPlan(plan, env),
-    actions: redactDeployCliActions(inspection.actions, env),
+    ...createDeployCliReleaseSummary(inspection, plan, env),
   };
 }

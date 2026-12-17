@@ -4,6 +4,9 @@ import type { DeploymentStepOutcome } from '../../domain/DeploymentStepOutcome';
 import { executeDeploymentPlan } from '../../engine/executeDeploymentPlan';
 import { inspectRegisteredDeploymentProviderSetup } from '../../features/provider-registry/adapters/inbound/inspectRegisteredDeploymentProviderSetup.js';
 import { areDeploymentPlansEqual } from '../areDeploymentPlansEqual';
+import { createPreflightDeploymentExecution } from '../utils/createPreflightDeploymentExecution.js';
+import { executeNoChangeDeploymentPlanAsync } from '../utils/executeNoChangeDeploymentPlanAsync.js';
+import { finalizeDeploymentExecutionAsync } from '../utils/finalizeDeploymentExecutionAsync.js';
 import { projectSetupBlockingOutcome } from '../setupBlockingOutcome';
 import { createProjectAndroidDeploymentPlan } from './createProjectAndroidDeploymentPlan';
 import { executeProjectAndroidStep } from './executeProjectAndroidStep';
@@ -131,32 +134,25 @@ async function finalizeExecution(
   state: ProjectAndroidExecutionState,
   runtime: ProjectAndroidDeploymentRuntime,
 ): Promise<ProjectAndroidDeploymentExecution> {
-  if (
-    execution.status !== 'completed' ||
-    state.publication === null ||
-    state.verification?.ok !== true
-  ) {
-    return result(execution, state, false);
-  }
-  const history = await recordProjectAndroidDeployment({
-    inspection: options.inspection,
-    publication: state.publication,
-    plan: options.plan,
+  return finalizeDeploymentExecutionAsync({
     execution,
+    publication: state.publication,
     verification: state.verification,
-    recordedAt: runtime.now().toISOString(),
+    createResult: (historyRecorded) => result(execution, state, historyRecorded),
+    recordAsync: ({ publication, verification }) =>
+      recordProjectAndroidDeployment({
+        inspection: options.inspection,
+        publication,
+        plan: options.plan,
+        execution,
+        verification,
+        recordedAt: runtime.now().toISOString(),
+      }),
   });
-  return history.recorded
-    ? result(execution, state, true)
-    : { ...result(execution, state, false), historyFailure: history.failure };
 }
 
-async function executeNoChange(plan: DeploymentPlan): Promise<ProjectAndroidDeploymentExecution> {
-  const execution = await executeDeploymentPlan({
-    plan,
-    executeStep: () => Promise.resolve({ status: 'completed' }),
-  });
-  return { execution, publication: null, verification: null, historyRecorded: false };
+function executeNoChange(plan: DeploymentPlan): Promise<ProjectAndroidDeploymentExecution> {
+  return executeNoChangeDeploymentPlanAsync(plan);
 }
 
 async function executeRemove(
@@ -186,21 +182,10 @@ async function executeRemove(
 }
 
 function fromPreflight(outcome: DeploymentStepOutcome): ProjectAndroidDeploymentExecution {
-  const execution: DeploymentExecutionResult =
-    outcome.status === 'action-required'
-      ? { status: 'action-required', action: outcome.action, records: [] }
-      : {
-          status: 'failed',
-          failure:
-            outcome.status === 'failed'
-              ? outcome.error
-              : {
-                  code: 'ANDROID_PREFLIGHT_FAILED',
-                  message: 'Android deployment preflight failed.',
-                },
-          records: [],
-        };
-  return { execution, publication: null, verification: null, historyRecorded: false };
+  return createPreflightDeploymentExecution(outcome, {
+    code: 'ANDROID_PREFLIGHT_FAILED',
+    message: 'Android deployment preflight failed.',
+  });
 }
 
 function result(

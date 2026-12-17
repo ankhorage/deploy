@@ -4,12 +4,13 @@ import path from 'node:path';
 
 import type { DeploymentFailure } from '../../domain/DeploymentFailure';
 import type { DeploymentProcessRunner } from '../../runtime/process/DeploymentProcessRunner';
+
 import { hashWebExport } from './hashWebExport';
 import type { PreparedWebArtifact } from './PreparedWebArtifact';
 
 export type PrepareWebArtifactResult =
-  | { readonly ok: true; readonly artifact: PreparedWebArtifact }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly artifact: PreparedWebArtifact; readonly ok: true }
+  | { readonly failure: DeploymentFailure; readonly ok: false };
 
 export async function prepareWebArtifact(options: {
   readonly projectRoot: string;
@@ -28,8 +29,8 @@ export async function prepareWebArtifact(options: {
       failure: {
         code: 'WEB_EXPORT_FAILED',
         message: 'Web artifact export failed.',
-        target: 'web',
         provider: 'expo',
+        target: 'web',
       },
     };
   }
@@ -42,8 +43,8 @@ export async function prepareWebArtifact(options: {
       failure: {
         code: 'WEB_EXPORT_INVALID',
         message: 'Web artifact could not be normalized.',
-        target: 'web',
         provider: 'expo',
+        target: 'web',
       },
     };
   }

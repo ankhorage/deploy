@@ -4,8 +4,8 @@ import type { ReleaseObservedTargetState } from '../../domain/release/ReleaseObs
 
 export type ProjectReleaseTargetInspection =
   | {
+      readonly actions: readonly DeploymentRequiredAction[];
       readonly ok: true;
       readonly state: ReleaseObservedTargetState;
-      readonly actions: readonly DeploymentRequiredAction[];
     }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly failure: DeploymentFailure; readonly ok: false };

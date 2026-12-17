@@ -11,12 +11,12 @@ import { inspectDeploymentProviderSetup } from '../../../../engine/inspectDeploy
 
 /*** Inspect setup through one registered provider without owning provider implementation details. */
 export function inspectRegisteredDeploymentProviderSetup(options: {
-  readonly registration: DeploymentProviderRegistration;
-  readonly projectRoot: string;
-  readonly target: AppDeployTargetId;
   readonly capability: DeploymentCapability;
   readonly credentials: readonly DeploymentCredentialReference[];
+  readonly projectRoot: string;
+  readonly registration: DeploymentProviderRegistration;
   readonly resolveSecret: DeploymentSecretResolver;
+  readonly target: AppDeployTargetId;
 }): Promise<DeploymentProviderSetupInspectionResult> {
   const { setup } = options.registration;
   if (setup === undefined) {
