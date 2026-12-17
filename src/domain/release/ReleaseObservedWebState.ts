@@ -1,5 +1,5 @@
 export interface ReleaseObservedWebState {
+  readonly artifactRevision: null | string;
   readonly target: 'web';
-  readonly version: string | null;
-  readonly artifactRevision: string | null;
+  readonly version: null | string;
 }

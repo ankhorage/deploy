@@ -3,4 +3,4 @@ import type { ReleaseObservedIosState } from './ReleaseObservedIosState';
 import type { ReleaseObservedWebState } from './ReleaseObservedWebState';
 
 export type ReleaseObservedTargetState =
-  ReleaseObservedWebState | ReleaseObservedAndroidState | ReleaseObservedIosState;
+  ReleaseObservedAndroidState | ReleaseObservedIosState | ReleaseObservedWebState;

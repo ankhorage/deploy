@@ -1,10 +1,11 @@
 import type { DeploymentFailure } from '../index.js';
+
 import { DEPLOY_CLI_EXIT_CODES } from './DeployCliExitCodes.js';
 import type { DeployCliJsonEnvelope } from './DeployCliJsonEnvelope.js';
 import { redactDeployCliFailure } from './redactDeployCliFailure.js';
 
 export function createDeployCliFailureEnvelope(
-  phase: 'input' | 'inspect' | 'execute',
+  phase: 'execute' | 'input' | 'inspect',
   failure: DeploymentFailure,
   env: Readonly<Record<string, string | undefined>>,
 ): DeployCliJsonEnvelope {

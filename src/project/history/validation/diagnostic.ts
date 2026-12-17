@@ -1,4 +1,5 @@
 import { DEPLOYMENT_PLAN_DIAGNOSTIC_CODES } from '../../../domain/DeploymentPlanDiagnostic';
+
 import { hasOnlyKeys, isRecord, isTargetId } from './shared';
 
 const DIAGNOSTIC_KEYS = new Set(['code', 'target', 'message', 'stepId']);

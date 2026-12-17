@@ -4,6 +4,7 @@ import type {
   ReleasePlan,
   ReleaseTarget,
 } from '../index.js';
+
 import type { DeployCliExitCode } from './DeployCliExitCode.js';
 
 /**
@@ -14,37 +15,37 @@ import type { DeployCliExitCode } from './DeployCliExitCode.js';
  * explicit `--yes`.
  */
 export interface DeployCliJsonEnvelope {
+  readonly exitCode: DeployCliExitCode;
   readonly kind: 'ankh-deploy-result';
-  readonly version: 1;
-  readonly phase: 'input' | 'inspect' | 'plan' | 'confirmation' | 'execute' | 'history';
+  readonly phase: 'confirmation' | 'execute' | 'history' | 'input' | 'inspect' | 'plan';
   readonly status:
-    | 'planned'
-    | 'no-change'
     | 'action-required'
-    | 'waiting'
     | 'blocked'
+    | 'completed'
     | 'confirmation-required'
     | 'declined'
-    | 'completed'
-    | 'failed'
     | 'drifted'
-    | 'history-failed';
-  readonly exitCode: DeployCliExitCode;
-  readonly release?: {
-    readonly version: string;
-    readonly targets: readonly ReleaseTarget[];
-    readonly revision: string;
-  };
-  readonly plan?: ReleasePlan;
+    | 'failed'
+    | 'history-failed'
+    | 'no-change'
+    | 'planned'
+    | 'waiting';
+  readonly version: 1;
   readonly actions?: readonly DeploymentRequiredAction[];
   readonly execution?: {
-    readonly id: string;
-    readonly status: 'completed' | 'waiting' | 'blocked' | 'failed' | 'drifted';
     readonly currentRevision: string;
     readonly executedStepIds: readonly string[];
+    readonly historyRecorded: boolean;
+    readonly id: string;
+    readonly status: 'blocked' | 'completed' | 'drifted' | 'failed' | 'waiting';
     readonly attemptedStepId?: string;
     readonly code?: string;
-    readonly historyRecorded: boolean;
   };
   readonly failure?: DeploymentFailure;
+  readonly plan?: ReleasePlan;
+  readonly release?: {
+    readonly revision: string;
+    readonly targets: readonly ReleaseTarget[];
+    readonly version: string;
+  };
 }

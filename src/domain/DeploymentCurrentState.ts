@@ -19,14 +19,14 @@ export interface DeploymentObservedIosTarget extends DeploymentObservedRevision 
 }
 
 export type DeploymentObservedTarget =
-  | ({ readonly target: 'web' } & DeploymentObservedWebTarget)
   | ({ readonly target: 'android' } & DeploymentObservedAndroidTarget)
-  | ({ readonly target: 'ios' } & DeploymentObservedIosTarget);
+  | ({ readonly target: 'ios' } & DeploymentObservedIosTarget)
+  | ({ readonly target: 'web' } & DeploymentObservedWebTarget);
 
 export interface DeploymentCurrentState {
   readonly targets: {
-    readonly web?: DeploymentObservedWebTarget;
     readonly android?: DeploymentObservedAndroidTarget;
     readonly ios?: DeploymentObservedIosTarget;
+    readonly web?: DeploymentObservedWebTarget;
   };
 }

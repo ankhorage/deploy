@@ -10,8 +10,8 @@ import type { StoreListingRemoteAssetSet } from './StoreListingRemoteAssetSet';
 import type { StoreListingTargetState } from './StoreListingTargetState';
 
 export function createStoreListingPlan(options: {
-  readonly desired: StoreListingDesiredState;
   readonly currentRevision: string;
+  readonly desired: StoreListingDesiredState;
   readonly states: readonly StoreListingTargetState[];
 }): StoreListingPlan {
   const diagnostics = options.states.flatMap((state) => state.diagnostics);

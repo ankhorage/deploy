@@ -39,7 +39,7 @@ test('completed Android is not rewritten while iOS still needs release', () => {
 test('final record depends on every changed target verification step', () => {
   const plan = createReleasePlan(desired, {
     targets: [
-      { target: 'web', version: null, artifactRevision: null },
+      { artifactRevision: null, target: 'web', version: null },
       {
         target: 'android',
         version: null,
@@ -88,7 +88,7 @@ test('independent Android changes can proceed while iOS waits for review', () =>
 function completedState(): ReleaseObservedState {
   return {
     targets: [
-      { target: 'web', version: '2.1.0', artifactRevision: 'web-artifact' },
+      { artifactRevision: 'web-artifact', target: 'web', version: '2.1.0' },
       {
         target: 'android',
         version: '2.1.0',

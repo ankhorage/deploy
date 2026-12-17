@@ -1,5 +1,6 @@
 import { createReleaseCurrentRevision } from '../../domain/release/createReleaseCurrentRevision';
 import { resolveDeployProject } from '../resolveDeployProject';
+
 import { inspectProjectReleaseObserved } from './inspectProjectReleaseObserved';
 import type { InspectProjectReleaseOptions } from './InspectProjectReleaseOptions';
 import type { ProjectReleaseInspectionResult } from './ProjectReleaseInspectionResult';

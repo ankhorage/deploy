@@ -9,8 +9,8 @@ import type { DeploymentStepOutcome } from '../domain/DeploymentStepOutcome';
 export type DeploymentStepExecutor = (step: DeploymentPlanStep) => Promise<DeploymentStepOutcome>;
 
 export interface ExecuteDeploymentPlanInput {
-  readonly plan: DeploymentPlan;
   readonly executeStep: DeploymentStepExecutor;
+  readonly plan: DeploymentPlan;
 }
 
 export async function executeDeploymentPlan(

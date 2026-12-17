@@ -3,10 +3,11 @@ import type { ReleaseDesiredState } from '../../domain/release/ReleaseDesiredSta
 import type { ReleaseObservedState } from '../../domain/release/ReleaseObservedState';
 import type { ReleasePlanStep } from '../../domain/release/ReleasePlanStep';
 import type { ReleaseReconcileResult } from '../../domain/release/ReleaseReconcileResult';
+
 import { executeReleasePlan } from './executeReleasePlan';
 import type { ReleaseMutationResult } from './ReleaseMutationResult';
 
-type InspectRelease = () => Promise<ReleaseObservedState | null>;
+type InspectRelease = () => Promise<null | ReleaseObservedState>;
 type MutateRelease = (
   step: ReleasePlanStep,
   current: ReleaseObservedState,
@@ -20,9 +21,9 @@ interface PreviousReleaseExecution {
 /*** Resume a release from the exact prior engine state required for safe reconciliation. */
 export async function resumeReleaseExecution(options: {
   readonly desired: ReleaseDesiredState;
-  readonly previous: PreviousReleaseExecution;
   readonly inspect: InspectRelease;
   readonly mutate: MutateRelease;
+  readonly previous: PreviousReleaseExecution;
 }): Promise<ReleaseReconcileResult> {
   const current = await options.inspect();
   if (current === null) return inspectionFailed(options.previous);

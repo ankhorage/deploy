@@ -1,19 +1,19 @@
 import type { AppDeployTargetId } from '@ankhorage/contracts/deploy';
 
 export interface DeploymentAuthenticationRequiredAction {
-  readonly type: 'authentication';
-  readonly provider: string;
-  readonly target?: AppDeployTargetId;
   readonly code: string;
   readonly message: string;
+  readonly provider: string;
+  readonly type: 'authentication';
+  readonly target?: AppDeployTargetId;
 }
 
 export interface DeploymentManualAction {
-  readonly type: 'manual-action';
-  readonly target: AppDeployTargetId;
-  readonly provider?: string;
   readonly code: string;
   readonly message: string;
+  readonly target: AppDeployTargetId;
+  readonly type: 'manual-action';
+  readonly provider?: string;
   readonly url?: string;
 }
 

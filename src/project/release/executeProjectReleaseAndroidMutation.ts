@@ -1,14 +1,15 @@
 import type { ReleasePlanStep } from '../../domain/release/ReleasePlanStep';
 import type { ReleaseMutationResult } from '../../engine/release/ReleaseMutationResult';
 import { resolveRegisteredReleaseAdapter } from '../../features/release-management/adapters/inbound/resolveRegisteredReleaseAdapter.js';
+
 import type { ProjectReleaseMutationContext } from './ProjectReleaseMutationContext';
 import type { ProjectReleaseRuntime } from './ProjectReleaseRuntime';
 import { readProjectReleaseAndroidArtifact } from './readProjectReleaseAndroidArtifact';
 
 export async function executeProjectReleaseAndroidMutation(options: {
-  readonly step: ReleasePlanStep;
   readonly context: ProjectReleaseMutationContext;
   readonly runtime: ProjectReleaseRuntime;
+  readonly step: ReleasePlanStep;
 }): Promise<ReleaseMutationResult> {
   const target = options.context.targets.android;
   if (target === undefined) return failed('PROJECT_RELEASE_ANDROID_TARGET_REQUIRED');

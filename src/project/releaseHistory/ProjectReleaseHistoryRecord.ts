@@ -4,11 +4,11 @@ import type { ReleasePlan } from '../../domain/release/ReleasePlan';
 import type { ReleaseReconcileResult } from '../../domain/release/ReleaseReconcileResult';
 
 export interface ProjectReleaseHistoryRecord {
-  readonly schemaVersion: 1;
-  readonly executionId: string;
-  readonly recordedAt: string;
   readonly desired: ReleaseDesiredState;
-  readonly initialPlan: ReleasePlan;
-  readonly result: ReleaseReconcileResult;
   readonly execution: ReleaseExecutionState;
+  readonly executionId: string;
+  readonly initialPlan: ReleasePlan;
+  readonly recordedAt: string;
+  readonly result: ReleaseReconcileResult;
+  readonly schemaVersion: 1;
 }

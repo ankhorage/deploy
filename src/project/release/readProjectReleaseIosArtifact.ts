@@ -3,22 +3,23 @@ import type { ReleaseObservedIosState } from '@ankhorage/contracts/deploy-provid
 import type { IosDeploymentPublication } from '../../domain/IosDeploymentPublication';
 import type { ProjectDeploymentHistoryRecord } from '../history/ProjectDeploymentHistoryRecord';
 import { listProjectDeploymentHistory } from '../listProjectDeploymentHistory';
+
 import type { ProjectReleaseTargets } from './ProjectReleaseTargets';
 
-type IosArtifact = Pick<IosDeploymentPublication, 'revision' | 'version' | 'buildNumber'>;
+type IosArtifact = Pick<IosDeploymentPublication, 'buildNumber' | 'revision' | 'version'>;
 
 interface IosEvidence {
-  readonly revision: string;
   readonly buildNumber: string;
   readonly bundleIdentifier: string;
   readonly recordedAt: string;
+  readonly revision: string;
 }
 
 export async function readProjectReleaseIosArtifact(options: {
-  readonly projectRoot: string;
-  readonly version: string;
-  readonly target: NonNullable<ProjectReleaseTargets['ios']>;
   readonly observed: ReleaseObservedIosState;
+  readonly projectRoot: string;
+  readonly target: NonNullable<ProjectReleaseTargets['ios']>;
+  readonly version: string;
 }): Promise<IosArtifact | null> {
   const { buildNumber } = options.observed;
   if (buildNumber === null) return null;

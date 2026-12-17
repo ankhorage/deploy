@@ -1,5 +1,6 @@
 import type { ReleaseDesiredState } from '../../domain/release/ReleaseDesiredState';
 import { resolveRegisteredReleaseAdapter } from '../../features/release-management/adapters/inbound/resolveRegisteredReleaseAdapter.js';
+
 import type { ProjectReleaseRuntime } from './ProjectReleaseRuntime';
 import type { ProjectReleaseTargetInspection } from './ProjectReleaseTargetInspection';
 import type { ProjectReleaseTargets } from './ProjectReleaseTargets';
@@ -7,11 +8,11 @@ import { readProjectReleaseIosArtifact } from './readProjectReleaseIosArtifact';
 import type { ResolvedProjectReleaseAccess } from './ResolvedProjectReleaseAccess';
 
 export async function inspectProjectReleaseIos(options: {
-  readonly projectRoot: string;
-  readonly desired: ReleaseDesiredState;
-  readonly target: NonNullable<ProjectReleaseTargets['ios']>;
   readonly access: ResolvedProjectReleaseAccess;
+  readonly desired: ReleaseDesiredState;
+  readonly projectRoot: string;
   readonly runtime: ProjectReleaseRuntime;
+  readonly target: NonNullable<ProjectReleaseTargets['ios']>;
 }): Promise<ProjectReleaseTargetInspection> {
   const adapter = resolveRegisteredReleaseAdapter({
     providers: options.runtime.providers,

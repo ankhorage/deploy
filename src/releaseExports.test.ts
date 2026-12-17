@@ -25,10 +25,10 @@ test('root entrypoint exposes the provider-neutral release lifecycle', () => {
 test('release public types compose without provider-specific contracts', () => {
   const desired = desiredState();
   const observed: ReleaseObservedState = {
-    targets: [{ target: 'web', version: '2.1.0', artifactRevision: 'revision' }],
+    targets: [{ artifactRevision: 'revision', target: 'web', version: '2.1.0' }],
   };
   const plan: ReleasePlan = deploy.createReleasePlan(desired, observed);
-  const control: ReleaseLifecycleControl = { target: 'android', action: 'halt' };
+  const control: ReleaseLifecycleControl = { action: 'halt', target: 'android' };
   const mutation: ReleaseMutationResult = { status: 'completed' };
   const result: ReleaseReconcileResult = {
     status: 'completed',

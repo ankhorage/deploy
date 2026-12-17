@@ -14,6 +14,6 @@ export function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-export function isTargetId(value: unknown): value is 'web' | 'android' | 'ios' {
+export function isTargetId(value: unknown): value is 'android' | 'ios' | 'web' {
   return APP_DEPLOY_TARGET_IDS.some((target) => target === value);
 }

@@ -3,6 +3,7 @@ import type { ReleaseControlExecutionResult } from '@ankhorage/contracts/deploy-
 import type { ReleaseLifecycleControl } from '../../domain/release/ReleaseLifecycleControl';
 import type { ReleaseMutationResult } from '../../engine/release/ReleaseMutationResult';
 import { resolveRegisteredReleaseAdapter } from '../../features/release-management/adapters/inbound/resolveRegisteredReleaseAdapter.js';
+
 import type { ProjectReleaseAccess } from './ProjectReleaseAccess';
 import type { ProjectReleaseMutationContext } from './ProjectReleaseMutationContext';
 import type { ProjectReleaseRuntime } from './ProjectReleaseRuntime';
@@ -10,10 +11,10 @@ import { readProjectReleaseAndroidArtifact } from './readProjectReleaseAndroidAr
 import { resolveProjectReleaseMutationContext } from './resolveProjectReleaseMutationContext';
 
 export async function executeProjectReleaseControlMutation(options: {
-  readonly control: ReleaseLifecycleControl;
-  readonly projectRoot: string;
-  readonly expectedRevision: string;
   readonly access: ProjectReleaseAccess;
+  readonly control: ReleaseLifecycleControl;
+  readonly expectedRevision: string;
+  readonly projectRoot: string;
   readonly runtime: ProjectReleaseRuntime;
 }): Promise<ReleaseMutationResult> {
   const resolved = await resolveProjectReleaseMutationContext(options);

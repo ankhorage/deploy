@@ -1,4 +1,5 @@
 import { normalizeStoreListingLocale } from '../../domain/storeListing/normalizeStoreListingLocale';
+
 import { readStoreListingLocales } from './readStoreListingLocales';
 
 export async function assertStoreListingAssetLocale(

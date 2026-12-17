@@ -5,6 +5,7 @@ import type { DeploymentProviderSetupInspectionResult } from '../../domain/Deplo
 import { inspectRegisteredDeploymentProviderSetup } from '../../features/provider-registry/adapters/inbound/inspectRegisteredDeploymentProviderSetup.js';
 import { cleanupWebArtifact, prepareWebArtifact } from '../../targets/web/prepareWebArtifact';
 import { resolveDeployProject } from '../resolveDeployProject';
+
 import { normalizeProjectWebDesired } from './normalizeProjectWebDesired';
 import type { ProjectWebDeploymentAccess } from './ProjectWebDeploymentAccess';
 import type { ProjectWebDeploymentInspectionResult } from './ProjectWebDeploymentInspection';

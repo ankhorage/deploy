@@ -5,8 +5,8 @@ import type { DeploymentPlanStep } from './DeploymentPlanStep';
 import type { DeploymentTargetChange } from './DeploymentTargetChange';
 
 export interface DeploymentTargetPlanContributor {
-  readonly target: AppDeployTargetId;
   readonly capabilities: readonly DeploymentCapability[];
+  readonly target: AppDeployTargetId;
   createSteps(change: DeploymentTargetChange): readonly DeploymentPlanStep[];
 }
 

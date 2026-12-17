@@ -2,29 +2,30 @@ import { expect, test } from 'bun:test';
 
 import type { DeploymentPlan } from '../domain/DeploymentPlan';
 import type { DeploymentPlanStep } from '../domain/DeploymentPlanStep';
+
 import type { DeploymentStepExecutor } from './executeDeploymentPlan';
 import { executeDeploymentPlan } from './executeDeploymentPlan';
 
 const prepareStep: DeploymentPlanStep = {
   id: 'prepare',
-  target: 'web',
-  phase: 'prepare',
   operation: 'run',
+  phase: 'prepare',
   reason: 'Prepare web',
+  target: 'web',
 };
 const publishStep: DeploymentPlanStep = {
   id: 'publish',
-  target: 'web',
-  phase: 'publish',
   operation: 'run',
+  phase: 'publish',
   reason: 'Publish web',
+  target: 'web',
 };
 const verifyStep: DeploymentPlanStep = {
   id: 'verify',
-  target: 'web',
-  phase: 'verify',
   operation: 'run',
+  phase: 'verify',
   reason: 'Verify web',
+  target: 'web',
 };
 const steps = [prepareStep, publishStep, verifyStep] as const;
 
@@ -42,7 +43,7 @@ test('blocked plans never invoke the step executor', async () => {
     plan: plan({
       executable: false,
       diagnostics: [
-        { code: 'TARGET_PLANNER_UNAVAILABLE', target: 'web', message: 'No target planner.' },
+        { code: 'TARGET_PLANNER_UNAVAILABLE', message: 'No target planner.', target: 'web' },
       ],
     }),
     executeStep,
@@ -89,11 +90,11 @@ test('execution stops immediately on action-required', async () => {
     return Promise.resolve({
       status: 'action-required',
       action: {
-        type: 'authentication',
-        provider: 'example-provider',
-        target: 'web',
         code: 'AUTH_REQUIRED',
         message: 'Authenticate with the provider.',
+        provider: 'example-provider',
+        target: 'web',
+        type: 'authentication',
       },
     });
   };

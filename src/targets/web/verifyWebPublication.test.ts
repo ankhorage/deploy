@@ -1,15 +1,16 @@
 import { expect, test } from 'bun:test';
 
 import type { WebDeploymentPublication } from '../../domain/WebDeploymentPublication';
+
 import { verifyWebPublication } from './verifyWebPublication';
 
 const PUBLICATION: WebDeploymentPublication = {
-  target: 'web',
-  revision: 'abc',
-  provider: 'eas',
   deploymentId: 'id',
-  url: 'https://example.expo.app',
   production: false,
+  provider: 'eas',
+  revision: 'abc',
+  target: 'web',
+  url: 'https://example.expo.app',
 };
 
 test('web verification accepts reachable responses below 500', async () => {

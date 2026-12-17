@@ -1,5 +1,6 @@
 import type { ReleasePlan } from '../index.js';
 import type { ProjectReleaseInspection } from '../project/index.js';
+
 import type { DeployCliJsonEnvelope } from './DeployCliJsonEnvelope.js';
 import type { DeployCliPlanOutcome } from './DeployCliPlanOutcome.js';
 import { redactDeployCliActions } from './redactDeployCliActions.js';

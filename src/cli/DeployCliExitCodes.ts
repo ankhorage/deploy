@@ -9,10 +9,10 @@
  * - `drifted`: provider/project state changed after planning.
  */
 export const DEPLOY_CLI_EXIT_CODES = {
-  success: 0,
-  failure: 1,
   blocked: 2,
   confirmationRequired: 3,
   declined: 4,
   drifted: 5,
+  failure: 1,
+  success: 0,
 } as const;

@@ -6,6 +6,6 @@ export type AndroidReleaseStatus = (typeof ANDROID_RELEASE_STATUSES)[number];
 
 export interface AndroidDeploymentIntent {
   readonly buildProfile: string;
-  readonly track: AndroidDeploymentTrack;
   readonly releaseStatus: AndroidReleaseStatus;
+  readonly track: AndroidDeploymentTrack;
 }

@@ -1,5 +1,6 @@
-import { isStructureDescriptorDocument } from '@ankhorage/contracts/structure';
 import { expect, test } from 'bun:test';
+
+import { isStructureDescriptorDocument } from '@ankhorage/structure';
 
 import { DEPLOY_AUTHORING_STRUCTURE } from './deployAuthoringStructure';
 
@@ -32,7 +33,7 @@ test('preserves stable identity and discriminated monetization semantics', () =>
     kind: 'object',
     fields: {
       kind: { value: { kind: 'enum', values: ['subscription'] } },
-      subscription: { value: { kind: 'ref', id: 'MonetizationSubscription' } },
+      subscription: { value: { id: 'MonetizationSubscription', kind: 'ref' } },
     },
   });
 });

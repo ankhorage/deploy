@@ -2,13 +2,14 @@ import { createReleaseExecutionStateFromResult } from '../../domain/release/crea
 import type { ReleaseDesiredState } from '../../domain/release/ReleaseDesiredState';
 import type { ReleasePlan } from '../../domain/release/ReleasePlan';
 import type { ReleaseReconcileResult } from '../../domain/release/ReleaseReconcileResult';
+
 import type { ProjectReleaseHistoryRecord } from './ProjectReleaseHistoryRecord';
 
 export function createProjectReleaseHistoryRecord(options: {
-  readonly executionId: string;
-  readonly recordedAt: string;
   readonly desired: ReleaseDesiredState;
+  readonly executionId: string;
   readonly initialPlan: ReleasePlan;
+  readonly recordedAt: string;
   readonly result: ReleaseReconcileResult;
 }): ProjectReleaseHistoryRecord {
   if (options.initialPlan.desiredRevision !== options.desired.revision) {

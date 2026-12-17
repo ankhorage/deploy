@@ -15,11 +15,11 @@ const desired: StoreListingDesiredState = {
       variant: 'phone',
       assets: [
         {
+          md5: 'md5',
+          mediaType: 'image/png',
           relativePath: 'deploy/assets/android/screenshots/de-CH/phone/01.png',
           sha256: 'sha',
-          md5: 'md5',
           size: 1,
-          mediaType: 'image/png',
         },
       ],
     },
@@ -69,7 +69,7 @@ test('empty authored asset set plans deletion of a remote set', () => {
 test('error diagnostics block mutation planning', () => {
   const blocked = {
     ...current,
-    diagnostics: [{ severity: 'error', code: 'X', message: 'blocked' }],
+    diagnostics: [{ code: 'X', message: 'blocked', severity: 'error' }],
   } as const;
   expect(
     createStoreListingPlan({ desired, currentRevision: 'current', states: [blocked] }).status,

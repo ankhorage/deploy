@@ -5,10 +5,10 @@ import type { ReleaseRollout } from './ReleaseRollout';
 import type { ReleaseTarget } from './ReleaseTarget';
 
 export function createReleaseRevision(options: {
-  readonly version: string;
-  readonly targets: readonly ReleaseTarget[];
   readonly notes: readonly ReleaseNote[];
   readonly rollout: ReleaseRollout;
+  readonly targets: readonly ReleaseTarget[];
+  readonly version: string;
 }): string {
   const canonical = {
     version: options.version,

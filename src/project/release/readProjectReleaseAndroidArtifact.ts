@@ -3,21 +3,22 @@ import type { ReleaseObservedAndroidState } from '@ankhorage/contracts/deploy-pr
 import type { AndroidDeploymentPublication } from '../../domain/AndroidDeploymentPublication';
 import type { ProjectDeploymentHistoryRecord } from '../history/ProjectDeploymentHistoryRecord';
 import { listProjectDeploymentHistory } from '../listProjectDeploymentHistory';
+
 import type { ProjectReleaseTargets } from './ProjectReleaseTargets';
 
-type AndroidArtifact = Pick<AndroidDeploymentPublication, 'revision' | 'versionCode' | 'track'>;
+type AndroidArtifact = Pick<AndroidDeploymentPublication, 'revision' | 'track' | 'versionCode'>;
 
 interface AndroidEvidence {
-  readonly revision: string;
-  readonly versionCode: number;
   readonly packageName: string;
   readonly recordedAt: string;
+  readonly revision: string;
+  readonly versionCode: number;
 }
 
 export async function readProjectReleaseAndroidArtifact(options: {
+  readonly observed: ReleaseObservedAndroidState;
   readonly projectRoot: string;
   readonly target: NonNullable<ProjectReleaseTargets['android']>;
-  readonly observed: ReleaseObservedAndroidState;
 }): Promise<AndroidArtifact | null> {
   const history = await listProjectDeploymentHistory({ projectRoot: options.projectRoot });
   const [evidence] = history

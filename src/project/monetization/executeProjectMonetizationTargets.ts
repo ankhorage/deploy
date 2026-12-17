@@ -3,20 +3,21 @@ import type { DeploymentMonetizationAdapter } from '@ankhorage/contracts/deploy-
 import type { DeploymentFailure } from '../../domain/DeploymentFailure';
 import type { DeploymentRequiredAction } from '../../domain/DeploymentRequiredAction';
 import { findDeploymentProvider } from '../../features/provider-registry/utils/findDeploymentProvider.js';
+
 import type { ProjectMonetizationInspection } from './ProjectMonetizationInspection';
 import type { ProjectMonetizationPlan } from './ProjectMonetizationPlan';
 import type { ProjectMonetizationRuntime } from './ProjectMonetizationRuntime';
 import type { ResolvedProjectMonetizationAccess } from './ResolvedProjectMonetizationAccess';
 
 type ProjectMonetizationTargetExecution =
-  | { readonly status: 'completed' }
-  | { readonly status: 'action-required'; readonly action: DeploymentRequiredAction }
-  | { readonly status: 'failed'; readonly failure: DeploymentFailure };
+  | { readonly action: DeploymentRequiredAction; readonly status: 'action-required' }
+  | { readonly failure: DeploymentFailure; readonly status: 'failed' }
+  | { readonly status: 'completed' };
 
 export async function executeProjectMonetizationTargets(options: {
+  readonly access: ResolvedProjectMonetizationAccess;
   readonly inspection: ProjectMonetizationInspection;
   readonly plan: ProjectMonetizationPlan;
-  readonly access: ResolvedProjectMonetizationAccess;
   readonly runtime: ProjectMonetizationRuntime;
 }): Promise<ProjectMonetizationTargetExecution> {
   const android = await executeAndroid(options);

@@ -1,1 +1,1 @@
-export type ReleasePlanStatus = 'no-change' | 'changes' | 'waiting' | 'blocked';
+export type ReleasePlanStatus = 'blocked' | 'changes' | 'no-change' | 'waiting';

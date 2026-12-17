@@ -1,6 +1,7 @@
 import type { StoreListingAsset } from '../../domain/storeListing/StoreListingAsset';
 import type { StoreListingAssetSet } from '../../domain/storeListing/StoreListingAssetSet';
 import type { StoreListingDesiredState } from '../../domain/storeListing/StoreListingDesiredState';
+
 import type { ProjectStoreListing } from './ProjectStoreListing';
 import type { ProjectStoreListingAsset } from './ProjectStoreListingAsset';
 import type { ProjectStoreListingAssetSet } from './ProjectStoreListingAssetSet';

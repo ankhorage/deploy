@@ -1,13 +1,13 @@
+import { expect, test } from 'bun:test';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 import { createTempProject, createTestManifest } from '../manifestTestSupport.test';
 import { listProjectReleaseHistory } from '../releaseHistory/listProjectReleaseHistory';
 import { createProjectWebDeploymentPlan } from '../web/createProjectWebDeploymentPlan';
 import type { ProjectWebDeploymentInspection } from '../web/ProjectWebDeploymentInspection';
 import { recordProjectWebDeployment } from '../web/recordProjectWebDeployment';
+
 import { createProjectReleasePlan } from './createProjectReleasePlan';
 import { defaultProjectReleaseRuntime } from './defaultProjectReleaseRuntime';
 import { executeProjectReleaseWithRuntime } from './executeProjectReleaseWithRuntime';
@@ -89,7 +89,7 @@ function createAndroidProject(): Promise<string> {
 
 async function writeRelease(
   projectRoot: string,
-  targets: readonly ('web' | 'android')[],
+  targets: readonly ('android' | 'web')[],
 ): Promise<void> {
   const deployRoot = path.join(projectRoot, 'deploy');
   await fs.mkdir(deployRoot, { recursive: true });

@@ -2,6 +2,7 @@ import type { ReleaseExecutionState } from '../../domain/release/ReleaseExecutio
 import type { ReleaseExecutionStep } from '../../domain/release/ReleaseExecutionStep';
 import { hasOnlyKeys } from '../io/hasOnlyKeys';
 import { isRecord } from '../io/isRecord';
+
 import { parseReleaseHistoryPlanStep } from './parseReleaseHistoryPlanStep';
 
 const ROOT_KEYS = new Set(['releaseRevision', 'steps']);

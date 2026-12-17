@@ -8,8 +8,8 @@ interface NormalizedWebProviders {
 }
 
 type NormalizeWebProvidersResult =
-  | { readonly ok: true; readonly providers: NormalizedWebProviders }
-  | { readonly ok: false; readonly failure: DeploymentFailure };
+  | { readonly failure: DeploymentFailure; readonly ok: false }
+  | { readonly ok: true; readonly providers: NormalizedWebProviders };
 
 export function normalizeWebProviders(
   providers: AppDeployProviderSelection | undefined,

@@ -7,16 +7,16 @@ import type { MonetizationProduct } from './MonetizationProduct';
 import type { MonetizationTargetState } from './MonetizationTargetState';
 
 const OPERATION_RANK: Readonly<Record<MonetizationPlanStep['operation'], number>> = {
-  'ensure-subscription-family': 0,
   'create-product': 1,
+  'ensure-subscription-family': 0,
   'update-metadata': 2,
-  'update-subscription': 3,
   'update-price': 4,
+  'update-subscription': 3,
 };
 
 export function createMonetizationPlan(options: {
-  readonly desired: MonetizationDesiredState;
   readonly currentRevision: string;
+  readonly desired: MonetizationDesiredState;
   readonly states: readonly MonetizationTargetState[];
 }): MonetizationPlan {
   const diagnostics = options.states.flatMap((state) => [

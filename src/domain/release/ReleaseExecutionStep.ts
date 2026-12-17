@@ -1,10 +1,10 @@
 import type { ReleasePlanStep } from './ReleasePlanStep';
 
-type ReleaseExecutionStepStatus = 'pending' | 'completed' | 'failed' | 'waiting' | 'cancelled';
+type ReleaseExecutionStepStatus = 'cancelled' | 'completed' | 'failed' | 'pending' | 'waiting';
 
 export interface ReleaseExecutionStep {
-  readonly step: ReleasePlanStep;
-  readonly status: ReleaseExecutionStepStatus;
   readonly attempts: number;
+  readonly status: ReleaseExecutionStepStatus;
+  readonly step: ReleasePlanStep;
   readonly code?: string;
 }

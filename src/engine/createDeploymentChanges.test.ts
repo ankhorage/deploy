@@ -1,7 +1,9 @@
-import type { AppDeployManifest } from '@ankhorage/contracts/deploy';
 import { expect, test } from 'bun:test';
 
+import type { AppDeployManifest } from '@ankhorage/contracts/deploy';
+
 import type { DeploymentCurrentState } from '../domain/DeploymentCurrentState';
+
 import { createDeploymentChanges } from './createDeploymentChanges';
 
 const emptyCurrent: DeploymentCurrentState = { targets: {} };
@@ -28,11 +30,11 @@ function matchingMobileCurrent(): DeploymentCurrentState {
     targets: {
       android: {
         package: 'com.example.app',
-        providers: { publish: 'google-play', build: 'eas' },
+        providers: { build: 'eas', publish: 'google-play' },
       },
       ios: {
         bundleIdentifier: 'com.example.app',
-        providers: { publish: 'app-store-connect', build: 'eas' },
+        providers: { build: 'eas', publish: 'app-store-connect' },
       },
     },
   };
@@ -41,7 +43,7 @@ function matchingMobileCurrent(): DeploymentCurrentState {
 test('deployment changes use canonical web, android, ios order', () => {
   const desired: AppDeployManifest = {
     targets: {
-      ios: { enabled: false, bundleIdentifier: 'com.example.app' },
+      ios: { bundleIdentifier: 'com.example.app', enabled: false },
       web: { enabled: false },
       android: { enabled: false, package: 'com.example.app' },
     },
@@ -99,7 +101,7 @@ test('deployment changes update provider or platform identity differences', () =
     targets: {
       web: { enabled: true, providers: { publish: 'next-host' } },
       android: { enabled: true, package: 'com.new.app' },
-      ios: { enabled: true, bundleIdentifier: 'com.new.app' },
+      ios: { bundleIdentifier: 'com.new.app', enabled: true },
     },
   };
   const current: DeploymentCurrentState = {

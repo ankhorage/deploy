@@ -12,10 +12,10 @@ const TARGET_ROLLOUT_KEYS = new Set(['mode', 'initialFraction']);
 const TARGETS = new Set<ReleaseTarget>(['web', 'android', 'ios']);
 
 export interface ParsedProjectRelease {
-  readonly version: string;
-  readonly targets: readonly ReleaseTarget[];
   readonly notes: readonly ReleaseNote[];
   readonly rollout: ReleaseRollout;
+  readonly targets: readonly ReleaseTarget[];
+  readonly version: string;
 }
 
 export function parseProjectRelease(value: unknown): ParsedProjectRelease {

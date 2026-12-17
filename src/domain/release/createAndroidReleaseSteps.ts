@@ -101,9 +101,9 @@ function haltedContribution(): ReleaseTargetPlanContribution {
     steps: [],
     diagnostics: [
       {
-        severity: 'warning',
         code: 'ANDROID_ROLLOUT_HALTED',
         message: 'The Google Play staged rollout is halted and will not be resumed implicitly.',
+        severity: 'warning',
         target: 'android',
       },
     ],

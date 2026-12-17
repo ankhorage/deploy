@@ -5,20 +5,21 @@ import type { DeploymentStepOutcome } from '../../domain/DeploymentStepOutcome';
 import type { WebDeploymentPublishIntent } from '../../domain/WebDeploymentPublishIntent';
 import { cleanupWebArtifact, prepareWebArtifact } from '../../targets/web/prepareWebArtifact';
 import { verifyWebPublication } from '../../targets/web/verifyWebPublication';
+
 import type { ProjectWebDeploymentRuntime } from './ProjectWebDeploymentRuntime';
 import type { ProjectWebExecutionState } from './ProjectWebExecutionState';
 import type { ResolvedProjectWebDeploymentAccess } from './resolveProjectWebDeploymentAccess';
 import { resolveWebProviderPort } from './resolveWebProviderPort.js';
 
 export async function executeProjectWebStep(options: {
-  readonly step: DeploymentPlanStep;
-  readonly projectRoot: string;
-  readonly desired: AppDeployManifest;
-  readonly expectedRevision?: string;
-  readonly intent: WebDeploymentPublishIntent;
   readonly access: ResolvedProjectWebDeploymentAccess;
+  readonly desired: AppDeployManifest;
+  readonly intent: WebDeploymentPublishIntent;
+  readonly projectRoot: string;
   readonly runtime: ProjectWebDeploymentRuntime;
   readonly state: ProjectWebExecutionState;
+  readonly step: DeploymentPlanStep;
+  readonly expectedRevision?: string;
 }): Promise<DeploymentStepOutcome> {
   switch (options.step.id) {
     case 'web:prepare':
@@ -99,10 +100,10 @@ function removeStep(): DeploymentStepOutcome {
   return {
     status: 'action-required',
     action: {
-      type: 'manual-action',
-      target: 'web',
       code: 'WEB_REMOVAL_REQUIRES_MANUAL_ACTION',
       message: 'Review the configured Web publication before removing the deployment target.',
+      target: 'web',
+      type: 'manual-action',
     },
   };
 }

@@ -4,9 +4,10 @@ import { listReleaseLifecycleControls } from '../../domain/release/listReleaseLi
 import type { ReleaseControlExecutionResult } from '../../domain/release/ReleaseControlExecutionResult';
 import type { ReleaseLifecycleControl } from '../../domain/release/ReleaseLifecycleControl';
 import type { ReleaseObservedTargetState } from '../../domain/release/ReleaseObservedTargetState';
+
 import type { ReleaseMutationResult } from './ReleaseMutationResult';
 
-type InspectTarget = () => Promise<ReleaseObservedTargetState | null>;
+type InspectTarget = () => Promise<null | ReleaseObservedTargetState>;
 type MutateControl = (
   control: ReleaseLifecycleControl,
   current: ReleaseObservedTargetState,

@@ -1,5 +1,6 @@
 import type { ReleasePlanStep } from '../../domain/release/ReleasePlanStep';
 import type { ReleaseMutationResult } from '../../engine/release/ReleaseMutationResult';
+
 import { executeProjectReleaseAndroidMutation } from './executeProjectReleaseAndroidMutation';
 import { executeProjectReleaseIosMutation } from './executeProjectReleaseIosMutation';
 import type { ProjectReleaseAccess } from './ProjectReleaseAccess';
@@ -8,11 +9,11 @@ import { publishProjectReleaseTarget } from './publishProjectReleaseTarget';
 import { resolveProjectReleaseMutationContext } from './resolveProjectReleaseMutationContext';
 
 export async function executeProjectReleaseMutation(options: {
-  readonly step: ReleasePlanStep;
-  readonly projectRoot: string;
-  readonly expectedRevision: string;
   readonly access: ProjectReleaseAccess;
+  readonly expectedRevision: string;
+  readonly projectRoot: string;
   readonly runtime: ProjectReleaseRuntime;
+  readonly step: ReleasePlanStep;
 }): Promise<ReleaseMutationResult> {
   const resolved = await resolveProjectReleaseMutationContext(options);
   if (!resolved.ok) return resolved.mutation;

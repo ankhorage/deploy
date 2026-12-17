@@ -1,6 +1,6 @@
 export type ReleaseLifecycleControl =
-  | { readonly target: 'android'; readonly action: 'halt' | 'resume' }
   | {
+      readonly action: 'cancel-phased' | 'cancel-review' | 'pause-phased' | 'resume-phased';
       readonly target: 'ios';
-      readonly action: 'pause-phased' | 'resume-phased' | 'cancel-phased' | 'cancel-review';
-    };
+    }
+  | { readonly action: 'halt' | 'resume'; readonly target: 'android' };

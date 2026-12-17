@@ -4,13 +4,14 @@ import { assertSafeSegment } from '../io/assertSafeSegment';
 import { isMissingPathError } from '../io/isMissingPathError';
 import { readJsonFile } from '../io/readJsonFile';
 import { resolveDeployProject } from '../resolveDeployProject';
+
 import { parseProjectReleaseHistoryRecord } from './parseProjectReleaseHistoryRecord';
 import type { ProjectReleaseHistoryRecord } from './ProjectReleaseHistoryRecord';
 
 export async function readProjectReleaseHistory(options: {
-  readonly projectRoot: string;
   readonly executionId: string;
-}): Promise<ProjectReleaseHistoryRecord | null> {
+  readonly projectRoot: string;
+}): Promise<null | ProjectReleaseHistoryRecord> {
   assertSafeSegment(options.executionId, 'release execution id');
   const project = await resolveDeployProject({ projectRoot: options.projectRoot });
   const recordPath = path.join(

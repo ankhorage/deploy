@@ -3,12 +3,13 @@ import {
   type DeploymentCapability,
 } from '../../domain/DeploymentCapability';
 import type { DeploymentProviderCapabilityState } from '../../domain/DeploymentProviderCapabilityState';
+
 import { isNonEmptyString } from './isNonEmptyString';
 import { isRecord } from './isRecord';
 
 export function normalizeProviderCapabilityStates(
   value: unknown,
-): readonly DeploymentProviderCapabilityState[] | null {
+): null | readonly DeploymentProviderCapabilityState[] {
   if (!Array.isArray(value)) return null;
 
   const seen = new Set<DeploymentCapability>();

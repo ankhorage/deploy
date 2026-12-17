@@ -2,6 +2,7 @@ import {
   DEPLOYMENT_CHANGE_KINDS,
   DEPLOYMENT_CHANGE_REASONS,
 } from '../../../domain/DeploymentTargetChange';
+
 import { isObservedTarget } from './observedTarget';
 import { hasOnlyKeys, isRecord, isTargetId } from './shared';
 

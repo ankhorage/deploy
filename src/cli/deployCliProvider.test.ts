@@ -1,5 +1,6 @@
-import type { AnkhCommandContext } from '@ankhorage/ankh';
 import { expect, test } from 'bun:test';
+
+import type { AnkhCommandContext } from '@ankhorage/ankh';
 
 import { CAPABILITIES } from '../capabilities/index.js';
 import type { ReleasePlan } from '../index.js';
@@ -8,6 +9,7 @@ import type {
   InspectProjectReleaseOptions,
   ProjectReleaseInspection,
 } from '../project/index.js';
+
 import { createDeployCliProvider } from './createDeployCliProvider.js';
 import { DEPLOY_CLI_EXIT_CODES } from './DeployCliExitCodes.js';
 import type { DeployCliRuntime } from './DeployCliRuntime.js';
@@ -166,8 +168,8 @@ function createRuntime(
 
 function createContext(confirmation: 'confirmed' | 'declined' | 'unavailable'): {
   readonly context: AnkhCommandContext;
-  readonly stdout: { value: string };
   readonly stderr: { value: string };
+  readonly stdout: { value: string };
 } {
   const stdout = { value: '' };
   const stderr = { value: '' };

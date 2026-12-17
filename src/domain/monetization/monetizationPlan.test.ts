@@ -11,9 +11,9 @@ const desired: MonetizationDesiredState = {
     {
       id: 'pro.monthly',
       kind: 'subscription',
-      localizations: [{ locale: 'en-US', name: 'Pro', description: 'Pro access' }],
-      basePrice: { country: 'US', currency: 'USD', amount: '4.99' },
-      subscription: { family: 'pro', period: 'P1M', level: 1 },
+      localizations: [{ description: 'Pro access', locale: 'en-US', name: 'Pro' }],
+      basePrice: { amount: '4.99', country: 'US', currency: 'USD' },
+      subscription: { family: 'pro', level: 1, period: 'P1M' },
     },
   ],
 };

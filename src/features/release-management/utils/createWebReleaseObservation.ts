@@ -2,11 +2,11 @@ import type { WebDeploymentPublication } from '@ankhorage/contracts/deploy-provi
 
 import type { ReleaseObservedWebState } from '../../../domain/release/ReleaseObservedWebState';
 
-type WebReleasePublication = WebDeploymentPublication | Pick<WebDeploymentPublication, 'revision'>;
+type WebReleasePublication = Pick<WebDeploymentPublication, 'revision'> | WebDeploymentPublication;
 
 export function createWebReleaseObservation(
   desiredVersion: string,
-  publication: WebReleasePublication | null,
+  publication: null | WebReleasePublication,
 ): ReleaseObservedWebState {
   return {
     target: 'web',

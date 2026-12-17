@@ -1,7 +1,4 @@
-import type {
-  StructureDescriptorDocument,
-  StructureObjectDescriptor,
-} from '@ankhorage/contracts/structure';
+import type { StructureDescriptorDocument, StructureObjectDescriptor } from '@ankhorage/structure';
 
 import packageJson from '../../../../package.json';
 
@@ -28,7 +25,7 @@ export const DEPLOY_AUTHORING_STRUCTURE = {
             value: {
               kind: 'entity-registry',
               key: STRING,
-              value: { kind: 'ref', id: 'DeployMonetizationProductAuthoringValue' },
+              value: { id: 'DeployMonetizationProductAuthoringValue', kind: 'ref' },
               identityField: 'id',
             },
           },
@@ -94,11 +91,11 @@ export const DEPLOY_AUTHORING_STRUCTURE = {
             value: {
               kind: 'entity-registry',
               key: STRING,
-              value: { kind: 'ref', id: 'ReleaseNote' },
+              value: { id: 'ReleaseNote', kind: 'ref' },
               identityField: 'locale',
             },
           },
-          rollout: { value: { kind: 'ref', id: 'DeployReleaseAuthoringRollout' } },
+          rollout: { value: { id: 'DeployReleaseAuthoringRollout', kind: 'ref' } },
           targets: {
             value: {
               kind: 'set',

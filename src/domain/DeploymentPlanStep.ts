@@ -9,9 +9,9 @@ export type DeploymentPhase = DeploymentCapability;
 
 export interface DeploymentPlanStep {
   readonly id: string;
-  readonly target: AppDeployTargetId;
-  readonly phase: DeploymentPhase;
   readonly operation: DeploymentStepOperation;
-  readonly provider?: string;
+  readonly phase: DeploymentPhase;
   readonly reason: string;
+  readonly target: AppDeployTargetId;
+  readonly provider?: string;
 }

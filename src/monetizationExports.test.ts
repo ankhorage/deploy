@@ -15,11 +15,11 @@ import type {
 
 test('root entrypoint exposes the canonical monetization domain types', () => {
   const localization: MonetizationLocalization = {
+    description: 'Unlock premium',
     locale: 'en-US',
     name: 'Premium',
-    description: 'Unlock premium',
   };
-  const price: MonetizationBasePrice = { country: 'US', currency: 'USD', amount: '4.99' };
+  const price: MonetizationBasePrice = { amount: '4.99', country: 'US', currency: 'USD' };
   const kind: MonetizationProductKind = 'non-consumable';
   const period: MonetizationSubscriptionPeriod = 'P1M';
   const subscription: MonetizationSubscription = { family: 'pro', period };

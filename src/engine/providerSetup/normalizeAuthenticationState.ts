@@ -1,4 +1,5 @@
 import type { DeploymentAuthenticationState } from '../../domain/DeploymentAuthenticationState';
+
 import { isRecord } from './isRecord';
 import { normalizeAuthenticationAction } from './normalizeAuthenticationAction';
 

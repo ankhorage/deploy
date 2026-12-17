@@ -1,4 +1,4 @@
-import type { EntityRegistry, SerializableSet } from '@ankhorage/contracts/structure';
+import type { EntityRegistry, SerializableSet } from '@ankhorage/structure';
 
 import type { MonetizationBasePrice } from '../domain/monetization/MonetizationBasePrice';
 import type { MonetizationLocalization } from '../domain/monetization/MonetizationLocalization';
@@ -11,9 +11,9 @@ export interface DeployMonetizationAuthoringValue {
 }
 
 interface DeployMonetizationProductAuthoringBase {
+  readonly basePrice: MonetizationBasePrice;
   readonly id: string;
   readonly localizations: EntityRegistry<string, MonetizationLocalization, 'locale'>;
-  readonly basePrice: MonetizationBasePrice;
 }
 
 export type DeployMonetizationProductAuthoringValue =
@@ -31,25 +31,25 @@ export type DeployMonetizationProductAuthoringValue =
     });
 
 export interface DeployReleaseAuthoringValue {
-  readonly version: string;
-  readonly targets: SerializableSet<ReleaseTarget>;
   readonly notes: EntityRegistry<string, ReleaseNote, 'locale'>;
   readonly rollout: DeployReleaseAuthoringRollout;
+  readonly targets: SerializableSet<ReleaseTarget>;
+  readonly version: string;
 }
 
 export interface DeployReleaseAuthoringRollout {
-  readonly web?: {
-    readonly mode: 'immediate';
-  };
   readonly android?:
     | {
-        readonly mode: 'immediate';
+        readonly initialFraction: string;
+        readonly mode: 'staged';
       }
     | {
-        readonly mode: 'staged';
-        readonly initialFraction: string;
+        readonly mode: 'immediate';
       };
   readonly ios?: {
     readonly mode: 'immediate' | 'staged';
+  };
+  readonly web?: {
+    readonly mode: 'immediate';
   };
 }

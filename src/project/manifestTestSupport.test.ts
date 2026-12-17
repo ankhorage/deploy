@@ -8,18 +8,18 @@ import type { AppDeployManifest } from '@ankhorage/contracts/deploy';
 export function createTestManifest(deploy?: AppDeployManifest): AppManifest {
   const manifest: AppManifest = {
     metadata: {
+      category: 'developer_tools',
       name: 'Deploy Test',
       slug: 'deploy-test',
-      version: '1.0.0',
-      category: 'developer_tools',
       themeId: 'default',
+      version: '1.0.0',
     },
     themes: {
       default: {
         id: 'default',
         name: 'Default',
-        light: { primaryColor: '#2563eb', harmony: 'analogous' },
-        dark: { primaryColor: '#2563eb', harmony: 'analogous' },
+        light: { harmony: 'analogous', primaryColor: '#2563eb' },
+        dark: { harmony: 'analogous', primaryColor: '#2563eb' },
       },
     },
     activeThemeId: 'default',

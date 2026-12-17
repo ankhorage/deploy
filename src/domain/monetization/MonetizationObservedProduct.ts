@@ -5,7 +5,7 @@ import type { MonetizationSubscription } from './MonetizationSubscription';
 
 export interface MonetizationObservedProduct {
   readonly id: string;
-  readonly kind: MonetizationProductKind | 'one-time';
+  readonly kind: 'one-time' | MonetizationProductKind;
   readonly localizations: readonly MonetizationLocalization[];
   readonly basePrice?: MonetizationBasePrice;
   readonly subscription?: MonetizationSubscription;

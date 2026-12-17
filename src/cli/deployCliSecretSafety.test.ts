@@ -1,8 +1,10 @@
-import type { AnkhCommandContext } from '@ankhorage/ankh';
 import { expect, test } from 'bun:test';
+
+import type { AnkhCommandContext } from '@ankhorage/ankh';
 
 import type { ReleasePlan } from '../index.js';
 import { createProjectReleaseHistoryRecord } from '../project/index.js';
+
 import { createDeployCliAccess } from './createDeployCliAccess.js';
 import { DEPLOY_CLI_ENVIRONMENT } from './DeployCliEnvironment.js';
 import type { DeployCliRuntime } from './DeployCliRuntime.js';
@@ -155,8 +157,8 @@ function createRuntime(): DeployCliRuntime {
 
 function createContext(environment: Readonly<Record<string, string | undefined>>): {
   readonly context: AnkhCommandContext;
-  readonly stdout: { value: string };
   readonly stderr: { value: string };
+  readonly stdout: { value: string };
 } {
   const stdout = { value: '' };
   const stderr = { value: '' };

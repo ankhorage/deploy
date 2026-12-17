@@ -1,12 +1,12 @@
 export type ProjectStoreListingAssetLocation =
   | {
-      readonly kind: 'android-shared';
-      readonly variant: 'icon' | 'feature';
+      readonly filename: string;
+      readonly kind: 'screenshot';
+      readonly locale: string;
+      readonly target: 'android' | 'ios';
+      readonly variant: string;
     }
   | {
-      readonly kind: 'screenshot';
-      readonly target: 'android' | 'ios';
-      readonly locale: string;
-      readonly variant: string;
-      readonly filename: string;
+      readonly kind: 'android-shared';
+      readonly variant: 'feature' | 'icon';
     };

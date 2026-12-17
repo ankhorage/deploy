@@ -5,6 +5,7 @@ import { createMonetizationCurrentRevision } from '../../domain/monetization/cre
 import type { MonetizationTargetState } from '../../domain/monetization/MonetizationTargetState';
 import { findDeploymentProvider } from '../../features/provider-registry/utils/findDeploymentProvider.js';
 import { resolveDeployProject } from '../resolveDeployProject';
+
 import type { InspectProjectMonetizationOptions } from './InspectProjectMonetizationOptions';
 import type { ProjectMonetizationInspection } from './ProjectMonetizationInspection';
 import type { ProjectMonetizationInspectionResult } from './ProjectMonetizationInspectionResult';

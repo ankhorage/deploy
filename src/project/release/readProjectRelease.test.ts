@@ -1,9 +1,9 @@
+import { expect, test } from 'bun:test';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
-import { expect, test } from 'bun:test';
-
 import { createTempProject } from '../manifestTestSupport.test';
+
 import { readProjectRelease } from './readProjectRelease';
 
 test('reads and canonicalizes release authoring deterministically', async () => {
@@ -17,7 +17,7 @@ test('reads and canonicalizes release authoring deterministically', async () => 
         { locale: 'en-us', text: 'New' },
       ],
       rollout: {
-        android: { mode: 'staged', initialFraction: '0.1000' },
+        android: { initialFraction: '0.1000', mode: 'staged' },
         ios: { mode: 'staged' },
       },
     });
@@ -39,7 +39,7 @@ test('rejects target-specific rollout shapes that cannot be represented safely',
       version: '2.1.0',
       targets: ['ios'],
       notes: [],
-      rollout: { ios: { mode: 'staged', initialFraction: '0.1' } },
+      rollout: { ios: { initialFraction: '0.1', mode: 'staged' } },
     });
     expect(readProjectRelease({ projectRoot })).rejects.toThrow('RELEASE_INVALID');
   } finally {

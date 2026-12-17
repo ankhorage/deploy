@@ -1,1 +1,1 @@
-export type ReleaseStepRetry = 'safe' | 'reinspect' | 'never';
+export type ReleaseStepRetry = 'never' | 'reinspect' | 'safe';

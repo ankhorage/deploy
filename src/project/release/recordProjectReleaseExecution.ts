@@ -4,14 +4,15 @@ import type { ReleasePlan } from '../../domain/release/ReleasePlan';
 import type { ReleaseReconcileResult } from '../../domain/release/ReleaseReconcileResult';
 import { createProjectReleaseHistoryRecord } from '../releaseHistory/createProjectReleaseHistoryRecord';
 import { recordProjectReleaseHistory } from '../releaseHistory/recordProjectReleaseHistory';
+
 import type { ProjectReleaseExecution } from './ProjectReleaseExecution';
 
 export async function recordProjectReleaseExecution(options: {
-  readonly projectRoot: string;
-  readonly executionId: string;
-  readonly recordedAt: string;
   readonly desired: ReleaseDesiredState;
+  readonly executionId: string;
   readonly initialPlan: ReleasePlan;
+  readonly projectRoot: string;
+  readonly recordedAt: string;
   readonly result: ReleaseReconcileResult;
 }): Promise<ProjectReleaseExecution> {
   try {

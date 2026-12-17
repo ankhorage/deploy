@@ -1,4 +1,5 @@
 import { createMonetizationPlan } from '../../domain/monetization/createMonetizationPlan';
+
 import type { ProjectMonetizationInspection } from './ProjectMonetizationInspection';
 import type { ProjectMonetizationPlan } from './ProjectMonetizationPlan';
 

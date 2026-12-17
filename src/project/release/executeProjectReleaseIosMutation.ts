@@ -1,13 +1,14 @@
 import type { ReleasePlanStep } from '../../domain/release/ReleasePlanStep';
 import type { ReleaseMutationResult } from '../../engine/release/ReleaseMutationResult';
 import { resolveRegisteredReleaseAdapter } from '../../features/release-management/adapters/inbound/resolveRegisteredReleaseAdapter.js';
+
 import type { ProjectReleaseMutationContext } from './ProjectReleaseMutationContext';
 import type { ProjectReleaseRuntime } from './ProjectReleaseRuntime';
 
 export async function executeProjectReleaseIosMutation(options: {
-  readonly step: ReleasePlanStep;
   readonly context: ProjectReleaseMutationContext;
   readonly runtime: ProjectReleaseRuntime;
+  readonly step: ReleasePlanStep;
 }): Promise<ReleaseMutationResult> {
   const target = options.context.targets.ios;
   if (target === undefined) return failed('PROJECT_RELEASE_IOS_TARGET_REQUIRED');

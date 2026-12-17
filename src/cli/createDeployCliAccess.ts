@@ -1,5 +1,6 @@
 import type { DeploymentCredentialReference } from '../index.js';
 import type { ProjectReleaseAccess } from '../project/index.js';
+
 import { DEPLOY_CLI_ENVIRONMENT } from './DeployCliEnvironment.js';
 import type { DeployCliOptions } from './DeployCliOptions.js';
 
@@ -40,8 +41,8 @@ export function createDeployCliAccess(
 interface SecretInput {
   readonly envName: string;
   readonly id: string;
-  readonly provider: string;
   readonly kind: string;
+  readonly provider: string;
 }
 
 function addSecret(

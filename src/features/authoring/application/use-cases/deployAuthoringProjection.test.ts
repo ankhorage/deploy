@@ -3,6 +3,7 @@ import { expect, test } from 'bun:test';
 import type { MonetizationProduct } from '../../../../domain/monetization/MonetizationProduct';
 import type { ProjectReleaseInput } from '../../../../project/release/ProjectReleaseInput';
 import type { DeployMonetizationAuthoringValue } from '../../../../types/deployAuthoring';
+
 import { fromDeployMonetizationAuthoringValue } from './fromDeployMonetizationAuthoringValue';
 import { fromDeployReleaseAuthoringValue } from './fromDeployReleaseAuthoringValue';
 import { toDeployMonetizationAuthoringValue } from './toDeployMonetizationAuthoringValue';
@@ -14,17 +15,17 @@ test('round-trips monetization through stable product and localization identity'
       id: 'pro.yearly',
       kind: 'subscription',
       localizations: [
-        { locale: 'de-CH', name: 'Pro', description: 'Jährlich' },
-        { locale: 'en-US', name: 'Pro', description: 'Yearly' },
+        { description: 'Jährlich', locale: 'de-CH', name: 'Pro' },
+        { description: 'Yearly', locale: 'en-US', name: 'Pro' },
       ],
-      basePrice: { country: 'CH', currency: 'CHF', amount: '19.9' },
+      basePrice: { amount: '19.9', country: 'CH', currency: 'CHF' },
       subscription: { family: 'pro', period: 'P1Y' },
     },
     {
       id: 'coins',
       kind: 'consumable',
-      localizations: [{ locale: 'en-US', name: 'Coins', description: 'Coin pack' }],
-      basePrice: { country: 'US', currency: 'USD', amount: '1.99' },
+      localizations: [{ description: 'Coin pack', locale: 'en-US', name: 'Coins' }],
+      basePrice: { amount: '1.99', country: 'US', currency: 'USD' },
     },
   ];
 
@@ -50,7 +51,7 @@ test('rejects monetization registry keys that disagree with owner identity', () 
         localizations: {
           'en-US': { locale: 'en-US', name: 'Actual', description: 'Mismatch' },
         },
-        basePrice: { country: 'US', currency: 'USD', amount: '1' },
+        basePrice: { amount: '1', country: 'US', currency: 'USD' },
       },
     },
   };
@@ -70,7 +71,7 @@ test('round-trips releases through target membership and locale-keyed notes', ()
     ],
     rollout: {
       web: { mode: 'immediate' },
-      android: { mode: 'staged', initialFraction: '0.25' },
+      android: { initialFraction: '0.25', mode: 'staged' },
     },
   };
 

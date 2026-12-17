@@ -1,8 +1,7 @@
+import { expect, test } from 'bun:test';
 import { promises as fs } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 import { readProjectMonetization } from './readProjectMonetization';
 
@@ -66,10 +65,10 @@ function fixture() {
         id: 'premium.unlock',
         kind: 'non-consumable',
         localizations: [
-          { locale: 'en-us', name: 'Premium', description: 'Unlock premium' },
-          { locale: 'de-ch', name: 'Premium', description: 'Premium freischalten' },
+          { description: 'Unlock premium', locale: 'en-us', name: 'Premium' },
+          { description: 'Premium freischalten', locale: 'de-ch', name: 'Premium' },
         ],
-        basePrice: { country: 'ch', currency: 'chf', amount: '4.900' },
+        basePrice: { amount: '4.900', country: 'ch', currency: 'chf' },
       },
     ],
   };

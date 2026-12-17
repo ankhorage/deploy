@@ -52,7 +52,7 @@ function appendRolloutStep(
   desired: ReleaseDesiredState,
   current: ReleaseObservedIosState,
   steps: ReleasePlanStep[],
-): ReleaseTargetPlanContribution | null {
+): null | ReleaseTargetPlanContribution {
   const mode = desired.rollout.ios?.mode ?? 'immediate';
   if (mode === 'staged') return appendStagedRollout(current, steps);
   return appendImmediateRollout(current, steps);
@@ -61,7 +61,7 @@ function appendRolloutStep(
 function appendStagedRollout(
   current: ReleaseObservedIosState,
   steps: ReleasePlanStep[],
-): ReleaseTargetPlanContribution | null {
+): null | ReleaseTargetPlanContribution {
   if (current.phasedReleaseState === 'PAUSED') {
     return waiting(
       steps,
@@ -83,7 +83,7 @@ function appendStagedRollout(
 function appendImmediateRollout(
   current: ReleaseObservedIosState,
   steps: ReleasePlanStep[],
-): ReleaseTargetPlanContribution | null {
+): null | ReleaseTargetPlanContribution {
   if (current.phasedReleaseState === null || current.phasedReleaseState === 'COMPLETE') return null;
   if (current.phasedReleaseState === 'INACTIVE') {
     return blocked(
@@ -99,7 +99,7 @@ function appendImmediateRollout(
 function lockedStateConflict(
   desired: ReleaseDesiredState,
   current: ReleaseObservedIosState,
-): ReleaseDiagnostic | null {
+): null | ReleaseDiagnostic {
   const locked = isWaitingForReview(current) || isReadyForRelease(current) || isReleased(current);
   if (!locked) return null;
   if (!isArtifactReady(desired, current)) {
@@ -120,7 +120,7 @@ function lockedStateConflict(
 function immediateRolloutConflict(
   desired: ReleaseDesiredState,
   current: ReleaseObservedIosState,
-): ReleaseDiagnostic | null {
+): null | ReleaseDiagnostic {
   const mode = desired.rollout.ios?.mode ?? 'immediate';
   if (mode !== 'immediate' || current.phasedReleaseState !== 'INACTIVE') return null;
   return diagnostic(

@@ -9,11 +9,11 @@ export function createHistoryRecord(deploymentId: string): ProjectDeploymentHist
     plan: {
       changes: [
         {
-          target: 'web',
-          kind: 'none',
-          desired: null,
           current: null,
+          desired: null,
+          kind: 'none',
           reason: 'already-absent',
+          target: 'web',
         },
       ],
       steps: [],

@@ -1,15 +1,17 @@
-import type { AppDeployManifest, AppDeployTargetId } from '@ankhorage/contracts/deploy';
 import { expect, test } from 'bun:test';
+
+import type { AppDeployManifest, AppDeployTargetId } from '@ankhorage/contracts/deploy';
 
 import type { DeploymentPlanStep } from '../domain/DeploymentPlanStep';
 import type { DeploymentTargetPlanContributor } from '../domain/DeploymentTargetPlanContributor';
+
 import { createDeploymentPlan } from './createDeploymentPlan';
 
 const allDesired: AppDeployManifest = {
   targets: {
     web: { enabled: true },
     android: { enabled: true, package: 'com.example.app' },
-    ios: { enabled: true, bundleIdentifier: 'com.example.app' },
+    ios: { bundleIdentifier: 'com.example.app', enabled: true },
   },
 };
 
