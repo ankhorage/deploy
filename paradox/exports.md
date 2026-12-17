@@ -49,7 +49,7 @@ Source: `src/domain/AndroidDeploymentIntent.ts:5:1`
 
 Kind: `function`
 Module: `src/engine/createDeploymentChanges.ts`
-Source: `src/engine/createDeploymentChanges.ts:18:1`
+Source: `src/engine/createDeploymentChanges.ts:19:1`
 
 ### Signatures
 
@@ -61,7 +61,7 @@ Source: `src/engine/createDeploymentChanges.ts:18:1`
 
 Kind: `type`
 Module: `src/engine/createDeploymentChanges.ts`
-Source: `src/engine/createDeploymentChanges.ts:12:1`
+Source: `src/engine/createDeploymentChanges.ts:13:1`
 
 ### Members
 
@@ -75,7 +75,7 @@ Source: `src/engine/createDeploymentChanges.ts:12:1`
 
 Kind: `function`
 Module: `src/engine/createDeploymentPlan.ts`
-Source: `src/engine/createDeploymentPlan.ts:17:1`
+Source: `src/engine/createDeploymentPlan.ts:18:1`
 
 ### Signatures
 
@@ -87,7 +87,7 @@ Source: `src/engine/createDeploymentPlan.ts:17:1`
 
 Kind: `type`
 Module: `src/engine/createDeploymentPlan.ts`
-Source: `src/engine/createDeploymentPlan.ts:10:1`
+Source: `src/engine/createDeploymentPlan.ts:11:1`
 
 ### Members
 
@@ -126,7 +126,7 @@ Source: `src/project/ios/createProjectIosDeploymentPlan.ts:6:1`
 
 Kind: `function`
 Module: `src/project/monetization/createProjectMonetizationPlan.ts`
-Source: `src/project/monetization/createProjectMonetizationPlan.ts:5:1`
+Source: `src/project/monetization/createProjectMonetizationPlan.ts:6:1`
 
 ### Signatures
 
@@ -138,19 +138,19 @@ Source: `src/project/monetization/createProjectMonetizationPlan.ts:5:1`
 
 Kind: `function`
 Module: `src/project/releaseHistory/createProjectReleaseHistoryRecord.ts`
-Source: `src/project/releaseHistory/createProjectReleaseHistoryRecord.ts:7:1`
+Source: `src/project/releaseHistory/createProjectReleaseHistoryRecord.ts:8:1`
 
 ### Signatures
 
-- `(options: { readonly executionId: string; readonly recordedAt: string; readonly desired: ReleaseDesiredState; readonly initialPlan: ReleasePlan; readonly result: ReleaseReconcileResult; }) => ProjectReleaseHistoryRecord`
-  - options: `{ readonly executionId: string; readonly recordedAt: string; readonly desired: ReleaseDesiredState; readonly initialPlan: ReleasePlan; readonly result: ReleaseReconcileResult; }`
+- `(options: { readonly desired: ReleaseDesiredState; readonly executionId: string; readonly initialPlan: ReleasePlan; readonly recordedAt: string; readonly result: ReleaseReconcileResult; }) => ProjectReleaseHistoryRecord`
+  - options: `{ readonly desired: ReleaseDesiredState; readonly executionId: string; readonly initialPlan: ReleasePlan; readonly recordedAt: string; readonly result: ReleaseReconcileResult; }`
   - returns: `ProjectReleaseHistoryRecord`
 
 ## createProjectReleasePlan
 
 Kind: `function`
 Module: `src/project/release/createProjectReleasePlan.ts`
-Source: `src/project/release/createProjectReleasePlan.ts:5:1`
+Source: `src/project/release/createProjectReleasePlan.ts:6:1`
 
 ### Signatures
 
@@ -162,7 +162,7 @@ Source: `src/project/release/createProjectReleasePlan.ts:5:1`
 
 Kind: `function`
 Module: `src/project/web/createProjectWebDeploymentPlan.ts`
-Source: `src/project/web/createProjectWebDeploymentPlan.ts:6:1`
+Source: `src/project/web/createProjectWebDeploymentPlan.ts:7:1`
 
 ### Signatures
 
@@ -217,8 +217,8 @@ Source: `src/domain/release/createReleaseRevision.ts:7:1`
 
 ### Signatures
 
-- `(options: { readonly version: string; readonly targets: readonly ReleaseTarget[]; readonly notes: readonly ReleaseNote[]; readonly rollout: ReleaseRollout; }) => string`
-  - options: `{ readonly version: string; readonly targets: readonly ReleaseTarget[]; readonly notes: readonly ReleaseNote[]; readonly rollout: ReleaseRollout; }`
+- `(options: { readonly notes: readonly ReleaseNote[]; readonly rollout: ReleaseRollout; readonly targets: readonly ReleaseTarget[]; readonly version: string; }) => string`
+  - options: `{ readonly notes: readonly ReleaseNote[]; readonly rollout: ReleaseRollout; readonly targets: readonly ReleaseTarget[]; readonly version: string; }`
   - returns: `string`
 
 ## DEPLOY_CLI_ENVIRONMENT
@@ -243,21 +243,21 @@ Source: `src/cli/DeployCliExitCode.ts:4:1`
 
 Kind: `type`
 Module: `src/cli/DeployCliJsonEnvelope.ts`
-Source: `src/cli/DeployCliJsonEnvelope.ts:16:1`
+Source: `src/cli/DeployCliJsonEnvelope.ts:17:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | actions | property | `readonly DeploymentRequiredAction[]` | no |  |
-| execution | property | `{ readonly id: string; readonly status: "completed" \| "waiting" \| "blocked" \| "failed" \| "drifted"; readonly currentRevision: string; readonly executedStepIds: readonly string[]; readonly attemptedStepId?: string; readonly code?: string; readonly historyRecorded: boolean; }` | no |  |
+| execution | property | `{ readonly currentRevision: string; readonly executedStepIds: readonly string[]; readonly historyRecorded: boolean; readonly id: string; readonly status: "blocked" \| "completed" \| "drifted" \| "failed" \| "waiting"; readonly attemptedStepId?: string; readonly code?: string; }` | no |  |
 | exitCode | property | `DeployCliExitCode` | yes |  |
 | failure | property | `DeploymentFailure` | no |  |
 | kind | property | `"ankh-deploy-result"` | yes |  |
-| phase | property | `"input" \| "inspect" \| "plan" \| "confirmation" \| "execute" \| "history"` | yes |  |
+| phase | property | `"confirmation" \| "execute" \| "history" \| "input" \| "inspect" \| "plan"` | yes |  |
 | plan | property | `ReleasePlan` | no |  |
-| release | property | `{ readonly version: string; readonly targets: readonly ReleaseTarget[]; readonly revision: string; }` | no |  |
-| status | property | `"completed" \| "no-change" \| "blocked" \| "failed" \| "waiting" \| "drifted" \| "planned" \| "action-required" \| "confirmation-required" \| "declined" \| "history-failed"` | yes |  |
+| release | property | `{ readonly revision: string; readonly targets: readonly ReleaseTarget[]; readonly version: string; }` | no |  |
+| status | property | `"completed" \| "blocked" \| "no-change" \| "failed" \| "waiting" \| "drifted" \| "declined" \| "action-required" \| "confirmation-required" \| "history-failed" \| "planned"` | yes |  |
 | version | property | `1` | yes |  |
 
 ## DEPLOYMENT_CAPABILITIES
@@ -371,7 +371,7 @@ Source: `src/domain/DeploymentCurrentState.ts:26:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| targets | property | `{ readonly web?: DeploymentObservedWebTarget; readonly android?: DeploymentObservedAndroidTarget; readonly ios?: DeploymentObservedIosTarget; }` | yes |  |
+| targets | property | `{ readonly android?: DeploymentObservedAndroidTarget; readonly ios?: DeploymentObservedIosTarget; readonly web?: DeploymentObservedWebTarget; }` | yes |  |
 
 ## DeploymentDesiredRevisions
 
@@ -530,7 +530,7 @@ Source: `src/domain/DeploymentPlanStep.ts:10:1`
 | --- | --- | --- | --- | --- |
 | id | property | `string` | yes |  |
 | operation | property | `"create" \| "update" \| "remove" \| "run"` | yes |  |
-| phase | property | `"prepare" \| "build" \| "publish" \| "verify" \| "provision"` | yes |  |
+| phase | property | `"build" \| "prepare" \| "publish" \| "verify" \| "provision"` | yes |  |
 | provider | property | `string` | no |  |
 | reason | property | `string` | yes |  |
 | target | property | `"android" \| "ios" \| "web"` | yes |  |
@@ -545,7 +545,7 @@ Source: `src/domain/DeploymentProviderCapabilityState.ts:3:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| capability | property | `"prepare" \| "build" \| "publish" \| "verify" \| "provision"` | yes |  |
+| capability | property | `"build" \| "prepare" \| "publish" \| "verify" \| "provision"` | yes |  |
 | reason | property | `string` | no |  |
 | status | property | `"available" \| "unavailable"` | yes |  |
 
@@ -679,7 +679,7 @@ Source: `src/domain/DeploymentTargetPlanContributor.ts:7:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| capabilities | property | `readonly ("prepare" \| "build" \| "publish" \| "verify" \| "provision")[]` | yes |  |
+| capabilities | property | `readonly ("build" \| "prepare" \| "publish" \| "verify" \| "provision")[]` | yes |  |
 | createSteps | method | `(change: DeploymentTargetChange) => readonly DeploymentPlanStep[]` | yes |  |
 | target | property | `"android" \| "ios" \| "web"` | yes |  |
 
@@ -739,7 +739,7 @@ Source: `src/engine/executeDeploymentPlan.ts:11:1`
 
 Kind: `function`
 Module: `src/project/android/executeProjectAndroidDeployment.ts`
-Source: `src/project/android/executeProjectAndroidDeployment.ts:25:1`
+Source: `src/project/android/executeProjectAndroidDeployment.ts:28:1`
 
 ### Signatures
 
@@ -751,7 +751,7 @@ Source: `src/project/android/executeProjectAndroidDeployment.ts:25:1`
 
 Kind: `type`
 Module: `src/project/android/executeProjectAndroidDeployment.ts`
-Source: `src/project/android/executeProjectAndroidDeployment.ts:20:1`
+Source: `src/project/android/executeProjectAndroidDeployment.ts:23:1`
 
 ### Members
 
@@ -766,7 +766,7 @@ Source: `src/project/android/executeProjectAndroidDeployment.ts:20:1`
 
 Kind: `function`
 Module: `src/project/ios/executeProjectIosDeployment.ts`
-Source: `src/project/ios/executeProjectIosDeployment.ts:25:1`
+Source: `src/project/ios/executeProjectIosDeployment.ts:28:1`
 
 ### Signatures
 
@@ -778,7 +778,7 @@ Source: `src/project/ios/executeProjectIosDeployment.ts:25:1`
 
 Kind: `type`
 Module: `src/project/ios/executeProjectIosDeployment.ts`
-Source: `src/project/ios/executeProjectIosDeployment.ts:20:1`
+Source: `src/project/ios/executeProjectIosDeployment.ts:23:1`
 
 ### Members
 
@@ -832,7 +832,7 @@ Source: `src/project/release/executeProjectRelease.ts:6:1`
 
 Kind: `function`
 Module: `src/project/release/executeProjectReleaseControl.ts`
-Source: `src/project/release/executeProjectReleaseControl.ts:6:1`
+Source: `src/project/release/executeProjectReleaseControl.ts:7:1`
 
 ### Signatures
 
@@ -844,7 +844,7 @@ Source: `src/project/release/executeProjectReleaseControl.ts:6:1`
 
 Kind: `type`
 Module: `src/project/release/ExecuteProjectReleaseControlOptions.ts`
-Source: `src/project/release/ExecuteProjectReleaseControlOptions.ts:4:1`
+Source: `src/project/release/ExecuteProjectReleaseControlOptions.ts:5:1`
 
 ### Members
 
@@ -862,7 +862,7 @@ Source: `src/project/release/ExecuteProjectReleaseControlOptions.ts:4:1`
 
 Kind: `type`
 Module: `src/project/release/ExecuteProjectReleaseOptions.ts`
-Source: `src/project/release/ExecuteProjectReleaseOptions.ts:5:1`
+Source: `src/project/release/ExecuteProjectReleaseOptions.ts:6:1`
 
 ### Members
 
@@ -881,7 +881,7 @@ Source: `src/project/release/ExecuteProjectReleaseOptions.ts:5:1`
 
 Kind: `function`
 Module: `src/project/web/executeProjectWebDeployment.ts`
-Source: `src/project/web/executeProjectWebDeployment.ts:28:1`
+Source: `src/project/web/executeProjectWebDeployment.ts:32:1`
 
 ### Signatures
 
@@ -893,7 +893,7 @@ Source: `src/project/web/executeProjectWebDeployment.ts:28:1`
 
 Kind: `type`
 Module: `src/project/web/executeProjectWebDeployment.ts`
-Source: `src/project/web/executeProjectWebDeployment.ts:22:1`
+Source: `src/project/web/executeProjectWebDeployment.ts:26:1`
 
 ### Members
 
@@ -909,7 +909,7 @@ Source: `src/project/web/executeProjectWebDeployment.ts:22:1`
 
 Kind: `function`
 Module: `src/engine/release/executeReleaseLifecycleControl.ts`
-Source: `src/engine/release/executeReleaseLifecycleControl.ts:17:1`
+Source: `src/engine/release/executeReleaseLifecycleControl.ts:18:1`
 
 ### Signatures
 
@@ -921,19 +921,19 @@ Source: `src/engine/release/executeReleaseLifecycleControl.ts:17:1`
 
 Kind: `function`
 Module: `src/engine/release/executeReleasePlan.ts`
-Source: `src/engine/release/executeReleasePlan.ts:18:1`
+Source: `src/engine/release/executeReleasePlan.ts:19:1`
 
 ### Signatures
 
-- `(options: { readonly desired: ReleaseDesiredState; readonly plan: ReleasePlan; readonly inspect: InspectRelease; readonly mutate: MutateRelease; }) => Promise<ReleaseReconcileResult>`
-  - options: `{ readonly desired: ReleaseDesiredState; readonly plan: ReleasePlan; readonly inspect: InspectRelease; readonly mutate: MutateRelease; }`
+- `(options: { readonly desired: ReleaseDesiredState; readonly inspect: InspectRelease; readonly mutate: MutateRelease; readonly plan: ReleasePlan; }) => Promise<ReleaseReconcileResult>`
+  - options: `{ readonly desired: ReleaseDesiredState; readonly inspect: InspectRelease; readonly mutate: MutateRelease; readonly plan: ReleasePlan; }`
   - returns: `Promise<ReleaseReconcileResult>`
 
 ## inspectDeploymentProviderSetup
 
 Kind: `function`
 Module: `src/engine/inspectDeploymentProviderSetup.ts`
-Source: `src/engine/inspectDeploymentProviderSetup.ts:8:1`
+Source: `src/engine/inspectDeploymentProviderSetup.ts:9:1`
 
 ### Signatures
 
@@ -945,7 +945,7 @@ Source: `src/engine/inspectDeploymentProviderSetup.ts:8:1`
 
 Kind: `function`
 Module: `src/project/android/inspectProjectAndroidDeployment.ts`
-Source: `src/project/android/inspectProjectAndroidDeployment.ts:31:1`
+Source: `src/project/android/inspectProjectAndroidDeployment.ts:34:1`
 
 ### Signatures
 
@@ -957,7 +957,7 @@ Source: `src/project/android/inspectProjectAndroidDeployment.ts:31:1`
 
 Kind: `type`
 Module: `src/project/android/inspectProjectAndroidDeployment.ts`
-Source: `src/project/android/inspectProjectAndroidDeployment.ts:26:1`
+Source: `src/project/android/inspectProjectAndroidDeployment.ts:29:1`
 
 ### Members
 
@@ -972,7 +972,7 @@ Source: `src/project/android/inspectProjectAndroidDeployment.ts:26:1`
 
 Kind: `function`
 Module: `src/project/ios/inspectProjectIosDeployment.ts`
-Source: `src/project/ios/inspectProjectIosDeployment.ts:31:1`
+Source: `src/project/ios/inspectProjectIosDeployment.ts:34:1`
 
 ### Signatures
 
@@ -984,7 +984,7 @@ Source: `src/project/ios/inspectProjectIosDeployment.ts:31:1`
 
 Kind: `type`
 Module: `src/project/ios/inspectProjectIosDeployment.ts`
-Source: `src/project/ios/inspectProjectIosDeployment.ts:26:1`
+Source: `src/project/ios/inspectProjectIosDeployment.ts:29:1`
 
 ### Members
 
@@ -1054,7 +1054,7 @@ Source: `src/project/release/InspectProjectReleaseOptions.ts:3:1`
 
 Kind: `function`
 Module: `src/project/web/inspectProjectWebDeployment.ts`
-Source: `src/project/web/inspectProjectWebDeployment.ts:21:1`
+Source: `src/project/web/inspectProjectWebDeployment.ts:22:1`
 
 ### Signatures
 
@@ -1066,7 +1066,7 @@ Source: `src/project/web/inspectProjectWebDeployment.ts:21:1`
 
 Kind: `type`
 Module: `src/project/web/inspectProjectWebDeployment.ts`
-Source: `src/project/web/inspectProjectWebDeployment.ts:17:1`
+Source: `src/project/web/inspectProjectWebDeployment.ts:18:1`
 
 ### Members
 
@@ -1137,7 +1137,7 @@ List canonical deployment history records for one validated Deploy project.
 
 Kind: `function`
 Module: `src/project/releaseHistory/listProjectReleaseHistory.ts`
-Source: `src/project/releaseHistory/listProjectReleaseHistory.ts:9:1`
+Source: `src/project/releaseHistory/listProjectReleaseHistory.ts:10:1`
 
 ### Signatures
 
@@ -1198,7 +1198,7 @@ Source: `src/domain/monetization/MonetizationDiagnostic.ts:1:1`
 | locale | property | `string` | no |  |
 | message | property | `string` | yes |  |
 | productId | property | `string` | no |  |
-| severity | property | `"warning" \| "error"` | yes |  |
+| severity | property | `"error" \| "warning"` | yes |  |
 | target | property | `"android" \| "ios"` | no |  |
 
 ## MonetizationLocalization
@@ -1227,7 +1227,7 @@ Source: `src/domain/monetization/MonetizationObservedProduct.ts:6:1`
 | --- | --- | --- | --- | --- |
 | basePrice | property | `MonetizationBasePrice` | no |  |
 | id | property | `string` | yes |  |
-| kind | property | `MonetizationProductKind \| "one-time"` | yes |  |
+| kind | property | `"one-time" \| MonetizationProductKind` | yes |  |
 | localizations | property | `readonly MonetizationLocalization[]` | yes |  |
 | subscription | property | `MonetizationSubscription` | no |  |
 
@@ -1244,7 +1244,7 @@ Source: `src/domain/monetization/MonetizationPlan.ts:4:1`
 | currentRevision | property | `string` | yes |  |
 | desiredRevision | property | `string` | yes |  |
 | diagnostics | property | `readonly MonetizationDiagnostic[]` | yes |  |
-| status | property | `"no-change" \| "changes" \| "blocked"` | yes |  |
+| status | property | `"blocked" \| "changes" \| "no-change"` | yes |  |
 | steps | property | `readonly MonetizationPlanStep[]` | yes |  |
 
 ## MonetizationPlanStep
@@ -1258,7 +1258,7 @@ Source: `src/domain/monetization/MonetizationPlanStep.ts:1:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | id | property | `string` | yes |  |
-| operation | property | `"ensure-subscription-family" \| "create-product" \| "update-metadata" \| "update-price" \| "update-subscription"` | yes |  |
+| operation | property | `"create-product" \| "ensure-subscription-family" \| "update-metadata" \| "update-price" \| "update-subscription"` | yes |  |
 | productId | property | `string` | yes |  |
 | target | property | `"android" \| "ios"` | yes |  |
 
@@ -1495,13 +1495,13 @@ Source: `src/project/monetization/ProjectMonetizationAccess.ts:4:1`
 
 Kind: `unknown`
 Module: `src/project/monetization/ProjectMonetizationExecutionResult.ts`
-Source: `src/project/monetization/ProjectMonetizationExecutionResult.ts:6:1`
+Source: `src/project/monetization/ProjectMonetizationExecutionResult.ts:7:1`
 
 ## ProjectMonetizationInspection
 
 Kind: `type`
 Module: `src/project/monetization/ProjectMonetizationInspection.ts`
-Source: `src/project/monetization/ProjectMonetizationInspection.ts:6:1`
+Source: `src/project/monetization/ProjectMonetizationInspection.ts:7:1`
 
 ### Members
 
@@ -1518,7 +1518,7 @@ Source: `src/project/monetization/ProjectMonetizationInspection.ts:6:1`
 
 Kind: `unknown`
 Module: `src/project/monetization/ProjectMonetizationInspectionResult.ts`
-Source: `src/project/monetization/ProjectMonetizationInspectionResult.ts:4:1`
+Source: `src/project/monetization/ProjectMonetizationInspectionResult.ts:5:1`
 
 ## ProjectMonetizationPlan
 
@@ -1534,7 +1534,7 @@ Source: `src/project/monetization/ProjectMonetizationPlan.ts:4:1`
 | currentRevision | property | `string` | yes |  |
 | desiredRevision | property | `string` | yes |  |
 | diagnostics | property | `readonly MonetizationDiagnostic[]` | yes |  |
-| status | property | `"no-change" \| "changes" \| "blocked"` | yes |  |
+| status | property | `"blocked" \| "changes" \| "no-change"` | yes |  |
 | steps | property | `readonly MonetizationPlanStep[]` | yes |  |
 
 ## ProjectMonetizationTargets
@@ -1556,7 +1556,7 @@ Source: `src/project/monetization/ProjectMonetizationTargets.ts:1:1`
 
 Kind: `type`
 Module: `src/project/release/ProjectReleaseAccess.ts`
-Source: `src/project/release/ProjectReleaseAccess.ts:7:1`
+Source: `src/project/release/ProjectReleaseAccess.ts:8:1`
 
 ### Members
 
@@ -1599,7 +1599,7 @@ Source: `src/project/release/ProjectReleaseExecution.ts:4:1`
 
 Kind: `unknown`
 Module: `src/project/release/ProjectReleaseExecutionResult.ts`
-Source: `src/project/release/ProjectReleaseExecutionResult.ts:4:1`
+Source: `src/project/release/ProjectReleaseExecutionResult.ts:5:1`
 
 ## ProjectReleaseHistoryRecord
 
@@ -1645,7 +1645,7 @@ Source: `src/project/release/ProjectReleaseInspection.ts:5:1`
 
 Kind: `unknown`
 Module: `src/project/release/ProjectReleaseInspectionResult.ts`
-Source: `src/project/release/ProjectReleaseInspectionResult.ts:4:1`
+Source: `src/project/release/ProjectReleaseInspectionResult.ts:5:1`
 
 ## ProjectReleaseIosContext
 
@@ -1676,7 +1676,7 @@ Source: `src/project/release/ProjectReleaseWebContext.ts:1:1`
 
 Kind: `type`
 Module: `src/project/storeListing/ProjectStoreListing.ts`
-Source: `src/project/storeListing/ProjectStoreListing.ts:4:1`
+Source: `src/project/storeListing/ProjectStoreListing.ts:5:1`
 
 ### Members
 
@@ -1713,7 +1713,7 @@ Source: `src/project/storeListing/ProjectStoreListingAssetLocation.ts:1:1`
 
 Kind: `type`
 Module: `src/project/storeListing/ProjectStoreListingAssetSet.ts`
-Source: `src/project/storeListing/ProjectStoreListingAssetSet.ts:4:1`
+Source: `src/project/storeListing/ProjectStoreListingAssetSet.ts:5:1`
 
 ### Members
 
@@ -1803,15 +1803,15 @@ Read one canonical deployment history record from a validated Deploy project.
 
 ### Signatures
 
-- `(options: { readonly projectRoot: string; readonly deploymentId: string; }) => Promise<ProjectDeploymentHistoryRecord | null>`
-  - options: `{ readonly projectRoot: string; readonly deploymentId: string; }`
+- `(options: { readonly deploymentId: string; readonly projectRoot: string; }) => Promise<ProjectDeploymentHistoryRecord | null>`
+  - options: `{ readonly deploymentId: string; readonly projectRoot: string; }`
   - returns: `Promise<ProjectDeploymentHistoryRecord | null>`
 
 ## readProjectMonetization
 
 Kind: `function`
 Module: `src/project/monetization/readProjectMonetization.ts`
-Source: `src/project/monetization/readProjectMonetization.ts:8:1`
+Source: `src/project/monetization/readProjectMonetization.ts:9:1`
 
 ### Signatures
 
@@ -1835,19 +1835,19 @@ Source: `src/project/release/readProjectRelease.ts:7:1`
 
 Kind: `function`
 Module: `src/project/releaseHistory/readProjectReleaseHistory.ts`
-Source: `src/project/releaseHistory/readProjectReleaseHistory.ts:10:1`
+Source: `src/project/releaseHistory/readProjectReleaseHistory.ts:11:1`
 
 ### Signatures
 
-- `(options: { readonly projectRoot: string; readonly executionId: string; }) => Promise<ProjectReleaseHistoryRecord | null>`
-  - options: `{ readonly projectRoot: string; readonly executionId: string; }`
+- `(options: { readonly executionId: string; readonly projectRoot: string; }) => Promise<ProjectReleaseHistoryRecord | null>`
+  - options: `{ readonly executionId: string; readonly projectRoot: string; }`
   - returns: `Promise<ProjectReleaseHistoryRecord | null>`
 
 ## readProjectStoreListing
 
 Kind: `function`
 Module: `src/project/storeListing/readProjectStoreListing.ts`
-Source: `src/project/storeListing/readProjectStoreListing.ts:7:1`
+Source: `src/project/storeListing/readProjectStoreListing.ts:8:1`
 
 ### Signatures
 
@@ -1859,7 +1859,7 @@ Source: `src/project/storeListing/readProjectStoreListing.ts:7:1`
 
 Kind: `function`
 Module: `src/project/recordProjectDeploymentHistory.ts`
-Source: `src/project/recordProjectDeploymentHistory.ts:12:1`
+Source: `src/project/recordProjectDeploymentHistory.ts:6:1`
 
 Persist one immutable canonical deployment history record for a validated Deploy project.
 
@@ -1873,7 +1873,7 @@ Persist one immutable canonical deployment history record for a validated Deploy
 
 Kind: `function`
 Module: `src/project/releaseHistory/recordProjectReleaseHistory.ts`
-Source: `src/project/releaseHistory/recordProjectReleaseHistory.ts:11:1`
+Source: `src/project/releaseHistory/recordProjectReleaseHistory.ts:6:1`
 
 ### Signatures
 
@@ -1915,7 +1915,7 @@ Source: `src/domain/release/ReleaseDiagnostic.ts:3:1`
 | --- | --- | --- | --- | --- |
 | code | property | `string` | yes |  |
 | message | property | `string` | yes |  |
-| severity | property | `"warning" \| "error"` | yes |  |
+| severity | property | `"error" \| "warning"` | yes |  |
 | target | property | `ReleaseTarget \| "release"` | no |  |
 
 ## ReleaseExecutionState
@@ -1983,7 +1983,7 @@ Source: `src/domain/release/ReleaseObservedAndroidState.ts:3:1`
 | --- | --- | --- | --- | --- |
 | artifactRevision | property | `string \| null` | yes |  |
 | releaseNotes | property | `readonly ReleaseNote[]` | yes |  |
-| rolloutStatus | property | `"draft" \| "completed" \| "missing" \| "inProgress" \| "halted"` | yes |  |
+| rolloutStatus | property | `"draft" \| "completed" \| "halted" \| "inProgress" \| "missing"` | yes |  |
 | target | property | `"android"` | yes |  |
 | userFraction | property | `string` | no |  |
 | version | property | `string \| null` | yes |  |
@@ -2002,7 +2002,7 @@ Source: `src/domain/release/ReleaseObservedIosState.ts:3:1`
 | appVersionState | property | `string` | no |  |
 | artifactRevision | property | `string \| null` | yes |  |
 | buildNumber | property | `string \| null` | yes |  |
-| phasedReleaseState | property | `"INACTIVE" \| "ACTIVE" \| "PAUSED" \| "COMPLETE" \| null` | yes |  |
+| phasedReleaseState | property | `"ACTIVE" \| "COMPLETE" \| "INACTIVE" \| "PAUSED" \| null` | yes |  |
 | releaseNotes | property | `readonly ReleaseNote[]` | yes |  |
 | releaseType | property | `string` | no |  |
 | reviewState | property | `string` | no |  |
@@ -2152,24 +2152,24 @@ Source: `src/domain/release/ReleaseTargetRollout.ts:3:1`
 
 Kind: `function`
 Module: `src/project/storeListing/removeProjectStoreListingAsset.ts`
-Source: `src/project/storeListing/removeProjectStoreListingAsset.ts:9:1`
+Source: `src/project/storeListing/removeProjectStoreListingAsset.ts:10:1`
 
 ### Signatures
 
-- `(options: { readonly projectRoot: string; readonly location: ProjectStoreListingAssetLocation; }) => Promise<ProjectStoreListing>`
-  - options: `{ readonly projectRoot: string; readonly location: ProjectStoreListingAssetLocation; }`
+- `(options: { readonly location: ProjectStoreListingAssetLocation; readonly projectRoot: string; }) => Promise<ProjectStoreListing>`
+  - options: `{ readonly location: ProjectStoreListingAssetLocation; readonly projectRoot: string; }`
   - returns: `Promise<ProjectStoreListing>`
 
 ## removeProjectStoreListingLocale
 
 Kind: `function`
 Module: `src/project/storeListing/removeProjectStoreListingLocale.ts`
-Source: `src/project/storeListing/removeProjectStoreListingLocale.ts:9:1`
+Source: `src/project/storeListing/removeProjectStoreListingLocale.ts:10:1`
 
 ### Signatures
 
-- `(options: { readonly projectRoot: string; readonly locale: string; }) => Promise<ProjectStoreListing>`
-  - options: `{ readonly projectRoot: string; readonly locale: string; }`
+- `(options: { readonly locale: string; readonly projectRoot: string; }) => Promise<ProjectStoreListing>`
+  - options: `{ readonly locale: string; readonly projectRoot: string; }`
   - returns: `Promise<ProjectStoreListing>`
 
 ## ResolvedDeployProject
@@ -2247,14 +2247,14 @@ Source: `src/project/release/ResumeProjectReleaseOptions.ts:3:1`
 
 Kind: `function`
 Module: `src/engine/release/resumeReleaseExecution.ts`
-Source: `src/engine/release/resumeReleaseExecution.ts:21:1`
+Source: `src/engine/release/resumeReleaseExecution.ts:22:1`
 
 Resume a release from the exact prior engine state required for safe reconciliation.
 
 ### Signatures
 
-- `(options: { readonly desired: ReleaseDesiredState; readonly previous: PreviousReleaseExecution; readonly inspect: InspectRelease; readonly mutate: MutateRelease; }) => Promise<ReleaseReconcileResult>`
-  - options: `{ readonly desired: ReleaseDesiredState; readonly previous: PreviousReleaseExecution; readonly inspect: InspectRelease; readonly mutate: MutateRelease; }`
+- `(options: { readonly desired: ReleaseDesiredState; readonly inspect: InspectRelease; readonly mutate: MutateRelease; readonly previous: PreviousReleaseExecution; }) => Promise<ReleaseReconcileResult>`
+  - options: `{ readonly desired: ReleaseDesiredState; readonly inspect: InspectRelease; readonly mutate: MutateRelease; readonly previous: PreviousReleaseExecution; }`
   - returns: `Promise<ReleaseReconcileResult>`
 
 ## StoreListingLocale
@@ -2331,19 +2331,19 @@ Source: `src/domain/WebDeploymentPublishIntent.ts:1:1`
 
 Kind: `function`
 Module: `src/project/monetization/writeProjectMonetization.ts`
-Source: `src/project/monetization/writeProjectMonetization.ts:8:1`
+Source: `src/project/monetization/writeProjectMonetization.ts:9:1`
 
 ### Signatures
 
-- `(options: { readonly projectRoot: string; readonly products: readonly MonetizationProduct[]; }) => Promise<MonetizationDesiredState>`
-  - options: `{ readonly projectRoot: string; readonly products: readonly MonetizationProduct[]; }`
+- `(options: { readonly products: readonly MonetizationProduct[]; readonly projectRoot: string; }) => Promise<MonetizationDesiredState>`
+  - options: `{ readonly products: readonly MonetizationProduct[]; readonly projectRoot: string; }`
   - returns: `Promise<MonetizationDesiredState>`
 
 ## writeProjectRelease
 
 Kind: `function`
 Module: `src/project/release/writeProjectRelease.ts`
-Source: `src/project/release/writeProjectRelease.ts:8:1`
+Source: `src/project/release/writeProjectRelease.ts:9:1`
 
 ### Signatures
 
@@ -2355,22 +2355,22 @@ Source: `src/project/release/writeProjectRelease.ts:8:1`
 
 Kind: `function`
 Module: `src/project/storeListing/writeProjectStoreListingAsset.ts`
-Source: `src/project/storeListing/writeProjectStoreListingAsset.ts:10:1`
+Source: `src/project/storeListing/writeProjectStoreListingAsset.ts:11:1`
 
 ### Signatures
 
-- `(options: { readonly projectRoot: string; readonly location: ProjectStoreListingAssetLocation; readonly data: Uint8Array; }) => Promise<ProjectStoreListing>`
-  - options: `{ readonly projectRoot: string; readonly location: ProjectStoreListingAssetLocation; readonly data: Uint8Array; }`
+- `(options: { readonly data: Uint8Array; readonly location: ProjectStoreListingAssetLocation; readonly projectRoot: string; }) => Promise<ProjectStoreListing>`
+  - options: `{ readonly data: Uint8Array; readonly location: ProjectStoreListingAssetLocation; readonly projectRoot: string; }`
   - returns: `Promise<ProjectStoreListing>`
 
 ## writeProjectStoreListingLocale
 
 Kind: `function`
 Module: `src/project/storeListing/writeProjectStoreListingLocale.ts`
-Source: `src/project/storeListing/writeProjectStoreListingLocale.ts:10:1`
+Source: `src/project/storeListing/writeProjectStoreListingLocale.ts:11:1`
 
 ### Signatures
 
-- `(options: { readonly projectRoot: string; readonly locale: StoreListingLocale; }) => Promise<ProjectStoreListing>`
-  - options: `{ readonly projectRoot: string; readonly locale: StoreListingLocale; }`
+- `(options: { readonly locale: StoreListingLocale; readonly projectRoot: string; }) => Promise<ProjectStoreListing>`
+  - options: `{ readonly locale: StoreListingLocale; readonly projectRoot: string; }`
   - returns: `Promise<ProjectStoreListing>`

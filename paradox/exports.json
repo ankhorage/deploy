@@ -177,7 +177,7 @@
     "modulePath": "src/engine/createDeploymentChanges.ts",
     "sourceLocation": {
       "filePath": "src/engine/createDeploymentChanges.ts",
-      "line": 18,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -216,7 +216,7 @@
     "modulePath": "src/engine/createDeploymentChanges.ts",
     "sourceLocation": {
       "filePath": "src/engine/createDeploymentChanges.ts",
-      "line": 12,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -262,7 +262,7 @@
     "modulePath": "src/engine/createDeploymentPlan.ts",
     "sourceLocation": {
       "filePath": "src/engine/createDeploymentPlan.ts",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -301,7 +301,7 @@
     "modulePath": "src/engine/createDeploymentPlan.ts",
     "sourceLocation": {
       "filePath": "src/engine/createDeploymentPlan.ts",
-      "line": 10,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -433,7 +433,7 @@
     "modulePath": "src/project/monetization/createProjectMonetizationPlan.ts",
     "sourceLocation": {
       "filePath": "src/project/monetization/createProjectMonetizationPlan.ts",
-      "line": 5,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
@@ -472,7 +472,7 @@
     "modulePath": "src/project/releaseHistory/createProjectReleaseHistoryRecord.ts",
     "sourceLocation": {
       "filePath": "src/project/releaseHistory/createProjectReleaseHistoryRecord.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -486,11 +486,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: { readonly executionId: string; readonly recordedAt: string; readonly desired: ReleaseDesiredState; readonly initialPlan: ReleasePlan; readonly result: ReleaseReconcileResult; }) => ProjectReleaseHistoryRecord",
+        "label": "(options: { readonly desired: ReleaseDesiredState; readonly executionId: string; readonly initialPlan: ReleasePlan; readonly recordedAt: string; readonly result: ReleaseReconcileResult; }) => ProjectReleaseHistoryRecord",
         "parameters": [
           {
             "name": "options",
-            "type": "{ readonly executionId: string; readonly recordedAt: string; readonly desired: ReleaseDesiredState; readonly initialPlan: ReleasePlan; readonly result: ReleaseReconcileResult; }",
+            "type": "{ readonly desired: ReleaseDesiredState; readonly executionId: string; readonly initialPlan: ReleasePlan; readonly recordedAt: string; readonly result: ReleaseReconcileResult; }",
             "required": true,
             "description": null
           }
@@ -513,7 +513,7 @@
     "modulePath": "src/project/release/createProjectReleasePlan.ts",
     "sourceLocation": {
       "filePath": "src/project/release/createProjectReleasePlan.ts",
-      "line": 5,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
@@ -552,7 +552,7 @@
     "modulePath": "src/project/web/createProjectWebDeploymentPlan.ts",
     "sourceLocation": {
       "filePath": "src/project/web/createProjectWebDeploymentPlan.ts",
-      "line": 6,
+      "line": 7,
       "column": 1
     },
     "exportPaths": [
@@ -740,11 +740,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: { readonly version: string; readonly targets: readonly ReleaseTarget[]; readonly notes: readonly ReleaseNote[]; readonly rollout: ReleaseRollout; }) => string",
+        "label": "(options: { readonly notes: readonly ReleaseNote[]; readonly rollout: ReleaseRollout; readonly targets: readonly ReleaseTarget[]; readonly version: string; }) => string",
         "parameters": [
           {
             "name": "options",
-            "type": "{ readonly version: string; readonly targets: readonly ReleaseTarget[]; readonly notes: readonly ReleaseNote[]; readonly rollout: ReleaseRollout; }",
+            "type": "{ readonly notes: readonly ReleaseNote[]; readonly rollout: ReleaseRollout; readonly targets: readonly ReleaseTarget[]; readonly version: string; }",
             "required": true,
             "description": null
           }
@@ -833,7 +833,7 @@
     "modulePath": "src/cli/DeployCliJsonEnvelope.ts",
     "sourceLocation": {
       "filePath": "src/cli/DeployCliJsonEnvelope.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -858,7 +858,7 @@
       {
         "name": "execution",
         "kind": "property",
-        "type": "{ readonly id: string; readonly status: \"completed\" | \"waiting\" | \"blocked\" | \"failed\" | \"drifted\"; readonly currentRevision: string; readonly executedStepIds: readonly string[]; readonly attemptedStepId?: string; readonly code?: string; readonly historyRecorded: boolean; }",
+        "type": "{ readonly currentRevision: string; readonly executedStepIds: readonly string[]; readonly historyRecorded: boolean; readonly id: string; readonly status: \"blocked\" | \"completed\" | \"drifted\" | \"failed\" | \"waiting\"; readonly attemptedStepId?: string; readonly code?: string; }",
         "required": false,
         "description": null
       },
@@ -886,7 +886,7 @@
       {
         "name": "phase",
         "kind": "property",
-        "type": "\"input\" | \"inspect\" | \"plan\" | \"confirmation\" | \"execute\" | \"history\"",
+        "type": "\"confirmation\" | \"execute\" | \"history\" | \"input\" | \"inspect\" | \"plan\"",
         "required": true,
         "description": null
       },
@@ -900,14 +900,14 @@
       {
         "name": "release",
         "kind": "property",
-        "type": "{ readonly version: string; readonly targets: readonly ReleaseTarget[]; readonly revision: string; }",
+        "type": "{ readonly revision: string; readonly targets: readonly ReleaseTarget[]; readonly version: string; }",
         "required": false,
         "description": null
       },
       {
         "name": "status",
         "kind": "property",
-        "type": "\"completed\" | \"no-change\" | \"blocked\" | \"failed\" | \"waiting\" | \"drifted\" | \"planned\" | \"action-required\" | \"confirmation-required\" | \"declined\" | \"history-failed\"",
+        "type": "\"completed\" | \"blocked\" | \"no-change\" | \"failed\" | \"waiting\" | \"drifted\" | \"declined\" | \"action-required\" | \"confirmation-required\" | \"history-failed\" | \"planned\"",
         "required": true,
         "description": null
       },
@@ -1313,7 +1313,7 @@
       {
         "name": "targets",
         "kind": "property",
-        "type": "{ readonly web?: DeploymentObservedWebTarget; readonly android?: DeploymentObservedAndroidTarget; readonly ios?: DeploymentObservedIosTarget; }",
+        "type": "{ readonly android?: DeploymentObservedAndroidTarget; readonly ios?: DeploymentObservedIosTarget; readonly web?: DeploymentObservedWebTarget; }",
         "required": true,
         "description": null
       }
@@ -1844,7 +1844,7 @@
       {
         "name": "phase",
         "kind": "property",
-        "type": "\"prepare\" | \"build\" | \"publish\" | \"verify\" | \"provision\"",
+        "type": "\"build\" | \"prepare\" | \"publish\" | \"verify\" | \"provision\"",
         "required": true,
         "description": null
       },
@@ -1895,7 +1895,7 @@
       {
         "name": "capability",
         "kind": "property",
-        "type": "\"prepare\" | \"build\" | \"publish\" | \"verify\" | \"provision\"",
+        "type": "\"build\" | \"prepare\" | \"publish\" | \"verify\" | \"provision\"",
         "required": true,
         "description": null
       },
@@ -2367,7 +2367,7 @@
       {
         "name": "capabilities",
         "kind": "property",
-        "type": "readonly (\"prepare\" | \"build\" | \"publish\" | \"verify\" | \"provision\")[]",
+        "type": "readonly (\"build\" | \"prepare\" | \"publish\" | \"verify\" | \"provision\")[]",
         "required": true,
         "description": null
       },
@@ -2573,7 +2573,7 @@
     "modulePath": "src/project/android/executeProjectAndroidDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/android/executeProjectAndroidDeployment.ts",
-      "line": 25,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -2612,7 +2612,7 @@
     "modulePath": "src/project/android/executeProjectAndroidDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/android/executeProjectAndroidDeployment.ts",
-      "line": 20,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -2668,7 +2668,7 @@
     "modulePath": "src/project/ios/executeProjectIosDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/ios/executeProjectIosDeployment.ts",
-      "line": 25,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -2707,7 +2707,7 @@
     "modulePath": "src/project/ios/executeProjectIosDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/ios/executeProjectIosDeployment.ts",
-      "line": 20,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -2897,7 +2897,7 @@
     "modulePath": "src/project/release/executeProjectReleaseControl.ts",
     "sourceLocation": {
       "filePath": "src/project/release/executeProjectReleaseControl.ts",
-      "line": 6,
+      "line": 7,
       "column": 1
     },
     "exportPaths": [
@@ -2936,7 +2936,7 @@
     "modulePath": "src/project/release/ExecuteProjectReleaseControlOptions.ts",
     "sourceLocation": {
       "filePath": "src/project/release/ExecuteProjectReleaseControlOptions.ts",
-      "line": 4,
+      "line": 5,
       "column": 1
     },
     "exportPaths": [
@@ -3015,7 +3015,7 @@
     "modulePath": "src/project/release/ExecuteProjectReleaseOptions.ts",
     "sourceLocation": {
       "filePath": "src/project/release/ExecuteProjectReleaseOptions.ts",
-      "line": 5,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
@@ -3102,7 +3102,7 @@
     "modulePath": "src/project/web/executeProjectWebDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/web/executeProjectWebDeployment.ts",
-      "line": 28,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -3141,7 +3141,7 @@
     "modulePath": "src/project/web/executeProjectWebDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/web/executeProjectWebDeployment.ts",
-      "line": 22,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -3205,7 +3205,7 @@
     "modulePath": "src/engine/release/executeReleaseLifecycleControl.ts",
     "sourceLocation": {
       "filePath": "src/engine/release/executeReleaseLifecycleControl.ts",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -3244,7 +3244,7 @@
     "modulePath": "src/engine/release/executeReleasePlan.ts",
     "sourceLocation": {
       "filePath": "src/engine/release/executeReleasePlan.ts",
-      "line": 18,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -3257,11 +3257,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: { readonly desired: ReleaseDesiredState; readonly plan: ReleasePlan; readonly inspect: InspectRelease; readonly mutate: MutateRelease; }) => Promise<ReleaseReconcileResult>",
+        "label": "(options: { readonly desired: ReleaseDesiredState; readonly inspect: InspectRelease; readonly mutate: MutateRelease; readonly plan: ReleasePlan; }) => Promise<ReleaseReconcileResult>",
         "parameters": [
           {
             "name": "options",
-            "type": "{ readonly desired: ReleaseDesiredState; readonly plan: ReleasePlan; readonly inspect: InspectRelease; readonly mutate: MutateRelease; }",
+            "type": "{ readonly desired: ReleaseDesiredState; readonly inspect: InspectRelease; readonly mutate: MutateRelease; readonly plan: ReleasePlan; }",
             "required": true,
             "description": null
           }
@@ -3284,7 +3284,7 @@
     "modulePath": "src/engine/inspectDeploymentProviderSetup.ts",
     "sourceLocation": {
       "filePath": "src/engine/inspectDeploymentProviderSetup.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -3324,7 +3324,7 @@
     "modulePath": "src/project/android/inspectProjectAndroidDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/android/inspectProjectAndroidDeployment.ts",
-      "line": 31,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -3363,7 +3363,7 @@
     "modulePath": "src/project/android/inspectProjectAndroidDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/android/inspectProjectAndroidDeployment.ts",
-      "line": 26,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -3418,7 +3418,7 @@
     "modulePath": "src/project/ios/inspectProjectIosDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/ios/inspectProjectIosDeployment.ts",
-      "line": 31,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -3457,7 +3457,7 @@
     "modulePath": "src/project/ios/inspectProjectIosDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/ios/inspectProjectIosDeployment.ts",
-      "line": 26,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -3708,7 +3708,7 @@
     "modulePath": "src/project/web/inspectProjectWebDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/web/inspectProjectWebDeployment.ts",
-      "line": 21,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -3747,7 +3747,7 @@
     "modulePath": "src/project/web/inspectProjectWebDeployment.ts",
     "sourceLocation": {
       "filePath": "src/project/web/inspectProjectWebDeployment.ts",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -3979,7 +3979,7 @@
     "modulePath": "src/project/releaseHistory/listProjectReleaseHistory.ts",
     "sourceLocation": {
       "filePath": "src/project/releaseHistory/listProjectReleaseHistory.ts",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -4180,7 +4180,7 @@
       {
         "name": "severity",
         "kind": "property",
-        "type": "\"warning\" | \"error\"",
+        "type": "\"error\" | \"warning\"",
         "required": true,
         "description": null
       },
@@ -4280,7 +4280,7 @@
       {
         "name": "kind",
         "kind": "property",
-        "type": "MonetizationProductKind | \"one-time\"",
+        "type": "\"one-time\" | MonetizationProductKind",
         "required": true,
         "description": null
       },
@@ -4348,7 +4348,7 @@
       {
         "name": "status",
         "kind": "property",
-        "type": "\"no-change\" | \"changes\" | \"blocked\"",
+        "type": "\"blocked\" | \"changes\" | \"no-change\"",
         "required": true,
         "description": null
       },
@@ -4392,7 +4392,7 @@
       {
         "name": "operation",
         "kind": "property",
-        "type": "\"ensure-subscription-family\" | \"create-product\" | \"update-metadata\" | \"update-price\" | \"update-subscription\"",
+        "type": "\"create-product\" | \"ensure-subscription-family\" | \"update-metadata\" | \"update-price\" | \"update-subscription\"",
         "required": true,
         "description": null
       },
@@ -5300,7 +5300,7 @@
     "modulePath": "src/project/monetization/ProjectMonetizationExecutionResult.ts",
     "sourceLocation": {
       "filePath": "src/project/monetization/ProjectMonetizationExecutionResult.ts",
-      "line": 6,
+      "line": 7,
       "column": 1
     },
     "exportPaths": [
@@ -5322,7 +5322,7 @@
     "modulePath": "src/project/monetization/ProjectMonetizationInspection.ts",
     "sourceLocation": {
       "filePath": "src/project/monetization/ProjectMonetizationInspection.ts",
-      "line": 6,
+      "line": 7,
       "column": 1
     },
     "exportPaths": [
@@ -5392,7 +5392,7 @@
     "modulePath": "src/project/monetization/ProjectMonetizationInspectionResult.ts",
     "sourceLocation": {
       "filePath": "src/project/monetization/ProjectMonetizationInspectionResult.ts",
-      "line": 4,
+      "line": 5,
       "column": 1
     },
     "exportPaths": [
@@ -5458,7 +5458,7 @@
       {
         "name": "status",
         "kind": "property",
-        "type": "\"no-change\" | \"changes\" | \"blocked\"",
+        "type": "\"blocked\" | \"changes\" | \"no-change\"",
         "required": true,
         "description": null
       },
@@ -5534,7 +5534,7 @@
     "modulePath": "src/project/release/ProjectReleaseAccess.ts",
     "sourceLocation": {
       "filePath": "src/project/release/ProjectReleaseAccess.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -5682,7 +5682,7 @@
     "modulePath": "src/project/release/ProjectReleaseExecutionResult.ts",
     "sourceLocation": {
       "filePath": "src/project/release/ProjectReleaseExecutionResult.ts",
-      "line": 4,
+      "line": 5,
       "column": 1
     },
     "exportPaths": [
@@ -5865,7 +5865,7 @@
     "modulePath": "src/project/release/ProjectReleaseInspectionResult.ts",
     "sourceLocation": {
       "filePath": "src/project/release/ProjectReleaseInspectionResult.ts",
-      "line": 4,
+      "line": 5,
       "column": 1
     },
     "exportPaths": [
@@ -5954,7 +5954,7 @@
     "modulePath": "src/project/storeListing/ProjectStoreListing.ts",
     "sourceLocation": {
       "filePath": "src/project/storeListing/ProjectStoreListing.ts",
-      "line": 4,
+      "line": 5,
       "column": 1
     },
     "exportPaths": [
@@ -6088,7 +6088,7 @@
     "modulePath": "src/project/storeListing/ProjectStoreListingAssetSet.ts",
     "sourceLocation": {
       "filePath": "src/project/storeListing/ProjectStoreListingAssetSet.ts",
-      "line": 4,
+      "line": 5,
       "column": 1
     },
     "exportPaths": [
@@ -6397,11 +6397,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: { readonly projectRoot: string; readonly deploymentId: string; }) => Promise<ProjectDeploymentHistoryRecord | null>",
+        "label": "(options: { readonly deploymentId: string; readonly projectRoot: string; }) => Promise<ProjectDeploymentHistoryRecord | null>",
         "parameters": [
           {
             "name": "options",
-            "type": "{ readonly projectRoot: string; readonly deploymentId: string; }",
+            "type": "{ readonly deploymentId: string; readonly projectRoot: string; }",
             "required": true,
             "description": null
           }
@@ -6424,7 +6424,7 @@
     "modulePath": "src/project/monetization/readProjectMonetization.ts",
     "sourceLocation": {
       "filePath": "src/project/monetization/readProjectMonetization.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -6500,7 +6500,7 @@
     "modulePath": "src/project/releaseHistory/readProjectReleaseHistory.ts",
     "sourceLocation": {
       "filePath": "src/project/releaseHistory/readProjectReleaseHistory.ts",
-      "line": 10,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -6511,11 +6511,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: { readonly projectRoot: string; readonly executionId: string; }) => Promise<ProjectReleaseHistoryRecord | null>",
+        "label": "(options: { readonly executionId: string; readonly projectRoot: string; }) => Promise<ProjectReleaseHistoryRecord | null>",
         "parameters": [
           {
             "name": "options",
-            "type": "{ readonly projectRoot: string; readonly executionId: string; }",
+            "type": "{ readonly executionId: string; readonly projectRoot: string; }",
             "required": true,
             "description": null
           }
@@ -6538,7 +6538,7 @@
     "modulePath": "src/project/storeListing/readProjectStoreListing.ts",
     "sourceLocation": {
       "filePath": "src/project/storeListing/readProjectStoreListing.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -6576,7 +6576,7 @@
     "modulePath": "src/project/recordProjectDeploymentHistory.ts",
     "sourceLocation": {
       "filePath": "src/project/recordProjectDeploymentHistory.ts",
-      "line": 12,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
@@ -6614,7 +6614,7 @@
     "modulePath": "src/project/releaseHistory/recordProjectReleaseHistory.ts",
     "sourceLocation": {
       "filePath": "src/project/releaseHistory/recordProjectReleaseHistory.ts",
-      "line": 11,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
@@ -6764,7 +6764,7 @@
       {
         "name": "severity",
         "kind": "property",
-        "type": "\"warning\" | \"error\"",
+        "type": "\"error\" | \"warning\"",
         "required": true,
         "description": null
       },
@@ -6990,7 +6990,7 @@
       {
         "name": "rolloutStatus",
         "kind": "property",
-        "type": "\"draft\" | \"completed\" | \"missing\" | \"inProgress\" | \"halted\"",
+        "type": "\"draft\" | \"completed\" | \"halted\" | \"inProgress\" | \"missing\"",
         "required": true,
         "description": null
       },
@@ -7071,7 +7071,7 @@
       {
         "name": "phasedReleaseState",
         "kind": "property",
-        "type": "\"INACTIVE\" | \"ACTIVE\" | \"PAUSED\" | \"COMPLETE\" | null",
+        "type": "\"ACTIVE\" | \"COMPLETE\" | \"INACTIVE\" | \"PAUSED\" | null",
         "required": true,
         "description": null
       },
@@ -7615,7 +7615,7 @@
     "modulePath": "src/project/storeListing/removeProjectStoreListingAsset.ts",
     "sourceLocation": {
       "filePath": "src/project/storeListing/removeProjectStoreListingAsset.ts",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -7627,11 +7627,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: { readonly projectRoot: string; readonly location: ProjectStoreListingAssetLocation; }) => Promise<ProjectStoreListing>",
+        "label": "(options: { readonly location: ProjectStoreListingAssetLocation; readonly projectRoot: string; }) => Promise<ProjectStoreListing>",
         "parameters": [
           {
             "name": "options",
-            "type": "{ readonly projectRoot: string; readonly location: ProjectStoreListingAssetLocation; }",
+            "type": "{ readonly location: ProjectStoreListingAssetLocation; readonly projectRoot: string; }",
             "required": true,
             "description": null
           }
@@ -7654,7 +7654,7 @@
     "modulePath": "src/project/storeListing/removeProjectStoreListingLocale.ts",
     "sourceLocation": {
       "filePath": "src/project/storeListing/removeProjectStoreListingLocale.ts",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -7665,11 +7665,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: { readonly projectRoot: string; readonly locale: string; }) => Promise<ProjectStoreListing>",
+        "label": "(options: { readonly locale: string; readonly projectRoot: string; }) => Promise<ProjectStoreListing>",
         "parameters": [
           {
             "name": "options",
-            "type": "{ readonly projectRoot: string; readonly locale: string; }",
+            "type": "{ readonly locale: string; readonly projectRoot: string; }",
             "required": true,
             "description": null
           }
@@ -7952,7 +7952,7 @@
     "modulePath": "src/engine/release/resumeReleaseExecution.ts",
     "sourceLocation": {
       "filePath": "src/engine/release/resumeReleaseExecution.ts",
-      "line": 21,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -7964,11 +7964,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: { readonly desired: ReleaseDesiredState; readonly previous: PreviousReleaseExecution; readonly inspect: InspectRelease; readonly mutate: MutateRelease; }) => Promise<ReleaseReconcileResult>",
+        "label": "(options: { readonly desired: ReleaseDesiredState; readonly inspect: InspectRelease; readonly mutate: MutateRelease; readonly previous: PreviousReleaseExecution; }) => Promise<ReleaseReconcileResult>",
         "parameters": [
           {
             "name": "options",
-            "type": "{ readonly desired: ReleaseDesiredState; readonly previous: PreviousReleaseExecution; readonly inspect: InspectRelease; readonly mutate: MutateRelease; }",
+            "type": "{ readonly desired: ReleaseDesiredState; readonly inspect: InspectRelease; readonly mutate: MutateRelease; readonly previous: PreviousReleaseExecution; }",
             "required": true,
             "description": null
           }
@@ -8253,7 +8253,7 @@
     "modulePath": "src/project/monetization/writeProjectMonetization.ts",
     "sourceLocation": {
       "filePath": "src/project/monetization/writeProjectMonetization.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -8265,11 +8265,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: { readonly projectRoot: string; readonly products: readonly MonetizationProduct[]; }) => Promise<MonetizationDesiredState>",
+        "label": "(options: { readonly products: readonly MonetizationProduct[]; readonly projectRoot: string; }) => Promise<MonetizationDesiredState>",
         "parameters": [
           {
             "name": "options",
-            "type": "{ readonly projectRoot: string; readonly products: readonly MonetizationProduct[]; }",
+            "type": "{ readonly products: readonly MonetizationProduct[]; readonly projectRoot: string; }",
             "required": true,
             "description": null
           }
@@ -8292,7 +8292,7 @@
     "modulePath": "src/project/release/writeProjectRelease.ts",
     "sourceLocation": {
       "filePath": "src/project/release/writeProjectRelease.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -8331,7 +8331,7 @@
     "modulePath": "src/project/storeListing/writeProjectStoreListingAsset.ts",
     "sourceLocation": {
       "filePath": "src/project/storeListing/writeProjectStoreListingAsset.ts",
-      "line": 10,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -8343,11 +8343,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: { readonly projectRoot: string; readonly location: ProjectStoreListingAssetLocation; readonly data: Uint8Array; }) => Promise<ProjectStoreListing>",
+        "label": "(options: { readonly data: Uint8Array; readonly location: ProjectStoreListingAssetLocation; readonly projectRoot: string; }) => Promise<ProjectStoreListing>",
         "parameters": [
           {
             "name": "options",
-            "type": "{ readonly projectRoot: string; readonly location: ProjectStoreListingAssetLocation; readonly data: Uint8Array; }",
+            "type": "{ readonly data: Uint8Array; readonly location: ProjectStoreListingAssetLocation; readonly projectRoot: string; }",
             "required": true,
             "description": null
           }
@@ -8370,7 +8370,7 @@
     "modulePath": "src/project/storeListing/writeProjectStoreListingLocale.ts",
     "sourceLocation": {
       "filePath": "src/project/storeListing/writeProjectStoreListingLocale.ts",
-      "line": 10,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -8382,11 +8382,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: { readonly projectRoot: string; readonly locale: StoreListingLocale; }) => Promise<ProjectStoreListing>",
+        "label": "(options: { readonly locale: StoreListingLocale; readonly projectRoot: string; }) => Promise<ProjectStoreListing>",
         "parameters": [
           {
             "name": "options",
-            "type": "{ readonly projectRoot: string; readonly locale: StoreListingLocale; }",
+            "type": "{ readonly locale: StoreListingLocale; readonly projectRoot: string; }",
             "required": true,
             "description": null
           }

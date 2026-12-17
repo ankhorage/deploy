@@ -1,5 +1,27 @@
 # @ankhorage/deploy
 
+## 0.14.34
+
+### Patch Changes
+
+- eb83b2f: Update dependencies: `@ankhorage/contracts`.
+- c8ab031: Update dependencies: `@ankhorage/contracts`.
+- d4d0f10: Update dependencies: `@ankhorage/contracts`.
+- 1227703: Update dependencies: `@ankhorage/ankh`, `@ankhorage/contracts`, `@ankhorage/devtools`, `@ankhorage/structure`, `@types/bun`, `bun`.
+- 96612fc: Update dependencies: `@ankhorage/contracts`.
+- 0eb128e: Update dependencies: `@ankhorage/contracts`.
+- 181a737: Update dependencies: `@ankhorage/contracts`.
+- 84f613a: Update dependencies: `@ankhorage/contracts`.
+- 01e5005: Update dependencies: `@ankhorage/contracts`.
+- 009ef6d: Update dependencies: `@ankhorage/contracts`.
+- b206401: Update dependencies: `@ankhorage/contracts`.
+- 1227703: Align with the current Ankhorage baseline: update `@ankhorage/ankh`, `@ankhorage/contracts` and `@ankhorage/devtools`, adopt `@ankhorage/structure` for the structure descriptor types, and apply the canonical Devtools sync.
+- 71d38a1: Update dependencies: `@ankhorage/contracts`.
+- d672c14: Update dependencies: `@ankhorage/contracts`.
+- 3b2e464: Update dependencies: `@ankhorage/contracts`.
+- a87ac10: Update dependencies: `@ankhorage/contracts`.
+- afc58b7: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.14.33
 
 ### Patch Changes

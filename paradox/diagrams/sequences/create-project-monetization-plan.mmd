@@ -1,5 +1,8 @@
 sequenceDiagram
   participant participant_createMonetizationPlan as createMonetizationPlan
   participant participant_createProjectMonetizationPlan as createProjectMonetizationPlan
+  participant participant_createStatesPlan as createStatesPlan
   participant_createProjectMonetizationPlan->>participant_createMonetizationPlan: createMonetizationPlan()
+  participant_createMonetizationPlan->>participant_createStatesPlan: createStatesPlan()
+  participant_createStatesPlan-->>participant_createMonetizationPlan: return
   participant_createMonetizationPlan-->>participant_createProjectMonetizationPlan: return
