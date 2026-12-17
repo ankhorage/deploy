@@ -2,13 +2,15 @@ import type { ReleaseControlExecutionResult } from '@ankhorage/contracts/deploy-
 
 import type { ReleaseLifecycleControl } from '../../domain/release/ReleaseLifecycleControl';
 import type { ReleaseMutationResult } from '../../engine/release/ReleaseMutationResult';
-import { resolveRegisteredReleaseAdapter } from '../../features/release-management/adapters/inbound/resolveRegisteredReleaseAdapter.js';
 
+import { inspectProjectReleaseMutationTargetAsync } from './inspectProjectReleaseMutationTargetAsync';
 import type { ProjectReleaseAccess } from './ProjectReleaseAccess';
 import type { ProjectReleaseMutationContext } from './ProjectReleaseMutationContext';
 import type { ProjectReleaseRuntime } from './ProjectReleaseRuntime';
 import { readProjectReleaseAndroidArtifact } from './readProjectReleaseAndroidArtifact';
+import { resolveProjectReleaseMutationAdapter } from './resolveProjectReleaseMutationAdapter';
 import { resolveProjectReleaseMutationContext } from './resolveProjectReleaseMutationContext';
+import { toReleaseMutationBlock } from './toReleaseMutationBlock';
 
 export async function executeProjectReleaseControlMutation(options: {
   readonly access: ProjectReleaseAccess;
@@ -29,22 +31,20 @@ async function executeAndroidControl(
   context: ProjectReleaseMutationContext,
   control: Extract<ReleaseLifecycleControl, { readonly target: 'android' }>,
 ): Promise<ReleaseMutationResult> {
-  const target = context.targets.android;
-  if (target === undefined) return failed('PROJECT_RELEASE_ANDROID_TARGET_REQUIRED');
-  const adapter = resolveRegisteredReleaseAdapter({
+  const resolved = resolveProjectReleaseMutationAdapter({
     providers: options.runtime.providers,
-    providerId: target.provider,
+    targets: context.targets,
     target: 'android',
   });
-  if (adapter === undefined) return failed('PROJECT_RELEASE_ANDROID_PROVIDER_UNAVAILABLE');
-  const inspected = await adapter.inspectAsync({
-    identity: { target: 'android', packageName: target.packageName },
-    credentials: context.access.credentials,
-    resolveSecret: context.access.resolveSecret,
-    version: context.desired.version,
+  if (!resolved.ok) return resolved.mutation;
+  const { adapter, target } = resolved;
+  const identity = { target: 'android', packageName: target.packageName } as const;
+  const inspected = await inspectProjectReleaseMutationTargetAsync({
+    adapter,
+    context,
+    identity,
   });
-  if (inspected.status === 'action-required') return blocked(inspected.action.code);
-  if (inspected.status === 'failed') return failed(inspected.failure.code);
+  if (inspected.status !== 'completed') return toReleaseMutationBlock(inspected);
   if (inspected.value.target !== 'android') {
     return failed('PROJECT_RELEASE_ANDROID_PROVIDER_INVALID');
   }
@@ -55,7 +55,7 @@ async function executeAndroidControl(
   });
   if (publication === null) return failed('PROJECT_RELEASE_ANDROID_ARTIFACT_REQUIRED');
   const result = await adapter.controlAsync({
-    identity: { target: 'android', packageName: target.packageName },
+    identity,
     credentials: context.access.credentials,
     resolveSecret: context.access.resolveSecret,
     desired: context.desired,
@@ -69,14 +69,13 @@ async function executeIosControl(
   context: ProjectReleaseMutationContext,
   control: Extract<ReleaseLifecycleControl, { readonly target: 'ios' }>,
 ): Promise<ReleaseMutationResult> {
-  const target = context.targets.ios;
-  if (target === undefined) return failed('PROJECT_RELEASE_IOS_TARGET_REQUIRED');
-  const adapter = resolveRegisteredReleaseAdapter({
+  const resolved = resolveProjectReleaseMutationAdapter({
     providers: options.runtime.providers,
-    providerId: target.provider,
+    targets: context.targets,
     target: 'ios',
   });
-  if (adapter === undefined) return failed('PROJECT_RELEASE_IOS_PROVIDER_UNAVAILABLE');
+  if (!resolved.ok) return resolved.mutation;
+  const { adapter, target } = resolved;
   const result = await adapter.controlAsync({
     identity: { target: 'ios', bundleIdentifier: target.bundleIdentifier },
     credentials: context.access.credentials,

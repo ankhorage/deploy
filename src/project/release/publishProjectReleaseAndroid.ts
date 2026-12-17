@@ -3,8 +3,8 @@ import { createProjectAndroidDeploymentPlan } from '../android/createProjectAndr
 import { executeProjectAndroidDeployment } from '../android/executeProjectAndroidDeployment';
 import { inspectProjectAndroidDeployment } from '../android/inspectProjectAndroidDeployment';
 
-import { mapDeploymentExecutionToReleaseMutation } from './mapDeploymentExecutionToReleaseMutation';
 import type { ProjectReleasePublishTargetOptions } from './ProjectReleasePublishTargetOptions';
+import { publishInspectedProjectReleaseAsync } from './publishInspectedProjectReleaseAsync';
 
 export async function publishProjectReleaseAndroid(
   options: ProjectReleasePublishTargetOptions,
@@ -24,15 +24,12 @@ export async function publishProjectReleaseAndroid(
     credentials: options.access.credentials,
     resolveSecret: options.access.resolveSecret,
   });
-  if (!inspected.ok) return failed(inspected.failure.code);
-  const plan = createProjectAndroidDeploymentPlan(inspected.inspection);
-  const execution = await executeProjectAndroidDeployment({
-    inspection: inspected.inspection,
-    plan,
-    credentials: options.access.credentials,
-    resolveSecret: options.access.resolveSecret,
+  return publishInspectedProjectReleaseAsync({
+    inspected,
+    access: options.access,
+    createPlan: createProjectAndroidDeploymentPlan,
+    executeAsync: executeProjectAndroidDeployment,
   });
-  return mapDeploymentExecutionToReleaseMutation(execution.execution);
 }
 
 function failed(code: string): ReleaseMutationResult {

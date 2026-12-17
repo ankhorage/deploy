@@ -8,6 +8,7 @@ import type {
   MonetizationSubscription,
   MonetizationSubscriptionPeriod,
 } from '../../domain/monetization/MonetizationSubscription';
+import { canonicalizeLocale } from '../io/canonicalizeLocale';
 import { hasOnlyKeys } from '../io/hasOnlyKeys';
 import { isRecord } from '../io/isRecord';
 
@@ -82,14 +83,9 @@ function parseSubscription(value: unknown): MonetizationSubscription {
 }
 
 function normalizeLocale(value: unknown): string {
-  if (!isNonEmptyString(value)) throw invalid();
-  try {
-    const locales = Intl.getCanonicalLocales(value);
-    if (locales.length !== 1 || locales[0] === undefined) throw invalid();
-    return locales[0];
-  } catch {
-    throw invalid();
-  }
+  const locale = canonicalizeLocale(value);
+  if (locale === undefined) throw invalid();
+  return locale;
 }
 
 function normalizeAmount(value: unknown): string {

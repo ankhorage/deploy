@@ -2,12 +2,13 @@ import type { DeploymentMonetizationAdapter } from '@ankhorage/contracts/deploy-
 
 import type { DeploymentFailure } from '../../domain/DeploymentFailure';
 import type { DeploymentRequiredAction } from '../../domain/DeploymentRequiredAction';
-import { findDeploymentProvider } from '../../features/provider-registry/utils/findDeploymentProvider.js';
 
+import { createMonetizationProviderFailure } from './createMonetizationProviderFailure';
 import type { ProjectMonetizationInspection } from './ProjectMonetizationInspection';
 import type { ProjectMonetizationPlan } from './ProjectMonetizationPlan';
 import type { ProjectMonetizationRuntime } from './ProjectMonetizationRuntime';
 import type { ResolvedProjectMonetizationAccess } from './ResolvedProjectMonetizationAccess';
+import { resolveMonetizationAdapter } from './resolveMonetizationAdapter';
 
 type ProjectMonetizationTargetExecution =
   | { readonly action: DeploymentRequiredAction; readonly status: 'action-required' }
@@ -36,7 +37,7 @@ async function executeAndroid(
   ) {
     return { status: 'completed' };
   }
-  const adapter = resolveAdapter(options.runtime, androidProvider, 'android');
+  const adapter = resolveMonetizationAdapter(options.runtime, androidProvider, 'android');
   if (adapter === undefined) return providerFailed('android', androidProvider);
   const result = await adapter.syncAsync({
     identity: { target: 'android', packageName: androidPackage },
@@ -58,7 +59,7 @@ async function executeIos(
   ) {
     return { status: 'completed' };
   }
-  const adapter = resolveAdapter(options.runtime, iosProvider, 'ios');
+  const adapter = resolveMonetizationAdapter(options.runtime, iosProvider, 'ios');
   if (adapter === undefined) return providerFailed('ios', iosProvider);
   const result = await adapter.syncAsync({
     identity: { target: 'ios', bundleIdentifier: iosBundleIdentifier },
@@ -67,21 +68,6 @@ async function executeIos(
     ...options.access,
   });
   return normalize(result);
-}
-
-function resolveAdapter(
-  runtime: ProjectMonetizationRuntime,
-  providerId: string,
-  target: 'android' | 'ios',
-): DeploymentMonetizationAdapter | undefined {
-  const registration = findDeploymentProvider(
-    runtime.providers,
-    providerId,
-    'monetization',
-    target,
-  );
-  const adapter = registration?.monetization;
-  return adapter?.target === target ? adapter : undefined;
 }
 
 function hasTargetSteps(plan: ProjectMonetizationPlan, target: 'android' | 'ios'): boolean {
@@ -102,13 +88,5 @@ function providerFailed(
   target: 'android' | 'ios',
   provider: string,
 ): ProjectMonetizationTargetExecution {
-  return {
-    status: 'failed',
-    failure: {
-      code: 'PROJECT_MONETIZATION_PROVIDER_UNAVAILABLE',
-      message: 'Monetization provider is unavailable.',
-      target,
-      provider,
-    },
-  };
+  return { status: 'failed', failure: createMonetizationProviderFailure(target, provider) };
 }

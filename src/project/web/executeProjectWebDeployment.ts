@@ -5,6 +5,9 @@ import type { WebDeploymentPublishIntent } from '../../domain/WebDeploymentPubli
 import { executeDeploymentPlan } from '../../engine/executeDeploymentPlan';
 import { inspectRegisteredDeploymentProviderSetup } from '../../features/provider-registry/adapters/inbound/inspectRegisteredDeploymentProviderSetup.js';
 import { cleanupWebArtifact } from '../../targets/web/prepareWebArtifact';
+import { createPreflightDeploymentExecution } from '../utils/createPreflightDeploymentExecution.js';
+import { executeNoChangeDeploymentPlanAsync } from '../utils/executeNoChangeDeploymentPlanAsync.js';
+import { finalizeDeploymentExecutionAsync } from '../utils/finalizeDeploymentExecutionAsync.js';
 
 import { areDeploymentPlansEqual } from './areDeploymentPlansEqual';
 import { createProjectWebDeploymentPlan } from './createProjectWebDeploymentPlan';
@@ -95,32 +98,25 @@ async function finalizeExecution(
   state: ProjectWebExecutionState,
   runtime: ProjectWebDeploymentRuntime,
 ): Promise<ProjectWebDeploymentExecution> {
-  if (
-    execution.status !== 'completed' ||
-    state.publication === null ||
-    state.verification?.ok !== true
-  ) {
-    return result(execution, state, false);
-  }
-  const history = await recordProjectWebDeployment({
-    inspection: options.inspection,
-    plan: options.plan,
+  return finalizeDeploymentExecutionAsync({
     execution,
-    verification: state.verification,
     publication: state.publication,
-    recordedAt: runtime.now().toISOString(),
+    verification: state.verification,
+    createResult: (historyRecorded) => result(execution, state, historyRecorded),
+    recordAsync: ({ publication, verification }) =>
+      recordProjectWebDeployment({
+        inspection: options.inspection,
+        plan: options.plan,
+        execution,
+        verification,
+        publication,
+        recordedAt: runtime.now().toISOString(),
+      }),
   });
-  return history.recorded
-    ? result(execution, state, true)
-    : { ...result(execution, state, false), historyFailure: history.failure };
 }
 
-async function executeNoChange(plan: DeploymentPlan): Promise<ProjectWebDeploymentExecution> {
-  const execution = await executeDeploymentPlan({
-    plan,
-    executeStep: () => Promise.resolve({ status: 'completed' }),
-  });
-  return { execution, publication: null, verification: null, historyRecorded: false };
+function executeNoChange(plan: DeploymentPlan): Promise<ProjectWebDeploymentExecution> {
+  return executeNoChangeDeploymentPlanAsync(plan);
 }
 
 async function executeRemove(
@@ -146,18 +142,10 @@ async function executeRemove(
 }
 
 function fromPreflight(outcome: DeploymentStepOutcome): ProjectWebDeploymentExecution {
-  const execution: DeploymentExecutionResult =
-    outcome.status === 'action-required'
-      ? { status: 'action-required', action: outcome.action, records: [] }
-      : {
-          status: 'failed',
-          failure:
-            outcome.status === 'failed'
-              ? outcome.error
-              : { code: 'WEB_PREFLIGHT_FAILED', message: 'Web deployment preflight failed.' },
-          records: [],
-        };
-  return { execution, publication: null, verification: null, historyRecorded: false };
+  return createPreflightDeploymentExecution(outcome, {
+    code: 'WEB_PREFLIGHT_FAILED',
+    message: 'Web deployment preflight failed.',
+  });
 }
 
 function failedOutcome(code: string, message: string): DeploymentStepOutcome {

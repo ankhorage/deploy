@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createTargetStatesRevision } from '../utils/createTargetStatesRevision';
 
 import type { StoreListingRemoteAssetSet } from './StoreListingRemoteAssetSet';
 import type { StoreListingTargetState } from './StoreListingTargetState';
@@ -6,15 +6,11 @@ import type { StoreListingTargetState } from './StoreListingTargetState';
 export function createStoreListingCurrentRevision(
   states: readonly StoreListingTargetState[],
 ): string {
-  const canonical = states
-    .slice()
-    .sort((a, b) => a.target.localeCompare(b.target))
-    .map((state) => ({
-      target: state.target,
-      locales: state.locales.slice().sort((a, b) => a.locale.localeCompare(b.locale)),
-      assetSets: state.assetSets.slice().sort(compareAssetSets),
-    }));
-  return createHash('sha256').update(JSON.stringify(canonical)).digest('hex');
+  return createTargetStatesRevision(states, (state) => ({
+    target: state.target,
+    locales: state.locales.slice().sort((a, b) => a.locale.localeCompare(b.locale)),
+    assetSets: state.assetSets.slice().sort(compareAssetSets),
+  }));
 }
 
 function compareAssetSets(a: StoreListingRemoteAssetSet, b: StoreListingRemoteAssetSet): number {
