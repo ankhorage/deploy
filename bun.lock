@@ -5,7 +5,7 @@
     "": {
       "name": "@ankhorage/deploy",
       "dependencies": {
-        "@ankhorage/ankh": "^0.13.23",
+        "@ankhorage/ankh": "^0.13.24",
         "@ankhorage/capability": "^0.2.3",
         "@ankhorage/contracts": "^29.11.0",
         "@ankhorage/deploy-provider-app-store-connect": "^0.0.0",
@@ -23,13 +23,13 @@
     },
   },
   "packages": {
-    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.23", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.9.0", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-yshSfBGj7YcBTA/ZuB2xGUzcSCF1/J4pyquFT4wMUDuAG872MOtKf+/bzvvihkP3TGA4Evwqnim3Ipkk6h1goA=="],
+    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.25", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.11.0", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-LPdUjNzgEf0Ts+YTwH4lUSHE6X6AYQocG+42Bv/FXkJEfGYOkyP3uBJ730q/VELQpzLAUxRVQx5FvMJ5zs7ovw=="],
 
     "@ankhorage/api": ["@ankhorage/api@0.10.0", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.6.1" } }, "sha512-qR8DTxqIUPKfG8M0wC/djZStctoCOAsdJ+B/BKT7SGPeR1HUlukAnv2PMT74QhfE54NNCAeJ1NYnXOurYxsSCg=="],
 
     "@ankhorage/api-fastify": ["@ankhorage/api-fastify@0.4.0", "", { "dependencies": { "@ankhorage/ankh": "^0.13.1", "@ankhorage/api": "^0.6.0", "@ankhorage/contracts": "^26.10.0", "@fastify/cors": "^11.3.0", "fastify": "^5.12.5" } }, "sha512-cIWIuv+pVeaD6n5Mm4/uJcRbO2s61+i7NqGPwFzLRiXPJTUPPVwAco9NUJ1MN/qGT6YHifBFWuDQrJNvo7yp1A=="],
 
-    "@ankhorage/apm": ["@ankhorage/apm@0.8.41", "", { "dependencies": { "@ankhorage/contracts": "^29.9.0", "@ankhorage/project-detector": "^0.1.0", "@ankhorage/utility": "^1.14.0", "jsonc-parser": "^3.3.1", "semver": "^7.8.6", "yaml": "^2.9.1" }, "peerDependencies": { "@ankhorage/ankh": "^0.13.23" }, "optionalPeers": ["@ankhorage/ankh"], "bin": { "apm": "dist/cli/runAsync.js" } }, "sha512-3VkXzEAcalb43Xji8WfsNqMSDge+CuRz7bTZNhq7koUSzSh9RVi7bSrvv4Bgcji16BrQ6Mi1e2/Myr20yfk6zA=="],
+    "@ankhorage/apm": ["@ankhorage/apm@0.8.42", "", { "dependencies": { "@ankhorage/contracts": "^29.11.0", "@ankhorage/project-detector": "^0.1.0", "@ankhorage/utility": "^1.14.0", "jsonc-parser": "^3.3.1", "semver": "^7.8.6", "yaml": "^2.9.1" }, "peerDependencies": { "@ankhorage/ankh": "^0.13.23" }, "optionalPeers": ["@ankhorage/ankh"], "bin": { "apm": "dist/cli/runAsync.js" } }, "sha512-eE74XF6UXTKv/OcdR+2MfadKCXirW+jLqwT8YOj+p7YmpEstBYZmbxtFZmqvu0wdi9ADs9z0Pwi92LciYOk6Dw=="],
 
     "@ankhorage/capability": ["@ankhorage/capability@0.2.3", "", { "dependencies": { "@ankhorage/contracts": "^26.0.0", "@ankhorage/utility": "^1.9.85" } }, "sha512-xjQeaB0wLkdtHCjzzCvQ3+sJCKjQ20I+0FIpmdl60bpy9yij6UUgdoXEI3lWMpPoXG9tMMHmWQfXp7IP31bq4A=="],
 
@@ -39,7 +39,7 @@
 
     "@ankhorage/contracts": ["@ankhorage/contracts@29.11.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.4.0", "@ankhorage/structure": "^0.3.0", "@ankhorage/utility": "^1.14.0" } }, "sha512-YMinmoG9Xh3PeEZZuddyNee676x9kgMgxJ8mubI2yXYKTeRr8iBYhbFujah1On25YrqC+vrPKLL9Xm1B2g7vPw=="],
 
-    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.5.6", "", { "dependencies": { "@ankhorage/contracts": "^29.9.0" } }, "sha512-tWVN5p7S67eRtQJCLooZBOw5Q5I1CAuLy09IW8RSPUV9UtyDv5CMUqOyh9dTIzLKIAhA8rY9ItXgdGahQA82aw=="],
+    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.5.8", "", { "dependencies": { "@ankhorage/contracts": "^29.11.0" } }, "sha512-01Q1daNGBnNsWxeswmjoKlZiQnzSxkb8BJJ3mxBlwgOWlIwThnpU7aWoVR8LhIVNHKWIWvCjKicujP5jzivTbA=="],
 
     "@ankhorage/db-fs": ["@ankhorage/db-fs@0.2.1", "", { "dependencies": { "@ankhorage/contracts": "^28.7.1", "@ankhorage/utility": "^1.14.0" } }, "sha512-vu1r7wLbWHBINXkDjA1i9lrJ/HPcelo0f3QvU53fwslfWeTy1DmXmZuqgisIlTAsMC209Nicx5XCnwCay6P7vw=="],
 
