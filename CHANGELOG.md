@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.14.53
+
+### Patch Changes
+
+- cdcbc40: Update dependencies: `@ankhorage/ankh`.
+
 ## 0.14.52
 
 ### Patch Changes
