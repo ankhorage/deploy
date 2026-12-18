@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.14.50
+
+### Patch Changes
+
+- ee921d4: Update dependencies: `@ankhorage/ankh`.
+
 ## 0.14.49
 
 ### Patch Changes
