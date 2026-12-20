@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.14.71
+
+### Patch Changes
+
+- 84b6a2c: Update dependencies: `@ankhorage/structure`.
+
 ## 0.14.70
 
 ### Patch Changes
