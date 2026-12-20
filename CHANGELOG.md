@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.14.72
+
+### Patch Changes
+
+- ff71111: Update dependencies: `@ankhorage/ankh`.
+
 ## 0.14.71
 
 ### Patch Changes
