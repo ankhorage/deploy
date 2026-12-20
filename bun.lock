@@ -5,7 +5,7 @@
     "": {
       "name": "@ankhorage/deploy",
       "dependencies": {
-        "@ankhorage/ankh": "^0.13.34",
+        "@ankhorage/ankh": "^0.13.35",
         "@ankhorage/capability": "^0.2.3",
         "@ankhorage/contracts": "^29.21.0",
         "@ankhorage/deploy-provider-app-store-connect": "^0.0.0",
