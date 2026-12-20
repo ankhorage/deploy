@@ -5,7 +5,7 @@
     "": {
       "name": "@ankhorage/deploy",
       "dependencies": {
-        "@ankhorage/ankh": "^0.13.31",
+        "@ankhorage/ankh": "^0.13.32",
         "@ankhorage/capability": "^0.2.3",
         "@ankhorage/contracts": "^29.18.1",
         "@ankhorage/deploy-provider-app-store-connect": "^0.0.0",
@@ -25,7 +25,7 @@
   "packages": {
     "2g": ["2g@1.0.1", "", { "peerDependencies": { "typescript": ">=5.8.0" }, "optionalPeers": ["typescript"], "bin": { "2g": "bin/cli.js" } }, "sha512-+uViadKOS/wwR4pFu5g8TPn3QHpKqoX19JHCnp8k/3cLpImdcXozwvZA6Q/5PeW3AcU8neL8faaMidBcv7o8CA=="],
 
-    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.31", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.18.0", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-zS5aUZM5CXLXGht4ex3r/gcIUu/3ULBsbjx2IEppdZSNvK3rayj1tfs23uJmLd52kBgd9dRhysnl2gVUBnND/A=="],
+    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.32", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.18.1", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-8UPssMJsJQQbbbyLlt0DaQjUkWQIwcJ8s2bqy5M/puCzLtXPmf2sYuVhC4aIM0f0CPX9Pq1vEFGKU45RM1JcHw=="],
 
     "@ankhorage/api": ["@ankhorage/api@0.10.0", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.6.1" } }, "sha512-qR8DTxqIUPKfG8M0wC/djZStctoCOAsdJ+B/BKT7SGPeR1HUlukAnv2PMT74QhfE54NNCAeJ1NYnXOurYxsSCg=="],
 
@@ -41,7 +41,7 @@
 
     "@ankhorage/contracts": ["@ankhorage/contracts@29.18.1", "", { "dependencies": { "@ankhorage/color-theory": "^0.4.0", "@ankhorage/structure": "^0.4.0", "@ankhorage/utility": "^1.14.0" } }, "sha512-QaqvJpQo2Y11QH8Egi3MnCrjm43ik1w6ppXtwqNhVXGaRxpuGxxD4pShhlhMsHroNe3UP4iGC+VIsgjNRh7etw=="],
 
-    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.6.3", "", { "dependencies": { "@ankhorage/contracts": "^29.18.0" } }, "sha512-7J5JQV1l8Lr9QTmy9FsXTMmh/RdvZecqTp929/cWMKSFylHwE5BTtfnH2rW2LYx1sb+QHizYzfZBmV9uHF1dSw=="],
+    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.6.4", "", { "dependencies": { "@ankhorage/contracts": "^29.18.1" } }, "sha512-vjfDLkSt/uIPiH9TGX+G6ZHir/ji5UyjtrDEm5xRICqc1ZWIqY5QaeymjqNStG+03rHIiQbkVjr6ZNTvzypzqg=="],
 
     "@ankhorage/db-fs": ["@ankhorage/db-fs@0.2.1", "", { "dependencies": { "@ankhorage/contracts": "^28.7.1", "@ankhorage/utility": "^1.14.0" } }, "sha512-vu1r7wLbWHBINXkDjA1i9lrJ/HPcelo0f3QvU53fwslfWeTy1DmXmZuqgisIlTAsMC209Nicx5XCnwCay6P7vw=="],
 
