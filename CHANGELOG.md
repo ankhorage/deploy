@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.14.79
+
+### Patch Changes
+
+- 1490ce8: Update dependencies: `@ankhorage/ankh`.
+
 ## 0.14.78
 
 ### Patch Changes
