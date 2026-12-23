@@ -107,7 +107,7 @@
   "dependencies": {
     "@ankhorage/ankh": "^0.13.44",
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^29.27.0",
+    "@ankhorage/contracts": "^29.27.1",
     "@ankhorage/deploy-provider-app-store-connect": "^0.0.0",
     "@ankhorage/deploy-provider-eas": "^0.0.0",
     "@ankhorage/deploy-provider-google-play": "^0.0.0",
