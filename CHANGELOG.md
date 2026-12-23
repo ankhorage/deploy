@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.14.94
+
+### Patch Changes
+
+- f900b44: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.14.93
 
 ### Patch Changes
