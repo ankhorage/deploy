@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.14.90
+
+### Patch Changes
+
+- 4e7a16b: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.14.89
 
 ### Patch Changes
