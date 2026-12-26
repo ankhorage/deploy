@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.14.109
+
+### Patch Changes
+
+- 0920e18: Update dependencies: `@ankhorage/capability`.
+
 ## 0.14.108
 
 ### Patch Changes
