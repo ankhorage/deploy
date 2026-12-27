@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.14.118
+
+### Patch Changes
+
+- 80c4dcd: Update dependencies: `@ankhorage/ankh`, `@ankhorage/devtools`.
+
 ## 0.14.117
 
 ### Patch Changes
