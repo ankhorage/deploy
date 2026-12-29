@@ -13,6 +13,11 @@ graph TD
   module_src_authoringExports_test_ts["src/authoringExports.test.ts"]
   package__ankhorage_deploy -.-> module_src_authoringExports_test_ts
   module_src_authoringExports_test_ts --> module_src_authoring_ts
+  module_src_capabilities_index_test_ts["src/capabilities/index.test.ts"]
+  package__ankhorage_deploy -.-> module_src_capabilities_index_test_ts
+  module_src_capabilities_index_test_ts --> module_package_json
+  module_src_capabilities_index_test_ts --> module_src_capabilities_index_ts
+  module_src_capabilities_index_test_ts --> module_src_project_index_ts
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   package__ankhorage_deploy -.-> module_src_capabilities_index_ts
   module_src_cli_cliPackage_test_ts["src/cli/cliPackage.test.ts"]

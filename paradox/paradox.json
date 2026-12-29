@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.14.123",
+      "value": "v0.15.0",
       "color": "cb3837"
     },
     {
@@ -426,6 +426,16 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/authoring.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/capabilities/index.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "package.json",
+        "src/capabilities/index.ts",
+        "src/project/index.ts"
       ],
       "exports": []
     },
@@ -23549,6 +23559,21 @@
         "sourcePath": "src/releaseExports.test.ts"
       },
       {
+        "fromPath": "src/capabilities/index.test.ts",
+        "toPath": "package.json",
+        "sourcePath": "src/capabilities/index.test.ts"
+      },
+      {
+        "fromPath": "src/capabilities/index.test.ts",
+        "toPath": "src/project/index.ts",
+        "sourcePath": "src/capabilities/index.test.ts"
+      },
+      {
+        "fromPath": "src/capabilities/index.test.ts",
+        "toPath": "src/capabilities/index.ts",
+        "sourcePath": "src/capabilities/index.test.ts"
+      },
+      {
         "fromPath": "src/cli/cliPackage.test.ts",
         "toPath": "src/capabilities/index.ts",
         "sourcePath": "src/cli/cliPackage.test.ts"
@@ -31502,6 +31527,18 @@
         "toSymbol": "createReleaseRevision",
         "callExpression": "deploy.createReleaseRevision",
         "sourcePath": "src/releaseExports.test.ts"
+      },
+      {
+        "fromSymbol": "src/capabilities/index.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/capabilities/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/capabilities/index.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/capabilities/index.test.ts"
       },
       {
         "fromSymbol": "src/cli/cliPackage.test.ts",

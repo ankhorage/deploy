@@ -2,6 +2,7 @@ graph LR
   module_package_json["package.json"]
   module_src_authoring_ts["src/authoring.ts"]
   module_src_authoringExports_test_ts["src/authoringExports.test.ts"]
+  module_src_capabilities_index_test_ts["src/capabilities/index.test.ts"]
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   module_src_cli_cliPackage_test_ts["src/cli/cliPackage.test.ts"]
   module_src_cli_createDeployCliAccess_ts["src/cli/createDeployCliAccess.ts"]
@@ -491,6 +492,9 @@ graph LR
   module_src_types_deploymentProviderRegistry_ts["src/types/deploymentProviderRegistry.ts"]
   module_src_types_projectHistoryEvidence_ts["src/types/projectHistoryEvidence.ts"]
   module_src_authoringExports_test_ts --> module_src_authoring_ts
+  module_src_capabilities_index_test_ts --> module_package_json
+  module_src_capabilities_index_test_ts --> module_src_capabilities_index_ts
+  module_src_capabilities_index_test_ts --> module_src_project_index_ts
   module_src_cli_cliPackage_test_ts --> module_src_capabilities_index_ts
   module_src_cli_createDeployCliAccess_ts --> module_src_cli_DeployCliEnvironment_ts
   module_src_cli_createDeployCliAccess_ts --> module_src_cli_DeployCliOptions_ts

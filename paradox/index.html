@@ -1614,7 +1614,7 @@
       <div class="summary">
         <div><strong>197</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>491</strong><span class="muted">modules</span></div>
+        <div><strong>492</strong><span class="muted">modules</span></div>
         <div><strong>3</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1835,6 +1835,11 @@
     <h3>src/authoringExports.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/authoring.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/capabilities/index.test.ts package.json src/capabilities/index.ts src/project/index.ts">
+    <h3>src/capabilities/index.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>package.json</code>, <code>src/capabilities/index.ts</code>, <code>src/project/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/capabilities/index.ts CAPABILITIES">
     <h3>src/capabilities/index.ts</h3>
@@ -10607,6 +10612,11 @@
   module_src_authoringExports_test_ts[&quot;src/authoringExports.test.ts&quot;]
   package__ankhorage_deploy -.-&gt; module_src_authoringExports_test_ts
   module_src_authoringExports_test_ts --&gt; module_src_authoring_ts
+  module_src_capabilities_index_test_ts[&quot;src/capabilities/index.test.ts&quot;]
+  package__ankhorage_deploy -.-&gt; module_src_capabilities_index_test_ts
+  module_src_capabilities_index_test_ts --&gt; module_package_json
+  module_src_capabilities_index_test_ts --&gt; module_src_capabilities_index_ts
+  module_src_capabilities_index_test_ts --&gt; module_src_project_index_ts
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   package__ankhorage_deploy -.-&gt; module_src_capabilities_index_ts
   module_src_cli_cliPackage_test_ts[&quot;src/cli/cliPackage.test.ts&quot;]
@@ -13092,6 +13102,11 @@
   module_src_authoringExports_test_ts[&quot;src/authoringExports.test.ts&quot;]
   package__ankhorage_deploy -.-&gt; module_src_authoringExports_test_ts
   module_src_authoringExports_test_ts --&gt; module_src_authoring_ts
+  module_src_capabilities_index_test_ts[&quot;src/capabilities/index.test.ts&quot;]
+  package__ankhorage_deploy -.-&gt; module_src_capabilities_index_test_ts
+  module_src_capabilities_index_test_ts --&gt; module_package_json
+  module_src_capabilities_index_test_ts --&gt; module_src_capabilities_index_ts
+  module_src_capabilities_index_test_ts --&gt; module_src_project_index_ts
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   package__ankhorage_deploy -.-&gt; module_src_capabilities_index_ts
   module_src_cli_cliPackage_test_ts[&quot;src/cli/cliPackage.test.ts&quot;]
@@ -15568,6 +15583,7 @@
   module_package_json[&quot;package.json&quot;]
   module_src_authoring_ts[&quot;src/authoring.ts&quot;]
   module_src_authoringExports_test_ts[&quot;src/authoringExports.test.ts&quot;]
+  module_src_capabilities_index_test_ts[&quot;src/capabilities/index.test.ts&quot;]
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_cli_cliPackage_test_ts[&quot;src/cli/cliPackage.test.ts&quot;]
   module_src_cli_createDeployCliAccess_ts[&quot;src/cli/createDeployCliAccess.ts&quot;]
@@ -16057,6 +16073,9 @@
   module_src_types_deploymentProviderRegistry_ts[&quot;src/types/deploymentProviderRegistry.ts&quot;]
   module_src_types_projectHistoryEvidence_ts[&quot;src/types/projectHistoryEvidence.ts&quot;]
   module_src_authoringExports_test_ts --&gt; module_src_authoring_ts
+  module_src_capabilities_index_test_ts --&gt; module_package_json
+  module_src_capabilities_index_test_ts --&gt; module_src_capabilities_index_ts
+  module_src_capabilities_index_test_ts --&gt; module_src_project_index_ts
   module_src_cli_cliPackage_test_ts --&gt; module_src_capabilities_index_ts
   module_src_cli_createDeployCliAccess_ts --&gt; module_src_cli_DeployCliEnvironment_ts
   module_src_cli_createDeployCliAccess_ts --&gt; module_src_cli_DeployCliOptions_ts
@@ -17558,6 +17577,7 @@
   module_package_json[&quot;package.json&quot;]
   module_src_authoring_ts[&quot;src/authoring.ts&quot;]
   module_src_authoringExports_test_ts[&quot;src/authoringExports.test.ts&quot;]
+  module_src_capabilities_index_test_ts[&quot;src/capabilities/index.test.ts&quot;]
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_cli_cliPackage_test_ts[&quot;src/cli/cliPackage.test.ts&quot;]
   module_src_cli_createDeployCliAccess_ts[&quot;src/cli/createDeployCliAccess.ts&quot;]
@@ -18047,6 +18067,9 @@
   module_src_types_deploymentProviderRegistry_ts[&quot;src/types/deploymentProviderRegistry.ts&quot;]
   module_src_types_projectHistoryEvidence_ts[&quot;src/types/projectHistoryEvidence.ts&quot;]
   module_src_authoringExports_test_ts --&gt; module_src_authoring_ts
+  module_src_capabilities_index_test_ts --&gt; module_package_json
+  module_src_capabilities_index_test_ts --&gt; module_src_capabilities_index_ts
+  module_src_capabilities_index_test_ts --&gt; module_src_project_index_ts
   module_src_cli_cliPackage_test_ts --&gt; module_src_capabilities_index_ts
   module_src_cli_createDeployCliAccess_ts --&gt; module_src_cli_DeployCliEnvironment_ts
   module_src_cli_createDeployCliAccess_ts --&gt; module_src_cli_DeployCliOptions_ts
@@ -19550,6 +19573,7 @@
   module_package_json[&quot;package.json&quot;]
   module_src_authoring_ts[&quot;src/authoring.ts&quot;]
   module_src_authoringExports_test_ts[&quot;src/authoringExports.test.ts&quot;]
+  module_src_capabilities_index_test_ts[&quot;src/capabilities/index.test.ts&quot;]
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_cli_cliPackage_test_ts[&quot;src/cli/cliPackage.test.ts&quot;]
   module_src_cli_createDeployCliAccess_ts[&quot;src/cli/createDeployCliAccess.ts&quot;]
@@ -20696,6 +20720,7 @@
   module_package_json[&quot;package.json&quot;]
   module_src_authoring_ts[&quot;src/authoring.ts&quot;]
   module_src_authoringExports_test_ts[&quot;src/authoringExports.test.ts&quot;]
+  module_src_capabilities_index_test_ts[&quot;src/capabilities/index.test.ts&quot;]
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_cli_cliPackage_test_ts[&quot;src/cli/cliPackage.test.ts&quot;]
   module_src_cli_createDeployCliAccess_ts[&quot;src/cli/createDeployCliAccess.ts&quot;]

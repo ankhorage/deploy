@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.15.0
+
+### Minor Changes
+
+- 5fac5a1: Publish canonical deployment inspection, target planning, and release planning capabilities.
+
 ## 0.14.123
 
 ### Patch Changes
