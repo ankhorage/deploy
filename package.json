@@ -1,7 +1,7 @@
 {
   "name": "@ankhorage/deploy",
   "version": "0.14.123",
-  "description": "Declarative deployment engine for Expo apps across web, iOS, and Android — build, provision, publish, and manage releases from one configuration.",
+  "description": "Declarative deployment engine for Expo apps across web, iOS, and Android \u2014 build, provision, publish, and manage releases from one configuration.",
   "keywords": [
     "android",
     "ankhorage",
@@ -71,6 +71,51 @@
     "category": "deploy",
     "provider": "./dist/cli/index.js",
     "capabilities": [
+      {
+        "id": "deploy.inspect",
+        "owner": "@ankhorage/deploy",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Inspect deployment",
+        "description": "Inspect the authored project release without deploying it."
+      },
+      {
+        "id": "deploy.target.plan",
+        "owner": "@ankhorage/deploy",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Plan deployment target",
+        "description": "Plan a web, iOS, or Android deployment target without executing it."
+      },
+      {
+        "id": "deploy.release.plan",
+        "owner": "@ankhorage/deploy",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Plan release",
+        "description": "Plan the authored project release without executing it."
+      },
       {
         "id": "deploy.execute",
         "owner": "@ankhorage/deploy",
