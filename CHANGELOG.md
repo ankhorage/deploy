@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.15.4
+
+### Patch Changes
+
+- 2d74ce0: Update dependencies: `@ankhorage/ankh`.
+
 ## 0.15.3
 
 ### Patch Changes
