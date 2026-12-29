@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.15.2
+
+### Patch Changes
+
+- cbc45c8: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.15.1
 
 ### Patch Changes
