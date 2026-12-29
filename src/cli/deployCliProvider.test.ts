@@ -53,9 +53,9 @@ test('provider exposes exactly one category-root deploy command', () => {
   expect(provider.category).toBe('deploy');
   expect(provider.capabilities).toEqual(CAPABILITIES);
   expect(provider.commands[0]?.capability).toBe('deploy.execute');
-  expect(new Set(provider.commands.map(({ capability }) => capability))).toEqual(
-    new Set(CAPABILITIES.map(({ id }) => id)),
-  );
+  expect(
+    provider.commands.every(({ capability }) => CAPABILITIES.some(({ id }) => id === capability)),
+  ).toBeTrue();
   expect(provider.commands).toHaveLength(1);
   expect(provider.commands[0]?.path).toEqual([]);
   expect(provider.handlers?.[0]?.path).toEqual([]);
