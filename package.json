@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/deploy",
-  "version": "0.15.7",
+  "version": "0.15.8",
   "description": "Declarative deployment engine for Expo apps across web, iOS, and Android \u2014 build, provision, publish, and manage releases from one configuration.",
   "keywords": [
     "android",
