@@ -1,5 +1,11 @@
 # @ankhorage/deploy
 
+## 0.15.13
+
+### Patch Changes
+
+- e36dfab: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.15.12
 
 ### Patch Changes
